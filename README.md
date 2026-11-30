@@ -1,27 +1,63 @@
-# 다은님의 생활 현황판 + 가계부
+# ✨ 다은님의 생활 현황판
 
-모바일 웹 페이지 두 장입니다. 빌드 없이 HTML 파일만으로 동작하고, GitHub Pages로 열립니다.
+모바일 웹 대시보드 한 장짜리 페이지입니다. 빌드 없이 `index.html` 파일 하나로 동작해요.
 
-- 주소: https://daeunabigailkim.github.io/  (저장소 이름이 `daeunabigailkim.github.io`라서 사이트가 주소 맨 앞에 열립니다)
-- ✨ 생활 현황판: https://daeunabigailkim.github.io/index.html
-- 💸 가계부: https://daeunabigailkim.github.io/budget.html
-- 원본: 이 워크스페이스의 `dashboard/index.html`, `dashboard/budget.html`
+- 기준일: **2026-11-30 (월)**
 - 화면: 모바일 390~430px 최적화, PC에서는 가운데 정렬 (최대 480px)
-- 두 페이지는 서로 바로가기 버튼으로 오갈 수 있습니다.
+- 폰트: Pretendard / Noto Sans KR (CDN)
 
-## 업데이트 방법
+## GitHub Pages에 올리기
 
-원본 `dashboard/index.html` 또는 `dashboard/budget.html`을 고친 뒤 이 폴더에서 실행합니다.
+1. GitHub에서 새 저장소를 만듭니다. (예: `life-dashboard`)
+2. 이 폴더의 `index.html`을 저장소 최상위에 올립니다.
+   ```bash
+   git init
+   git add index.html
+   git commit -m "생활 현황판"
+   git branch -M main
+   git remote add origin https://github.com/<사용자이름>/life-dashboard.git
+   git push -u origin main
+   ```
+3. 저장소 **Settings → Pages**에서 Source를 `Deploy from a branch`, Branch를 `main` / `/ (root)`로 저장합니다.
+4. 잠시 뒤 `https://<사용자이름>.github.io/life-dashboard/` 에서 열립니다. 휴대폰 브라우저에서 열고 "홈 화면에 추가"하면 앱처럼 쓸 수 있어요.
 
-```bash
-./sync.sh
-```
+## 동작 방식
 
-`sync.sh`가 원본 두 개를 `index.html`, `budget.html`로 복사하고, 바뀐 내용이 있으면 커밋해서 푸시합니다.
-푸시 후 1~2분 안에 https://daeunabigailkim.github.io/ 에 반영됩니다.
+- **탭**: 전체 현황 / 오늘·마감 / 업무·WWL27 / 식단·산책·루틴 — 아래 카드 섹션을 필터링합니다. 요약 KPI 카드를 누르면 해당 탭으로 이동해요.
+- **D-day**: `data-date="2026-12-01"` 값을 읽어 오늘 날짜 기준으로 자동 계산합니다. (지난 날짜는 흐리게)
+- **체크**: 항목을 누르면 완료 처리되고 섹션 진행률이 채워집니다. 체크 상태는 `localStorage`에만 저장되어 그 브라우저에서만 유지돼요.
+- **루틴 '다음' 배지**: 지금 시각 기준으로 가장 가까운 루틴에 표시됩니다.
 
-## 참고
+## 내용 고치기
 
-- D-day는 `data-date="YYYY-MM-DD"` 값을 읽어 열어 본 날짜 기준으로 자동 계산됩니다.
-- 체크 상태는 `localStorage`에만 저장되어 그 브라우저에서만 유지됩니다.
-- 검색엔진에는 노출되지 않도록 `noindex`를 넣어 두었습니다.
+`index.html` 안에서 바로 수정하면 됩니다.
+
+| 무엇 | 어디 |
+| --- | --- |
+| 마감 항목 | `<label class="task">` 안의 `task__text` |
+| 재정·세무 항목 | `<label class="row">` 안의 `row__title` / `row__note` |
+| D-day 기준일 | 해당 요소의 `data-date="YYYY-MM-DD"` |
+| 생일·기도모임 | `<div class="person">` 블록 |
+| 요약 카드 숫자 | `.kpi__num` |
+
+> 계정·비밀번호 같은 민감한 정보는 넣지 않습니다.
+
+---
+
+# 💸 다은님의 가계부 (`budget.html`)
+
+카드 결제 주기(매월 12일 ~ 다음 달 11일) 기준으로 쓰는 모바일 웹 가계부입니다. 디자인 시스템은 `index.html`과 같습니다(Pretendard, 390px 최적화, 둥근 흰 카드, `noindex`).
+
+- 주소: https://daeunabigailkim.github.io/budget.html
+- 헤더 우측 `✨ 생활 현황판` 버튼으로 `index.html`로 이동
+- 탭: 전체 요약 / 🏢 회사 청구 / 변동 지출 / 고정비 관리 / 마이너스 탈출 팁
+- 요약 KPI: 월 실수령액 · 월 고정비 · 이번 주기 지출 · 남은 가용 예산(하루 권장 한도)
+- **결제 주기**: 매월 12일 ~ 다음 달 11일 (`CYCLE_START_DAY = 12`). 12일 이전 결제는 이전 주기로 들어가고, 상단 ‹ › 로 주기를 이동합니다. 현재 주기는 `2026-11-12 ~ 2026-12-11`.
+- **회사 선지출(재정신청)**: 지출 기록 시 `🏢 회사 선지출` 토글을 켜면 개인 지출 합계에서 빠지고 전용 목록에 쌓입니다. 각 항목의 `청구 완료` 체크로 대기 금액에서 제거되고, 미청구 합계는 주기와 무관하게 상단 배너에 항상 표시됩니다.
+- 저장: `localStorage` 키 `daeun-budget-v1` (이 브라우저에만 저장, 기기 간 동기화 없음)
+- 초기 내역 시딩: `daeun-budget-seed-v6`(현재 주기) / `daeun-budget-seed-v5-prev`(이전 주기). id 기준으로 없는 항목만 병합하며 기존 기록은 건드리지 않습니다.
+- 계산식: `남은 가용 예산 = 월 실수령액 − 월 고정비 − 이번 주기 지출`, `하루 권장 한도 = 남은 예산 ÷ 리셋까지 남은 일수`
+- 고정비는 한 번 입력하면 매달 자동 반영됩니다. 카드로 결제된 통신·보험·후원은 이미 그 주기 지출에 들어 있으니 고정비에 또 넣으면 이중 계산이 됩니다.
+- 지운 항목은 화면 아래 토스트의 `되돌리기` 로 복구됩니다.
+- 개인 식별 정보(성명·직장·계좌·카드번호)는 넣지 않았습니다.
+
