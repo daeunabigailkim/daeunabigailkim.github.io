@@ -1168,7 +1168,7 @@
   var SEED_KEY       = "daeun-budget-seed-v6";
   var SEED_KEY_PREV  = "daeun-budget-seed-v5-prev";
   /* 고정비 시드 버전 키 — 이 값을 올리면 기존 브라우저에도 "없는 항목만" 병합됩니다 */
-  var SEED_FIXED_KEY = "daeun-budget-fixed-seed-v4";
+  var SEED_FIXED_KEY = "daeun-budget-fixed-seed-v5";
 
   /* 처음 한 번만 병합하는 초기 내역 — 확정된 카드 결제 11/12 ~ 11/30
      (이미 기록이 있는 항목은 id로 건너뛰고, 없는 항목만 채워 넣습니다) */
@@ -1291,7 +1291,9 @@
     { id: "fx-miraeasset", name: "미래에셋", amount: 55548, memo: "매달 카드 결제 · 보험/금융", rule: null },
     { id: "fx-silbi", name: "실비보험", amount: 17122, memo: "매달 카드 결제 · 실비보험", rule: null },
     { id: "fx-hanwha", name: "한화손해보험", amount: 74289, memo: "매달 카드 결제 · 보험료", rule: null },
-    { id: "fx-db", name: "DB손해보험", amount: 11790, memo: "매달 카드 결제 · 보험료", rule: null }
+    { id: "fx-db", name: "DB손해보험", amount: 11790, memo: "매달 카드 결제 · 보험료", rule: null },
+    /* v5 — 다은님이 알려준 DB손해보험 추가분 (기존 11,790원과 별도 항목) */
+    { id: "fx-db-2", name: "DB손해보험 (2)", amount: 159090, memo: "매달 카드 결제 · 보험료", rule: null }
   ];
 
   var CATS = [
