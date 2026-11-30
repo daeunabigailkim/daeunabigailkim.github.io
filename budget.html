@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#7b52d9">
-<meta name="description" content="다은님의 2026년 12월 가계부 — 월 실수령액, 고정비, 변동 지출, 하루 권장 한도를 한눈에.">
+<meta name="description" content="다은님의 가계부 — 카드 결제 주기(매월 12일~다음 달 11일) 기준 월 실수령액, 고정비, 지출, 하루 권장 한도를 한눈에.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex,nofollow">
@@ -794,7 +794,7 @@
     <div class="hero__top">
       <div>
         <h1 class="hero__title">💸 다은님의 가계부</h1>
-        <p class="hero__sub" id="heroSub">월 실수령 2,489,864원 기준 · 2026년 12월</p>
+        <p class="hero__sub" id="heroSub">월 실수령 2,489,864원 기준 · 2026-11-12 ~ 2026-12-11</p>
       </div>
       <div class="hero__actions">
         <a class="hero__link" href="./index.html">✨ 생활 현황판</a>
@@ -817,15 +817,15 @@
 
     <!-- ══ 월 이동 ══ -->
     <div class="monthbar">
-      <button class="monthbar__nav" id="prevMonth" type="button" aria-label="이전 달 보기">‹</button>
+      <button class="monthbar__nav" id="prevMonth" type="button" aria-label="이전 결제 주기 보기">‹</button>
       <div class="monthbar__label">
-        <b id="monthLabel">2026년 12월</b>
+        <b id="monthLabel">11/12 ~ 12/11 주기</b>
         <span id="monthNote">남은 31일</span>
       </div>
-      <button class="monthbar__nav" id="nextMonth" type="button" aria-label="다음 달 보기">›</button>
+      <button class="monthbar__nav" id="nextMonth" type="button" aria-label="다음 결제 주기 보기">›</button>
     </div>
 
-    <!-- ══ 회사 선지출 배너 (월과 무관하게 항상 표시) ══ -->
+    <!-- ══ 회사 선지출 배너 (결제 주기와 무관하게 항상 표시) ══ -->
     <button class="coop" id="coopBanner" type="button" aria-label="회사 선지출 재정신청 대기 내역 보기">
       <span class="coop__top">
         <span class="coop__label"><i>🏢</i>회사 선지출 · 재정신청 대기</span>
@@ -850,7 +850,7 @@
       </button>
 
       <button class="kpi kpi--3" type="button" data-goto="var">
-        <span class="kpi__label"><i>💳</i>이번 달 변동 지출</span>
+        <span class="kpi__label"><i>💳</i>이번 주기 지출</span>
         <span class="kpi__num kpi__num--money" id="kpiVar">0<small>원</small></span>
         <span class="kpi__meta" id="kpiVarMeta">아직 기록이 없어요</span>
       </button>
@@ -866,8 +866,8 @@
     <section class="panel anim" data-tabs="all" aria-labelledby="p1">
       <div class="panel__head">
         <div>
-          <h2 class="panel__title" id="p1"><span>🧾</span>이번 달 흐름</h2>
-          <p class="panel__sub" id="flowSub">2026년 12월 · 실수령에서 고정비와 변동 지출을 뺀 금액</p>
+          <h2 class="panel__title" id="p1"><span>🧾</span>이번 주기 흐름</h2>
+          <p class="panel__sub" id="flowSub">11/12 ~ 12/11 주기 · 실수령에서 고정비와 변동 지출을 뺀 금액</p>
         </div>
         <span class="panel__count" id="flowBadge">0%</span>
       </div>
@@ -907,7 +907,7 @@
       <div class="panel__head">
         <div>
           <h2 class="panel__title" id="p2"><span>🍚</span>카테고리별 지출</h2>
-          <p class="panel__sub">이번 달 변동 지출을 항목별로 나눠 봤어요</p>
+          <p class="panel__sub">이번 주기 변동 지출을 항목별로 나눠 봤어요</p>
         </div>
         <span class="panel__count" id="catCount">6개 항목</span>
       </div>
@@ -949,6 +949,7 @@
       </div>
       <div class="card coophelp">
         <div class="coophelp__row"><span>🏢</span><div><b>회사 선지출</b>은 위 <b>회사 청구</b> 목록과 이 배너에만 쌓입니다. 변동 지출 합계와 하루 권장 한도에서는 빠져요.</div></div>
+        <div class="coophelp__row"><span>🗓️</span><div>이 가계부의 한 주기는 <b>매월 12일 ~ 다음 달 11일</b>(카드 결제일 기준)이에요. 12일에 리셋되고, 12일 이전에 긁은 건은 이전 주기로 들어가요.</div></div>
         <div class="coophelp__row"><span>💳</span><div><b>내 돈이 먼저 나간 것</b>이라 현금흐름에서는 부담이지만, 돌려받을 돈이라 생활비로 계산하면 내 소비가 더 커 보입니다.</div></div>
         <div class="coophelp__row"><span>✅</span><div>재정신청 후 위 목록에서 <b>청구 완료</b>를 체크하면 미청구 합계에서 빠지고 <b>완료</b>로 표시됩니다.</div></div>
         <div class="coophelp__row"><span>✏️</span><div>새로 넣을 때는 <b>변동 지출</b> 탭의 지출 기록에서 <b>🏢 회사 선지출(재정신청 필요)</b> 토글을 켜면 돼요.</div></div>
@@ -1027,7 +1028,7 @@
     <section class="panel anim" data-tabs="var" aria-labelledby="p6">
       <div class="panel__head">
         <div>
-          <h2 class="panel__title" id="p6"><span>🧾</span>이번 달 변동 지출</h2>
+          <h2 class="panel__title" id="p6"><span>🧾</span>이번 주기 지출</h2>
           <p class="panel__sub" id="varSub">아직 기록이 없어요</p>
         </div>
         <span class="panel__count" id="varCount">0건</span>
@@ -1091,7 +1092,7 @@
     <section class="panel anim" data-tabs="tips" aria-labelledby="p9">
       <div class="panel__head">
         <div>
-          <h2 class="panel__title" id="p9"><span>🛟</span>이번 달 진단</h2>
+          <h2 class="panel__title" id="p9"><span>🛟</span>이번 주기 진단</h2>
           <p class="panel__sub">지금 기록으로 계산한 결과예요</p>
         </div>
       </div>
@@ -1120,7 +1121,8 @@
 
     <p class="foot">
       <span class="foot__heart">💜</span>
-      <b id="footMonth">2026년 12월</b> 가계부 · 입력한 내용은 <b>이 브라우저에만</b> 저장돼요.<br>
+      <b id="footMonth">11/12 ~ 12/11 주기</b> 가계부 · 입력한 내용은 <b>이 브라우저에만</b> 저장돼요.<br>
+      카드 결제 주기(매월 12일 ~ 다음 달 11일) 기준이에요.<br>
       계좌·카드번호 같은 민감한 정보는 담지 않았어요.<br>
       <a href="./index.html">✨ 생활 현황판으로 돌아가기</a>
     </p>
@@ -1134,11 +1136,11 @@
     <div class="sheet__grip"></div>
     <h2 class="sheet__title" id="sheetTitle">이 가계부에 대해</h2>
     <div class="sheet__list">
-      <div class="sheet__item"><span>🛟</span><div><b>남은 가용 예산</b> = 월 실수령액 − 월 고정비 − 이번 달 변동 지출. 하루 권장 한도는 그 금액을 남은 날수로 나눈 값이에요.</div></div>
+      <div class="sheet__item"><span>🛟</span><div><b>남은 가용 예산</b> = 월 실수령액 − 월 고정비 − 이번 주기(매월 12일~다음 달 11일) 지출. 하루 권장 한도는 그 금액을 리셋까지 남은 날수로 나눈 값이에요.</div></div>
       <div class="sheet__item"><span>🏠</span><div><b>고정비</b>는 한 번 넣어 두면 매달 자동으로 계산에 들어가요. 금액이 바뀌면 그 숫자만 고쳐 주세요.</div></div>
       <div class="sheet__item"><span>✏️</span><div><b>지출 기록</b>은 탭 한 번이면 끝나요. 지운 항목은 아래 <b>되돌리기</b>로 살릴 수 있어요.</div></div>
       <div class="sheet__item"><span>🏢</span><div><b>회사 선지출</b>은 지출 기록에서 토글을 켜서 넣으면 <b>회사 청구</b> 탭과 상단 배너에 쌓여요. 개인 변동 지출 합계에서는 빠지고, 재정신청하고 체크하면 대기 금액에서 사라집니다.</div></div>
-      <div class="sheet__item"><span>📅</span><div>왼쪽·오른쪽 화살표로 <b>다른 달</b>을 볼 수 있어요. 달마다 지출이 따로 쌓여요. (회사 선지출 배너는 달과 상관없이 미청구가 남아 있으면 계속 떠요.)</div></div>
+      <div class="sheet__item"><span>📅</span><div>왼쪽·오른쪽 화살표로 <b>다른 결제 주기</b>를 볼 수 있어요. 주기는 <b>매월 12일 ~ 다음 달 11일</b>이고, 12일 이전 결제는 이전 주기로 들어가요. (회사 선지출 배너는 주기와 상관없이 미청구가 남아 있으면 계속 떠요.)</div></div>
       <div class="sheet__item"><span>🔒</span><div>모든 기록은 <b>이 브라우저에만</b> 저장되고 다른 기기와는 동기화되지 않아요.</div></div>
       <div class="sheet__item"><span>✨</span><div><a href="./index.html">생활 현황판</a>과 오가면서 쓸 수 있어요.</div></div>
     </div>
@@ -1157,26 +1159,29 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   var INCOME_DEFAULT = 2489864;
-  var START_MONTH    = "2026-12";
+  var CYCLE_START_DAY = 12;   /* 카드 결제 주기: 매월 12일 ~ 다음 달 11일 */
   var STORE          = "daeun-budget-v1";
-  var SEED_KEY       = "daeun-budget-seed-v2";
+  var SEED_KEY       = "daeun-budget-seed-v3";
 
-  /* 처음 한 번만 병합하는 초기 내역 (카드 내역 11/28~11/30) */
+  /* 처음 한 번만 병합하는 초기 내역 (확인된 카드 결제 11/22~11/30) */
   var SEED_ITEMS = [
-    { id: "seed-v2-coop-cavigy",  date: "2026-11-30", amount: 48454, memo: "주식회사 캐비지 (회사 선지출)", cat: "shop",  company: true,  claimed: false },
-    { id: "seed-v2-coop-coupang", date: "2026-11-29", amount: 41130, memo: "쿠팡 (회사 선지출)",            cat: "shop",  company: true,  claimed: false },
-    { id: "seed-v2-kakao",        date: "2026-11-30", amount: 16372, memo: "카카오쇼핑하기",               cat: "shop",  company: false, claimed: false },
-    { id: "seed-v2-innercoffee",  date: "2026-11-29", amount: 10600, memo: "이너커피",                   cat: "cafe",  company: false, claimed: false },
-    { id: "seed-v2-ikea",         date: "2026-11-28", amount: 23750, memo: "이케아 고양점",                cat: "food",  company: false, claimed: false }
+    { id: "seed-v2-coop-cavigy",  date: "2026-11-30", amount: 48454, memo: "주식회사 캐비지 (회사 선지출)", cat: "shop",  company: true,  claimed: false, check: false },
+    { id: "seed-v2-coop-coupang", date: "2026-11-29", amount: 41130, memo: "쿠팡 (회사 선지출)",            cat: "shop",  company: true,  claimed: false, check: false },
+    { id: "seed-v2-kakao",        date: "2026-11-30", amount: 16372, memo: "카카오쇼핑하기",               cat: "shop",  company: false, claimed: false, check: false },
+    { id: "seed-v2-innercoffee",  date: "2026-11-29", amount: 10600, memo: "이너커피",                   cat: "cafe",  company: false, claimed: false, check: false },
+    { id: "seed-v2-ikea",         date: "2026-11-28", amount: 23750, memo: "이케아 고양점",                cat: "food",  company: false, claimed: false, check: false }
   ];
 
   var CATS = [
-    { id: "food",   name: "식비·배달",  emoji: "🍚", color: "#ee7fa4", tint: "#fdeef3" },
-    { id: "cafe",   name: "카페·간식",  emoji: "☕", color: "#eaa347", tint: "#fff4e4" },
-    { id: "dog",    name: "반려견",    emoji: "🐾", color: "#45bd93", tint: "#e7f7f0" },
-    { id: "life",   name: "교통·생활",  emoji: "🚌", color: "#8f6ae6", tint: "#f1ecfe" },
-    { id: "shop",   name: "쇼핑·기타",  emoji: "🛍️", color: "#c07ae0", tint: "#fbeefc" },
-    { id: "health", name: "건강·의료",  emoji: "💊", color: "#3f9ada", tint: "#e9f4fd" }
+    { id: "food",   name: "식비·배달",   emoji: "🍚", color: "#ee7fa4", tint: "#fdeef3" },
+    { id: "cafe",   name: "카페·간식",   emoji: "☕", color: "#eaa347", tint: "#fff4e4" },
+    { id: "dog",    name: "반려견",     emoji: "🐾", color: "#45bd93", tint: "#e7f7f0" },
+    { id: "life",   name: "교통·생활",   emoji: "🚌", color: "#8f6ae6", tint: "#f1ecfe" },
+    { id: "shop",   name: "쇼핑·기타",   emoji: "🛍️", color: "#c07ae0", tint: "#fbeefc" },
+    { id: "health", name: "건강·의료",   emoji: "💊", color: "#3f9ada", tint: "#e9f4fd" },
+    { id: "bill",   name: "보험·통신",   emoji: "🛡️", color: "#5b7fd4", tint: "#eaf0fd" },
+    { id: "sub",    name: "구독·정기",   emoji: "🔁", color: "#d4693f", tint: "#fdeee7" },
+    { id: "donate", name: "기부·나눔",   emoji: "💝", color: "#c9569b", tint: "#fdeaf4" }
   ];
   var CATMAP = {};
   CATS.forEach(function (c) { CATMAP[c.id] = c; });
@@ -1207,6 +1212,28 @@
     var y = Number(m.slice(0, 4)), mo = Number(m.slice(5, 7));
     return new Date(y, mo, 0).getDate();
   }
+
+  /* ── 카드 결제 주기 (매월 12일 ~ 다음 달 11일) ── */
+  /* 주기 키는 시작일의 달 (예: "2026-11" = 2026-11-12 ~ 2026-12-11) */
+  function cycleKeyOf(dateStr) {
+    var y = Number(dateStr.slice(0, 4)), m = Number(dateStr.slice(5, 7)), d = Number(dateStr.slice(8, 10));
+    var k = d >= CYCLE_START_DAY ? m : m - 1;
+    var dt = new Date(y, k - 1, 1);
+    return dt.getFullYear() + "-" + pad2(dt.getMonth() + 1);
+  }
+  function cycleStartDate(key) { return key + "-" + pad2(CYCLE_START_DAY); }
+  function cycleEndDate(key) { return shiftMonth(key, 1) + "-" + pad2(CYCLE_START_DAY - 1); }
+  function cycleShort(key) {
+    var s = cycleStartDate(key), e = cycleEndDate(key);
+    return Number(s.slice(5, 7)) + "/" + Number(s.slice(8, 10)) + " ~ " + Number(e.slice(5, 7)) + "/" + Number(e.slice(8, 10)) + " 주기";
+  }
+  function cycleFull(key) {
+    return cycleStartDate(key) + " ~ " + cycleEndDate(key);
+  }
+  function dateDiffDays(a, b) {
+    var pa = a.split("-").map(Number), pb = b.split("-").map(Number);
+    return Math.round((Date.UTC(pb[0], pb[1] - 1, pb[2]) - Date.UTC(pa[0], pa[1] - 1, pa[2])) / 86400000);
+  }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function num(v) { return Number(String(v == null ? "" : v).replace(/[^\d]/g, "")) || 0; }
   function dayLabel(date) {
@@ -1217,7 +1244,9 @@
 
   /* ── 상태 ────────────────────────────── */
   var state = { income: INCOME_DEFAULT, fixed: [], expenses: [] };
-  var viewMonth = (curMonth() > START_MONTH ? curMonth() : START_MONTH);
+  var todayCache = todayStr();
+  var curCycle = cycleKeyOf(todayCache);
+  var viewCycle = curCycle;
 
   (function load() {
     var raw = null;
@@ -1244,6 +1273,7 @@
           cat: CATMAP[e.cat] ? e.cat : "shop",
           company: !!e.company,
           claimed: !!e.claimed,
+          check: !!e.check,
           ts: Number(e.ts) || 0
         };
       });
@@ -1261,7 +1291,7 @@
       if (exists) return;
       state.expenses.push({
         id: s.id, date: s.date, amount: s.amount, memo: s.memo,
-        cat: s.cat, company: s.company, claimed: s.claimed, ts: 0
+        cat: s.cat, company: s.company, claimed: s.claimed, check: !!s.check, ts: 0
       });
       added++;
     });
@@ -1287,36 +1317,48 @@
   function calc() {
     var income = state.income;
     var fixed = state.fixed.reduce(function (s, f) { return s + f.amount; }, 0);
+    var cStart = cycleStartDate(viewCycle);
+    var cEnd = cycleEndDate(viewCycle);
     var list = state.expenses.filter(function (e) {
-      return !e.company && e.date.slice(0, 7) === viewMonth;
+      return !e.company && e.date >= cStart && e.date <= cEnd;
     });
     var variable = list.reduce(function (s, e) { return s + e.amount; }, 0);
 
     /* 회사 선지출은 개인 지출과 분리해 전체 기간으로 집계 */
     var coopAll = state.expenses.filter(function (e) { return e.company; });
-    var coopPending = coopAll.filter(function (e) { return !e.claimed; });
+    var coopPending = coopAll.filter(function (e) { return !e.claimed && !e.check; });
+    var coopCheck = coopAll.filter(function (e) { return !e.claimed && e.check; });
     var coopDone = coopAll.filter(function (e) { return e.claimed; });
     var coopPendingSum = coopPending.reduce(function (s, e) { return s + e.amount; }, 0);
+    var coopCheckSum = coopCheck.reduce(function (s, e) { return s + e.amount; }, 0);
     var coopDoneSum = coopDone.reduce(function (s, e) { return s + e.amount; }, 0);
+
     var left = income - fixed - variable;
-    var dim = daysInMonth(viewMonth);
-    var cm = curMonth();
-    var remain;
-    if (viewMonth === cm) remain = dim - Number(todayStr().slice(8, 10)) + 1;
-    else if (viewMonth > cm) remain = dim;
-    else remain = 0;
-    var elapsed;
-    if (viewMonth === cm) elapsed = Number(todayStr().slice(8, 10));
-    else if (viewMonth > cm) elapsed = 0;
-    else elapsed = dim;
+    var totalDays = dateDiffDays(cStart, cEnd) + 1;
+    var remain, elapsed, dday;
+    if (viewCycle === curCycle) {
+      remain = dateDiffDays(todayCache, cEnd) + 1;
+      elapsed = dateDiffDays(cStart, todayCache) + 1;
+      dday = dateDiffDays(todayCache, cEnd);
+    } else if (viewCycle > curCycle) {
+      remain = totalDays; elapsed = 0; dday = null;
+    } else {
+      remain = 0; elapsed = totalDays; dday = null;
+    }
+    if (remain < 0) remain = 0;
+    if (elapsed < 0) elapsed = 0;
     var perDay = remain > 0 ? Math.floor(Math.max(left, 0) / remain) : 0;
+    var dailyAvg = elapsed > 0 ? Math.round(variable / elapsed) : 0;
+
     return {
       income: income, fixed: fixed, variable: variable, left: left,
-      dim: dim, remain: remain, elapsed: elapsed, perDay: perDay,
+      dim: totalDays, remain: remain, elapsed: elapsed, perDay: perDay, dailyAvg: dailyAvg, dday: dday,
+      start: cStart, end: cEnd,
       list: list, spent: fixed + variable,
       coop: {
-        all: coopAll, pending: coopPending, done: coopDone,
-        pendingSum: coopPendingSum, doneSum: coopDoneSum
+        all: coopAll, pending: coopPending, checkItems: coopCheck, done: coopDone,
+        pendingSum: coopPendingSum, checkSum: coopCheckSum, doneSum: coopDoneSum,
+        checkCount: coopCheck.length
       },
       cats: CATS.map(function (c) {
         var sum = list.filter(function (e) { return e.cat === c.id; })
@@ -1360,19 +1402,22 @@
 
   /* ── 렌더: 헤더·KPI ──────────────────── */
   function renderHead(c) {
-    $("#heroSub").textContent = "월 실수령 " + won(c.income) + "원 기준 · " + monthLabel(viewMonth);
-    $("#monthLabel").textContent = monthLabel(viewMonth);
-    $("#footMonth").textContent = monthLabel(viewMonth);
+    $("#heroSub").textContent = "월 실수령 " + won(c.income) + "원 기준 · " + cycleFull(viewCycle);
+    $("#monthLabel").textContent = cycleShort(viewCycle);
+    $("#footMonth").textContent = cycleShort(viewCycle);
 
-    var cm = curMonth();
     var note;
-    if (viewMonth === cm) note = "남은 " + c.remain + "일";
-    else if (viewMonth > cm) note = "시작 전 · " + c.dim + "일";
-    else note = "지난 달";
+    if (viewCycle === curCycle) {
+      note = c.dday === 0 ? "오늘 리셋 · 결제일 12일" : "리셋까지 D-" + c.dday + " · " + c.remain + "일 남음";
+    } else if (viewCycle > curCycle) {
+      note = "시작 전 · " + c.dim + "일";
+    } else {
+      note = "지난 주기 · " + c.dim + "일";
+    }
     $("#monthNote").textContent = note;
 
     $("#kpiIncome").innerHTML = won(c.income) + "<small>원</small>";
-    $("#kpiIncomeMeta").textContent = monthLabel(viewMonth) + " 기준 · 세후";
+    $("#kpiIncomeMeta").textContent = "매월 12일~11일 주기 기준 · 세후";
 
     var fixedNum = $("#kpiFixed"), fixedMeta = $("#kpiFixedMeta");
     fixedNum.innerHTML = won(c.fixed) + "<small>원</small>";
@@ -1392,9 +1437,8 @@
       varMeta.textContent = "아직 기록이 없어요";
     } else {
       varNum.parentNode.classList.remove("is-empty");
-      var avg = c.elapsed > 0 ? Math.round(c.variable / c.elapsed) : 0;
       varMeta.textContent = c.elapsed > 0
-        ? c.list.length + "건 · 하루 평균 " + won(avg) + "원"
+        ? c.list.length + "건 · 하루 평균 " + won(c.dailyAvg) + "원"
         : c.list.length + "건 기록";
     }
 
@@ -1410,13 +1454,13 @@
       leftNum.classList.remove("is-over");
       leftMeta.textContent = c.remain > 0
         ? "하루 " + won(c.perDay) + "원 · 남은 " + c.remain + "일"
-        : "이번 달 계산이 끝났어요";
+        : "이번 주기 계산이 끝났어요";
     }
   }
 
   /* ── 렌더: 흐름 ──────────────────────── */
   function renderFlow(c) {
-    $("#flowSub").textContent = monthLabel(viewMonth) + " · 실수령에서 고정비와 변동 지출을 뺀 금액" +
+    $("#flowSub").textContent = cycleShort(viewCycle) + " · 실수령에서 고정비와 변동 지출을 뺀 금액" +
       (c.coop.all.length ? " (회사 선지출 제외)" : "");
 
     var badge = $("#flowBadge");
@@ -1468,7 +1512,7 @@
     } else if (c.remain > 0) {
       $("#perDayMeta").innerHTML = "남은 " + c.remain + "일로 나눴어요";
     } else {
-      $("#perDayMeta").innerHTML = "이번 달이 끝났어요";
+      $("#perDayMeta").innerHTML = "이번 주기가 끝났어요";
     }
   }
 
@@ -1523,12 +1567,12 @@
     var rows = sortedExpenses(c.list);
 
     $("#varSub").textContent = rows.length
-      ? monthLabel(viewMonth) + " · " + rows.length + "건 · 합계 " + won(c.variable) + "원"
-      : monthLabel(viewMonth) + " · 아직 기록이 없어요";
+      ? cycleShort(viewCycle) + " · " + rows.length + "건 · 합계 " + won(c.variable) + "원"
+      : cycleShort(viewCycle) + " · 아직 기록이 없어요";
     $("#varCount").textContent = rows.length + "건";
 
     if (!rows.length) {
-      $("#varList").innerHTML = emptyHTML("🧾", "이번 달 지출이 아직 없어요", "위에서 ＋ 지출 기록하기로 한 줄씩 남겨 보세요");
+      $("#varList").innerHTML = emptyHTML("🧾", "이번 주기 지출이 아직 없어요", "위에서 ＋ 지출 기록하기로 한 줄씩 남겨 보세요");
       return;
     }
 
@@ -1551,7 +1595,7 @@
         g.items.map(function (e) { return expRowHTML(e, false); }).join("");
     }).join("");
 
-    html += '<div class="total"><span>이번 달 합계</span><b>' + won(c.variable) + "원</b></div>";
+    html += '<div class="total"><span>이번 주기 합계</span><b>' + won(c.variable) + "원</b></div>";
     $("#varList").innerHTML = html;
   }
 
@@ -1562,7 +1606,7 @@
       return;
     }
     $("#recentCard").innerHTML = rows.map(function (e) { return expRowHTML(e, true); }).join("") +
-      '<div class="total"><span>이번 달 변동 지출 합계</span><b>' + won(c.variable) + "원</b></div>";
+      '<div class="total"><span>이번 주기 변동 지출 합계</span><b>' + won(c.variable) + "원</b></div>";
   }
 
   /* ── 렌더: 고정비 ────────────────────── */
@@ -1626,15 +1670,15 @@
       desc = "실수령액 " + won(c.income) + "원은 넣어 뒀어요. 고정비와 지출을 기록하면 하루 한도와 진단이 바로 채워져요.";
     } else if (over) {
       icon = "🚨";
-      title = "이번 달은 " + won(-c.left) + "원 초과예요";
+      title = "이번 주기는 " + won(-c.left) + "원 초과예요";
       desc = "남은 " + c.remain + "일 동안 하루 <b>" + won(Math.ceil(-c.left / Math.max(c.remain, 1))) +
              "원</b>씩 덜 쓰면 0원으로 돌아와요. 아래에서 줄일 곳부터 하나씩 손대 보세요.";
     } else {
       icon = "🛟";
-      title = "이번 달은 " + won(c.left) + "원 남았어요";
+      title = "이번 주기는 " + won(c.left) + "원 남았어요";
       desc = c.remain > 0
         ? "남은 " + c.remain + "일 기준 하루 <b>" + won(c.perDay) + "원</b>이면 딱 맞아요. 이 선만 넘지 않으면 마이너스는 안 나요."
-        : "이번 달은 이미 끝났어요. 다음 달은 하루 한도를 먼저 정해 두면 훨씬 편해져요.";
+        : "이번 주기는 이미 끝났어요. 다음 주기는 리셋일(12일)에 하루 한도를 먼저 정해 두면 훨씬 편해져요.";
     }
 
     var diag = $("#diagCard");
@@ -1658,7 +1702,7 @@
       now.push({
         icon: "🥡",
         title: "배달·카페를 30%만 줄이기",
-        desc: "이번 달 식비·배달 <b>" + won(food) + "원</b>, 카페·간식 <b>" + won(cafe) + "원</b>, 합쳐서 " + won(spend) + "원이에요. " +
+        desc: "이번 주기 식비·배달 <b>" + won(food) + "원</b>, 카페·간식 <b>" + won(cafe) + "원</b>, 합쳐서 " + won(spend) + "원이에요. " +
               "30%만 줄이면 <b>" + won(Math.round(spend * 0.3)) + "원</b>이 그대로 남아요.",
         tag: "월 " + won(Math.round(spend * 0.3)) + "원 절약"
       });
@@ -1666,7 +1710,7 @@
       now.push({
         icon: "🥡",
         title: "배달·카페부터 보이게 만들기",
-        desc: "이번 달엔 아직 식비·배달과 카페·간식 기록이 없어요. 이 두 항목만 따로 남겨도 새는 돈이 바로 보여요.",
+        desc: "이번 주기엔 아직 식비·배달과 카페·간식 기록이 없어요. 이 두 항목만 따로 남겨도 새는 돈이 바로 보여요.",
         tag: "첫 기록 남기기"
       });
     }
@@ -1690,7 +1734,7 @@
       now.push({
         icon: "🐾",
         title: "반려견 지출은 정기배송으로 묶기",
-        desc: "이번 달 반려견 지출은 <b>" + won(dog) + "원</b>. 사료·패드·간식을 정기배송으로 묶으면 금액이 고정돼서 예측이 쉬워져요.",
+        desc: "이번 주기 반려견 지출은 <b>" + won(dog) + "원</b>. 사료·패드·간식을 정기배송으로 묶으면 금액이 고정돼서 예측이 쉬워져요.",
         tag: "변동 → 고정"
       });
     }
@@ -1721,13 +1765,13 @@
     /* 다음 달 습관 */
     var habit = [
       { icon: "🗓️", title: "월급날에 다음 달 한도 정하기",
-        desc: "월급 들어온 날, 남은 예산을 남은 날수로 나눠 하루 한도를 정해 두세요. 이번 달 기준 <b>" + won(c.perDay) + "원</b>이에요." },
+        desc: "카드 결제일 다음 날(12일)에 리셋되면, 그날 남은 예산을 남은 날수로 나눠 하루 한도를 정해 두세요. 이번 기준 <b>" + won(c.perDay) + "원</b>이에요." },
       { icon: "🧺", title: "주 1회, 10분 정리",
         desc: "일요일 저녁에 이번 주 지출을 한 번 훑어보면 빠진 기록과 새는 돈이 같이 보여요." },
       { icon: "🛟", title: "마이너스일 때 손대는 순서",
         desc: "구독 해지 → 배달 횟수 → 쇼핑 보류 → 다음 달 고정비 조정. 고정비부터 줄여야 다음 달이 가벼워져요." },
       { icon: "🎁", title: "남은 돈은 먼저 떼어 두기",
-        desc: "이번 달이 남으면 그 금액의 절반은 따로 옮겨 두세요. 다음 달 변동 지출이 줄어요." }
+        desc: "이번 주기가 남으면 그 금액의 절반은 따로 옮겨 두세요. 다음 주기 변동 지출이 줄어요." }
     ];
 
     $("#tipsHabit").innerHTML = habit.map(function (t) {
@@ -1743,6 +1787,8 @@
 
   /* ── 렌더: 회사 선지출 · 청구 ────────── */
   function coopRowHTML(e) {
+    var meta = dayLabel(e.date) + " · " + (e.claimed ? "청구 완료" : "청구 대기");
+    if (!e.claimed && e.check) meta += " · 확인 필요";
     return '<div class="cooprow' + (e.claimed ? " is-done" : "") + '">' +
       '<label class="cooprow__tap">' +
         '<input type="checkbox" data-claim="' + e.id + '"' + (e.claimed ? " checked" : "") +
@@ -1750,7 +1796,7 @@
         '<span class="cooprow__box" aria-hidden="true"></span>' +
         '<span class="cooprow__body">' +
           '<span class="cooprow__title">' + esc(displayName(e)) + "</span>" +
-          '<span class="cooprow__meta">' + dayLabel(e.date) + " · " + (e.claimed ? "청구 완료" : "청구 대기") + "</span>" +
+          '<span class="cooprow__meta">' + meta + "</span>" +
         "</span>" +
       "</label>" +
       '<span class="cooprow__amt">' + won(e.amount) + "원</span>" +
@@ -1760,11 +1806,12 @@
 
   function renderCoop(c) {
     var pending = sortedExpenses(c.coop.pending);
+    var checks = sortedExpenses(c.coop.checkItems);
     var done = sortedExpenses(c.coop.done);
 
-    /* 상단 배너 — 달과 무관하게 항상 표시 */
+    /* 상단 배너 — 결제 주기와 무관하게 항상 표시 */
     var banner = $("#coopBanner");
-    if (c.coop.pendingSum > 0) {
+    if (c.coop.pendingSum > 0 || c.coop.checkSum > 0) {
       banner.classList.remove("is-clear");
       $("#coopTotal").textContent = won(c.coop.pendingSum);
       $("#coopBadge").textContent = pending.length + "건 대기";
@@ -1772,6 +1819,9 @@
         return displayName(e) + " " + won(e.amount);
       }).join(" · ");
       if (pending.length > 3) names += " 외 " + (pending.length - 3) + "건";
+      if (c.coop.checkSum > 0) {
+        names += (names ? " · " : "") + "확인 필요 " + checks.length + "건 " + won(c.coop.checkSum) + "원";
+      }
       $("#coopMeta").textContent = names + " · 탭해서 청구 완료 체크";
     } else {
       banner.classList.add("is-clear");
@@ -1783,8 +1833,10 @@
     }
 
     /* 목록 */
-    $("#coopSub").textContent = pending.length
-      ? "미청구 " + pending.length + "건 · " + won(c.coop.pendingSum) + "원" + (done.length ? " / 완료 " + done.length + "건" : "")
+    $("#coopSub").textContent = (pending.length || checks.length)
+      ? "미청구 " + pending.length + "건 · " + won(c.coop.pendingSum) + "원" +
+        (checks.length ? " (+확인 필요 " + checks.length + "건 · " + won(c.coop.checkSum) + "원)" : "") +
+        (done.length ? " / 완료 " + done.length + "건" : "")
       : (done.length ? "미청구 없음 · 완료 " + done.length + "건" : "아직 기록된 회사 선지출이 없어요");
     $("#coopCount").textContent = pending.length ? pending.length + "건 대기" : "완료";
     $("#coopCount").classList.toggle("is-done", pending.length === 0);
@@ -1803,6 +1855,15 @@
           "</div>" +
         "</div>" +
         pending.map(coopRowHTML).join("");
+    }
+    if (checks.length) {
+      html += '<div class="catrow" style="padding:9px 15px 7px;background:#fffbf5">' +
+          '<div class="catrow__top" style="margin-bottom:0">' +
+            '<span class="catrow__name" style="font-size:11.5px;font-weight:800;color:#a4620f">확인 필요</span>' +
+            '<span class="catrow__amt" style="font-size:11.5px;color:#a4620f">' + won(c.coop.checkSum) + "원</span>" +
+          "</div>" +
+        "</div>" +
+        checks.map(coopRowHTML).join("");
     }
     if (done.length) {
       html += '<div class="catrow" style="padding:9px 15px 7px;background:#f7fcf9">' +
@@ -1888,13 +1949,13 @@
 
   /* ── 월 이동 ─────────────────────────── */
   function setMonth(m) {
-    viewMonth = m;
+    viewCycle = m;
     var d = defaultDate();
     $("#expDate").value = d;
     render();
   }
-  $("#prevMonth").addEventListener("click", function () { setMonth(shiftMonth(viewMonth, -1)); });
-  $("#nextMonth").addEventListener("click", function () { setMonth(shiftMonth(viewMonth, 1)); });
+  $("#prevMonth").addEventListener("click", function () { setMonth(shiftMonth(viewCycle, -1)); });
+  $("#nextMonth").addEventListener("click", function () { setMonth(shiftMonth(viewCycle, 1)); });
 
   /* ── 카테고리 칩 ─────────────────────── */
   var pickedCat = "food";
@@ -1940,7 +2001,10 @@
 
   /* ── 날짜 기본값 ─────────────────────── */
   function defaultDate() {
-    return viewMonth === curMonth() ? todayStr() : viewMonth + "-01";
+    if (viewCycle === curCycle) return todayCache;
+    var s = cycleStartDate(viewCycle), e = cycleEndDate(viewCycle);
+    if (s <= todayCache && todayCache <= e) return todayCache;
+    return s;
   }
   $("#expDate").value = defaultDate();
 
@@ -2002,10 +2066,10 @@
       return;
     }
 
-    var m = date.slice(0, 7);
-    if (m !== viewMonth) {
-      viewMonth = m;
-      toast(won(amount) + "원 기록했어요 · " + monthLabel(m) + "로 이동했어요");
+    var m = cycleKeyOf(date);
+    if (m !== viewCycle) {
+      viewCycle = m;
+      toast(won(amount) + "원 기록했어요 · " + cycleShort(m) + "로 이동했어요");
     } else {
       toast(won(amount) + "원 기록했어요");
     }
