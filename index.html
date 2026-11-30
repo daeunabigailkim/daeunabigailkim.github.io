@@ -101,10 +101,26 @@
     color:rgba(255,255,255,.82);
     letter-spacing:-.005em;
   }
+  .hero__actions{flex:none;display:flex;align-items:center;gap:6px;margin-top:-2px}
+  .hero__link{
+    flex:none;
+    display:inline-flex;align-items:center;gap:3px;
+    padding:8px 10px;
+    border-radius:11px;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:-.02em;
+    white-space:nowrap;
+    color:#fff;
+    text-decoration:none;
+    background:rgba(255,255,255,.17);
+    border:1px solid rgba(255,255,255,.3);
+    transition:background .2s;
+  }
+  .hero__link:active{background:rgba(255,255,255,.32)}
   .hero__menu{
     flex:none;
     width:36px;height:36px;
-    margin-top:-2px;
     border-radius:12px;
     display:grid;place-items:center;
     background:rgba(255,255,255,.16);
@@ -676,9 +692,12 @@
         <h1 class="hero__title">✨ 다은님의 생활 현황판</h1>
         <p class="hero__sub">2026-11-30 (월) 기준 · 진행 중인 일과 루틴</p>
       </div>
-      <button class="hero__menu" id="menuBtn" aria-label="현황판 안내 열기">
-        <span aria-hidden="true"></span>
-      </button>
+      <div class="hero__actions">
+        <a class="hero__link" href="./budget.html">💸 가계부</a>
+        <button class="hero__menu" id="menuBtn" aria-label="현황판 안내 열기">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
 
     <nav class="tabs" role="tablist" aria-label="현황 보기 선택">
@@ -1104,6 +1123,7 @@
       <div class="sheet__item"><span>✅</span><div>왼쪽 동그라미를 누르면 완료 처리되고, <b>이 브라우저에만</b> 저장돼요. 다른 기기와는 동기화되지 않아요.</div></div>
       <div class="sheet__item"><span>🔒</span><div>계정·비밀번호 같은 민감한 정보는 담지 않았어요.</div></div>
       <div class="sheet__item"><span>👆</span><div>위의 요약 카드를 누르면 해당 현황으로 바로 이동해요.</div></div>
+      <div class="sheet__item"><span>💸</span><div>월 실수령·고정비·지출을 정리하는 <a href="./budget.html" style="color:#6b47d6;font-weight:800;text-decoration:none">가계부</a>도 같은 곳에 있어요.</div></div>
     </div>
     <button class="sheet__close" data-close>닫기</button>
   </div>
