@@ -1202,7 +1202,9 @@
     } else {
       varNum.parentNode.classList.remove("is-empty");
       var avg = c.elapsed > 0 ? Math.round(c.variable / c.elapsed) : 0;
-      varMeta.textContent = c.list.length + "건 · 하루 평균 " + won(avg) + "원";
+      varMeta.textContent = c.elapsed > 0
+        ? c.list.length + "건 · 하루 평균 " + won(avg) + "원"
+        : c.list.length + "건 기록";
     }
 
     var leftNum = $("#kpiLeft"), leftMeta = $("#kpiLeftMeta");
@@ -1434,7 +1436,7 @@
       icon = "🚨";
       title = "이번 달은 " + won(-c.left) + "원 초과예요";
       desc = "남은 " + c.remain + "일 동안 하루 <b>" + won(Math.ceil(-c.left / Math.max(c.remain, 1))) +
-             "원</b>씩 덜 쓰면 0원으로 돌아와요. 먼저 줄일 곳은 아래에서 큰 것부터.";
+             "원</b>씩 덜 쓰면 0원으로 돌아와요. 아래에서 줄일 곳부터 하나씩 손대 보세요.";
     } else {
       icon = "🛟";
       title = "이번 달은 " + won(c.left) + "원 남았어요";
@@ -1712,9 +1714,7 @@
 
     amtEl.value = "";
     memoEl.value = "";
-    dateEl.value = defaultDate();
     render();
-    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   /* ── 폼: 고정비 ──────────────────────── */
