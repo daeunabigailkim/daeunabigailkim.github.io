@@ -1059,6 +1059,7 @@
               <option value="보험"></option>
               <option value="구독료"></option>
               <option value="LG 구독"></option>
+              <option value="정기후원"></option>
               <option value="카드결제"></option>
               <option value="대출·이자"></option>
               <option value="전세이자"></option>
@@ -1167,7 +1168,7 @@
   var SEED_KEY       = "daeun-budget-seed-v6";
   var SEED_KEY_PREV  = "daeun-budget-seed-v5-prev";
   /* 고정비 시드 버전 키 — 이 값을 올리면 기존 브라우저에도 "없는 항목만" 병합됩니다 */
-  var SEED_FIXED_KEY = "daeun-budget-fixed-seed-v2";
+  var SEED_FIXED_KEY = "daeun-budget-fixed-seed-v3";
 
   /* 처음 한 번만 병합하는 초기 내역 — 확정된 카드 결제 11/12 ~ 11/30
      (이미 기록이 있는 항목은 id로 건너뛰고, 없는 항목만 채워 넣습니다) */
@@ -1201,8 +1202,7 @@
     /* ── 11/16 (월) ── */
     { id: "s5-1116-cu",         date: "2026-11-16", amount: 2700,   memo: "씨유CU 아현아이파크점",       cat: "life" },
     { id: "s5-1116-myeonggung", date: "2026-11-16", amount: 2000,   memo: "명궁",                        cat: "food" },
-    { id: "s5-1116-meritz",     date: "2026-11-16", amount: 31980,  memo: "메리츠화재 (대한항공 030)",   cat: "health" },
-    { id: "s5-1116-worldvision",date: "2026-11-16", amount: 30000,  memo: "월드비전 (정기후원)",         cat: "donate" },
+    /* 메리츠화재 31,980 · 월드비전 30,000 → 매달 고정비로 이동(변동 지출에서 제외) */
     /* ── 11/18 (수) ── */
     { id: "s5-1118-cu",         date: "2026-11-18", amount: 2800,   memo: "씨유CU 마포환일길점",        cat: "life" },
     /* ── 11/19 (목) ── */
@@ -1232,7 +1232,7 @@
     { id: "s6-1124-coop-eats",  date: "2026-11-24", amount: 11000,  memo: "쿠팡이츠 (회사 식대 청구분)",  cat: "food", company: true },
     /* ── 11/25 (수) ── */
     { id: "s5-1125-baemin",     date: "2026-11-25", amount: 1990,   memo: "배민클럽 (구독)",             cat: "sub" },
-    { id: "s5-1125-relief",     date: "2026-11-25", amount: 10000,  memo: "전국재해구호협회 후원금 (정기후원)", cat: "donate" },
+    /* 전국재해구호협회 10,000 → 매달 고정비로 이동(변동 지출에서 제외) */
     { id: "s5-1125-gs25",       date: "2026-11-25", amount: 4000,   memo: "GS25 방배내방점",            cat: "life" },
     { id: "s6-1125-coop-hodol", date: "2026-11-25", amount: 11000,  memo: "호돌이 (회사 식대 청구분)",    cat: "food", company: true },
     /* ── 11/26 (목) ── */
@@ -1268,6 +1268,10 @@
     "seed-v2-ikea":         "s5-1128-ikea-food"
   };
 
+  /* 고정비로 옮긴 지출 — 변동 지출에 남아 있으면 한 번만 자동 제안(이중 계산 방지) */
+  var PRUNE_KEY = "daeun-budget-prune-v1";
+  var PRUNE_EXPENSE_IDS = ["s5-1116-meritz", "s5-1116-worldvision", "s5-1125-relief"];
+
   /* 고정비 초기 항목 — 같은 이름의 고정비가 이미 있으면 손대지 않습니다 */
   var SEED_FIXED_ITEMS = [
     {
@@ -1279,7 +1283,10 @@
     },
     { id: "fx-lg-sub-1", name: "LG 구독 (1)", amount: 22900, memo: "LG 구독 서비스", rule: null },
     { id: "fx-lg-sub-2", name: "LG 구독 (2)", amount: 59000, memo: "LG 구독 서비스", rule: null },
-    { id: "fx-lg-sub-3", name: "LG 구독 (3)", amount: 26900, memo: "LG 구독 서비스", rule: null }
+    { id: "fx-lg-sub-3", name: "LG 구독 (3)", amount: 26900, memo: "LG 구독 서비스", rule: null },
+    { id: "fx-meritz", name: "메리츠화재", amount: 31980, memo: "매달 카드 결제 · 보험료", rule: null },
+    { id: "fx-worldvision", name: "월드비전", amount: 30000, memo: "매달 카드 결제 · 정기후원", rule: null },
+    { id: "fx-relief", name: "전국재해구호협회", amount: 10000, memo: "매달 카드 결제 · 정기후원", rule: null }
   ];
 
   var CATS = [
@@ -1471,6 +1478,19 @@
         changed = true;
       });
       try { localStorage.setItem(SEED_FIXED_KEY, "1"); } catch (e) {}
+    })();
+
+    /* 고정비로 옮긴 3건을 변동 지출에서 제거 — 기존 브라우저에 같은 id가 남아 있으면 지웁니다 */
+    (function pruneMovedExpenses() {
+      var already = false;
+      try { already = localStorage.getItem(PRUNE_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var before = state.expenses.length;
+      state.expenses = state.expenses.filter(function (e) {
+        return PRUNE_EXPENSE_IDS.indexOf(e.id) === -1;
+      });
+      if (state.expenses.length !== before) changed = true;
+      try { localStorage.setItem(PRUNE_KEY, "1"); } catch (e) {}
     })();
 
     if (changed) save();
@@ -1790,7 +1810,8 @@
   function fixedIcon(name) {
     if (/월세|관리비|집|주거/.test(name)) return { e: "🏠", t: "#f1ecfe" };
     if (/통신|휴대|인터넷|폰/.test(name)) return { e: "📱", t: "#e9f4fd" };
-    if (/보험/.test(name)) return { e: "🛡️", t: "#e7f7f0" };
+    if (/보험|화재/.test(name)) return { e: "🛡️", t: "#e7f7f0" };
+    if (/후원|기부|나눔|월드비전|재해|구호/.test(name)) return { e: "💝", t: "#fdeaf4" };
     if (/구독|넷플|유튜브|멜론|정기/.test(name)) return { e: "🎬", t: "#fff4e4" };
     if (/카드|결제/.test(name)) return { e: "💳", t: "#fdeef3" };
     if (/대출|이자|할부/.test(name)) return { e: "🏦", t: "#f1ecfe" };
