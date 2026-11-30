@@ -364,6 +364,8 @@
   .note b{font-weight:800;color:#c02b58}
   .note--violet{color:#5b3fb4;background:linear-gradient(100deg,#f5f0ff,#faf8ff);border-color:#e8dffd}
   .note--violet b{color:#5b3fb4}
+  .note--amber{color:#8a4b06;background:linear-gradient(100deg,#fff7e9,#fffaf3);border-color:#ffe6c4}
+  .note--amber b{color:#8a4b06}
 
   /* ── 흐름(분배 바) ────────────────────── */
   .flow{padding:14px 15px 13px}
@@ -670,6 +672,94 @@
     padding:2px 0;
   }
 
+  /* ── 회사 선지출 · 재정신청 ───────────── */
+  .coop{
+    display:block;width:100%;text-align:left;
+    position:relative;overflow:hidden;
+    margin:0 0 14px;
+    padding:13px 15px 12px;
+    border-radius:18px;
+    background:linear-gradient(122deg,#fff7e9 0%,#fff2e3 46%,#ffeff5 100%);
+    border:1.5px solid #ffdfb9;
+    box-shadow:0 6px 18px rgba(196,120,26,.12);
+    transition:transform .18s var(--ease),box-shadow .2s;
+  }
+  .coop:active{transform:scale(.985)}
+  .coop::after{
+    content:"";position:absolute;right:-26px;top:-36px;width:106px;height:106px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,rgba(255,190,110,.34),rgba(255,190,110,0) 70%);
+  }
+  .coop__top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .coop__label{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#a4620f;letter-spacing:-.015em}
+  .coop__label i{font-style:normal;font-size:12px}
+  .coop__badge{
+    flex:none;padding:3px 8px;border-radius:999px;
+    font-size:10px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+    color:#fff;background:linear-gradient(135deg,#f0912e,#f6ad52);
+    box-shadow:0 2px 7px rgba(240,145,46,.28);
+    font-variant-numeric:tabular-nums;
+  }
+  .coop__num{position:relative;margin-top:5px;font-size:11px;font-weight:700;color:#8a6a3e;letter-spacing:-.02em}
+  .coop__num b{font-size:23px;font-weight:800;color:#8a4b06;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+  .coop__meta{position:relative;margin-top:3px;font-size:10.5px;color:#b0855a;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.5}
+  .coop.is-clear{background:linear-gradient(122deg,#eefaf3,#e8f7ef);border-color:#cdeedd;box-shadow:0 6px 18px rgba(30,140,100,.1)}
+  .coop.is-clear .coop__label{color:#0f8a63}
+  .coop.is-clear .coop__badge{background:linear-gradient(135deg,#2bb583,#57cd9f);box-shadow:0 2px 7px rgba(43,181,131,.26)}
+  .coop.is-clear .coop__num b{color:#0d7a58}
+  .coop.is-clear .coop__meta{color:#6aa98f}
+
+  /* 회사 청구 목록 */
+  .cooprow{display:flex;align-items:center;gap:8px;padding:11px 13px 11px 12px;border-top:1px solid var(--line)}
+  .cooprow:first-child{border-top:0}
+  .cooprow__tap{flex:1;min-width:0;display:flex;align-items:center;gap:10px;cursor:pointer}
+  .cooprow__tap input{position:absolute;opacity:0;width:0;height:0}
+  .cooprow__box{
+    flex:none;width:23px;height:23px;border-radius:8px;
+    border:1.8px solid #e2dbf2;background:#fff;
+    display:grid;place-items:center;
+    transition:background .18s,border-color .18s,transform .15s;
+  }
+  .cooprow__box::after{
+    content:"";width:10px;height:6px;
+    border-left:2px solid #fff;border-bottom:2px solid #fff;
+    transform:rotate(-45deg) translateY(-1px);
+    opacity:0;transition:opacity .16s;
+  }
+  .cooprow__tap input:checked + .cooprow__box{background:linear-gradient(135deg,#2bb583,#4fc79a);border-color:#2bb583}
+  .cooprow__tap input:checked + .cooprow__box::after{opacity:1}
+  .cooprow__tap input:focus-visible + .cooprow__box{outline:2px solid #b49cf3;outline-offset:2px}
+  .cooprow__body{min-width:0;flex:1}
+  .cooprow__title{display:block;font-size:13px;font-weight:700;color:#332b4d;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cooprow__meta{display:block;margin-top:2px;font-size:10.5px;color:var(--muted);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .cooprow__amt{flex:none;font-size:13.5px;font-weight:800;color:#8a4b06;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+  .cooprow.is-done{background:#fcfdfc}
+  .cooprow.is-done .cooprow__title{color:#a9a3bd;text-decoration:line-through;text-decoration-color:#cdc7dd}
+  .cooprow.is-done .cooprow__amt{color:#b4aec7;text-decoration:line-through;text-decoration-color:#ddd8e8}
+  .cooprow.is-done .cooprow__meta{color:#0f8a63}
+
+  /* 회사 선지출 토글 */
+  .switchrow{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+    padding:11px 12px;border-radius:13px;
+    border:1.5px solid #ece7f7;background:#fbfaff;
+    transition:background .18s,border-color .18s;
+  }
+  .switchrow__text{flex:1;min-width:0}
+  .switchrow__text b{display:block;font-size:12px;font-weight:800;color:#3d3559;letter-spacing:-.02em}
+  .switchrow__text small{display:block;margin-top:2px;font-size:10.2px;color:var(--muted-2);letter-spacing:-.01em;line-height:1.45}
+  .switch{flex:none;width:38px;height:22px;border-radius:999px;background:#e4dff0;position:relative;transition:background .2s}
+  .switch i{position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(60,40,120,.22);transition:transform .2s var(--ease)}
+  .switchrow.is-on{border-color:#f3c98f;background:#fff9ef}
+  .switchrow.is-on .switch{background:linear-gradient(135deg,#f0912e,#f6ad52)}
+  .switchrow.is-on .switch i{transform:translateX(16px)}
+  .switchrow.is-on .switchrow__text b{color:#8a4b06}
+
+  .coophelp{padding:4px 0}
+  .coophelp__row{display:flex;gap:9px;padding:11px 15px;border-top:1px solid var(--line);font-size:11.8px;line-height:1.6;color:#5f5878;letter-spacing:-.015em}
+  .coophelp__row:first-child{border-top:0}
+  .coophelp__row span{flex:none;font-size:13px;line-height:1.45}
+  .coophelp__row b{font-weight:800;color:#332b4d}
+
   /* ── 데스크톱 ─────────────────────────── */
   @media (min-width:600px){
     body{padding:34px 0 46px}
@@ -716,6 +806,7 @@
 
     <nav class="tabs" role="tablist" aria-label="가계부 보기 선택">
       <button class="tab is-active" role="tab" aria-selected="true" data-tab="all">전체 요약</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="company">🏢 회사 청구</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="var">변동 지출</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="fixed">고정비 관리</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="tips">마이너스 탈출 팁</button>
@@ -733,6 +824,16 @@
       </div>
       <button class="monthbar__nav" id="nextMonth" type="button" aria-label="다음 달 보기">›</button>
     </div>
+
+    <!-- ══ 회사 선지출 배너 (월과 무관하게 항상 표시) ══ -->
+    <button class="coop" id="coopBanner" type="button" aria-label="회사 선지출 재정신청 대기 내역 보기">
+      <span class="coop__top">
+        <span class="coop__label"><i>🏢</i>회사 선지출 · 재정신청 대기</span>
+        <span class="coop__badge" id="coopBadge">2건 대기</span>
+      </span>
+      <span class="coop__num"><b id="coopTotal">0</b>원</span>
+      <span class="coop__meta" id="coopMeta">탭해서 청구 완료 체크</span>
+    </button>
 
     <!-- ══ 2x2 요약 KPI ══ -->
     <section class="kpis" aria-label="요약">
@@ -823,6 +924,37 @@
       <div class="card" id="recentCard"></div>
     </section>
 
+    <!-- ══ 회사 선지출 · 재정신청 ══ -->
+    <section class="panel anim" data-tabs="company" aria-labelledby="p12">
+      <div class="panel__head">
+        <div>
+          <h2 class="panel__title" id="p12"><span>🏢</span>회사 선지출 · 재정신청</h2>
+          <p class="panel__sub" id="coopSub">미청구 내역이 없어요</p>
+        </div>
+        <span class="panel__count" id="coopCount">0건</span>
+      </div>
+      <div class="note note--amber">
+        <span>💡</span>
+        <div><b>재정신청하고 나면 오른쪽 체크박스에 표시</b>해 주세요. 체크한 금액은 대기 합계에서 빠지고 아래에 <b>청구 완료</b>로 남아요.</div>
+      </div>
+      <div class="card" id="coopList"></div>
+    </section>
+
+    <section class="panel anim" data-tabs="company" aria-labelledby="p13">
+      <div class="panel__head">
+        <div>
+          <h2 class="panel__title" id="p13"><span>🧮</span>어떻게 계산되나요</h2>
+          <p class="panel__sub">회사비는 내 생활비와 섞지 않아요</p>
+        </div>
+      </div>
+      <div class="card coophelp">
+        <div class="coophelp__row"><span>🏢</span><div><b>회사 선지출</b>은 위 <b>회사 청구</b> 목록과 이 배너에만 쌓입니다. 변동 지출 합계와 하루 권장 한도에서는 빠져요.</div></div>
+        <div class="coophelp__row"><span>💳</span><div><b>내 돈이 먼저 나간 것</b>이라 현금흐름에서는 부담이지만, 돌려받을 돈이라 생활비로 계산하면 내 소비가 더 커 보입니다.</div></div>
+        <div class="coophelp__row"><span>✅</span><div>재정신청 후 위 목록에서 <b>청구 완료</b>를 체크하면 미청구 합계에서 빠지고 <b>완료</b>로 표시됩니다.</div></div>
+        <div class="coophelp__row"><span>✏️</span><div>새로 넣을 때는 <b>변동 지출</b> 탭의 지출 기록에서 <b>🏢 회사 선지출(재정신청 필요)</b> 토글을 켜면 돼요.</div></div>
+      </div>
+    </section>
+
     <section class="panel anim" data-tabs="all" aria-labelledby="p4">
       <div class="panel__head">
         <div>
@@ -872,12 +1004,22 @@
             <label for="expMemo">내역</label>
             <input class="input" id="expMemo" type="text" maxlength="40" placeholder="예) 점심 김치찌개">
           </div>
-          <div class="field">
+          <div class="field" id="catField">
             <label>카테고리</label>
             <div class="chips" id="expCats" role="radiogroup" aria-label="지출 카테고리"></div>
           </div>
+          <div class="field">
+            <label>분류</label>
+            <button class="switchrow" id="coopToggle" type="button" role="switch" aria-checked="false">
+              <span class="switchrow__text">
+                <b>🏢 회사 선지출 (재정신청 필요)</b>
+                <small>켜면 개인 지출 합계에서 빠지고, 위 청구 대기 배너에 쌓여요</small>
+              </span>
+              <span class="switch" aria-hidden="true"><i></i></span>
+            </button>
+          </div>
           <p class="form__err" id="expErr" hidden>금액을 확인해 주세요.</p>
-          <button class="btn" type="submit">＋ 지출 기록하기</button>
+          <button class="btn" id="expSubmit" type="submit">＋ 지출 기록하기</button>
         </form>
       </div>
     </section>
@@ -995,7 +1137,8 @@
       <div class="sheet__item"><span>🛟</span><div><b>남은 가용 예산</b> = 월 실수령액 − 월 고정비 − 이번 달 변동 지출. 하루 권장 한도는 그 금액을 남은 날수로 나눈 값이에요.</div></div>
       <div class="sheet__item"><span>🏠</span><div><b>고정비</b>는 한 번 넣어 두면 매달 자동으로 계산에 들어가요. 금액이 바뀌면 그 숫자만 고쳐 주세요.</div></div>
       <div class="sheet__item"><span>✏️</span><div><b>지출 기록</b>은 탭 한 번이면 끝나요. 지운 항목은 아래 <b>되돌리기</b>로 살릴 수 있어요.</div></div>
-      <div class="sheet__item"><span>📅</span><div>왼쪽·오른쪽 화살표로 <b>다른 달</b>을 볼 수 있어요. 달마다 지출이 따로 쌓여요.</div></div>
+      <div class="sheet__item"><span>🏢</span><div><b>회사 선지출</b>은 지출 기록에서 토글을 켜서 넣으면 <b>회사 청구</b> 탭과 상단 배너에 쌓여요. 개인 변동 지출 합계에서는 빠지고, 재정신청하고 체크하면 대기 금액에서 사라집니다.</div></div>
+      <div class="sheet__item"><span>📅</span><div>왼쪽·오른쪽 화살표로 <b>다른 달</b>을 볼 수 있어요. 달마다 지출이 따로 쌓여요. (회사 선지출 배너는 달과 상관없이 미청구가 남아 있으면 계속 떠요.)</div></div>
       <div class="sheet__item"><span>🔒</span><div>모든 기록은 <b>이 브라우저에만</b> 저장되고 다른 기기와는 동기화되지 않아요.</div></div>
       <div class="sheet__item"><span>✨</span><div><a href="./index.html">생활 현황판</a>과 오가면서 쓸 수 있어요.</div></div>
     </div>
@@ -1016,6 +1159,16 @@
   var INCOME_DEFAULT = 2489864;
   var START_MONTH    = "2026-12";
   var STORE          = "daeun-budget-v1";
+  var SEED_KEY       = "daeun-budget-seed-v2";
+
+  /* 처음 한 번만 병합하는 초기 내역 (카드 내역 11/28~11/30) */
+  var SEED_ITEMS = [
+    { id: "seed-v2-coop-cavigy",  date: "2026-11-30", amount: 48454, memo: "주식회사 캐비지 (회사 선지출)", cat: "shop",  company: true,  claimed: false },
+    { id: "seed-v2-coop-coupang", date: "2026-11-29", amount: 41130, memo: "쿠팡 (회사 선지출)",            cat: "shop",  company: true,  claimed: false },
+    { id: "seed-v2-kakao",        date: "2026-11-30", amount: 16372, memo: "카카오쇼핑하기",               cat: "shop",  company: false, claimed: false },
+    { id: "seed-v2-innercoffee",  date: "2026-11-29", amount: 10600, memo: "이너커피",                   cat: "cafe",  company: false, claimed: false },
+    { id: "seed-v2-ikea",         date: "2026-11-28", amount: 23750, memo: "이케아 고양점",                cat: "food",  company: false, claimed: false }
+  ];
 
   var CATS = [
     { id: "food",   name: "식비·배달",  emoji: "🍚", color: "#ee7fa4", tint: "#fdeef3" },
@@ -1081,18 +1234,39 @@
     if (Array.isArray(raw.expenses)) {
       state.expenses = raw.expenses.filter(function (e) {
         return e && typeof e.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(e.date) &&
-               typeof e.amount === "number" && e.amount > 0 && CATMAP[e.cat];
+               typeof e.amount === "number" && e.amount > 0 && (CATMAP[e.cat] || e.company === true);
       }).map(function (e) {
         return {
           id: String(e.id || uid()),
           date: e.date,
           amount: Math.round(e.amount),
           memo: String(e.memo || "").slice(0, 60),
-          cat: e.cat,
+          cat: CATMAP[e.cat] ? e.cat : "shop",
+          company: !!e.company,
+          claimed: !!e.claimed,
           ts: Number(e.ts) || 0
         };
       });
     }
+  })();
+
+  /* ── 초기 내역 병합 (한 번만, 기존 기록은 건드리지 않음) ── */
+  (function seed() {
+    var already = false;
+    try { already = localStorage.getItem(SEED_KEY) === "1"; } catch (e) { already = false; }
+    if (already) return;
+    var added = 0;
+    SEED_ITEMS.forEach(function (s) {
+      var exists = state.expenses.some(function (e) { return e.id === s.id; });
+      if (exists) return;
+      state.expenses.push({
+        id: s.id, date: s.date, amount: s.amount, memo: s.memo,
+        cat: s.cat, company: s.company, claimed: s.claimed, ts: 0
+      });
+      added++;
+    });
+    try { localStorage.setItem(SEED_KEY, "1"); } catch (e) {}
+    if (added) save();
   })();
 
   function save() {
@@ -1113,8 +1287,17 @@
   function calc() {
     var income = state.income;
     var fixed = state.fixed.reduce(function (s, f) { return s + f.amount; }, 0);
-    var list = state.expenses.filter(function (e) { return e.date.slice(0, 7) === viewMonth; });
+    var list = state.expenses.filter(function (e) {
+      return !e.company && e.date.slice(0, 7) === viewMonth;
+    });
     var variable = list.reduce(function (s, e) { return s + e.amount; }, 0);
+
+    /* 회사 선지출은 개인 지출과 분리해 전체 기간으로 집계 */
+    var coopAll = state.expenses.filter(function (e) { return e.company; });
+    var coopPending = coopAll.filter(function (e) { return !e.claimed; });
+    var coopDone = coopAll.filter(function (e) { return e.claimed; });
+    var coopPendingSum = coopPending.reduce(function (s, e) { return s + e.amount; }, 0);
+    var coopDoneSum = coopDone.reduce(function (s, e) { return s + e.amount; }, 0);
     var left = income - fixed - variable;
     var dim = daysInMonth(viewMonth);
     var cm = curMonth();
@@ -1131,6 +1314,10 @@
       income: income, fixed: fixed, variable: variable, left: left,
       dim: dim, remain: remain, elapsed: elapsed, perDay: perDay,
       list: list, spent: fixed + variable,
+      coop: {
+        all: coopAll, pending: coopPending, done: coopDone,
+        pendingSum: coopPendingSum, doneSum: coopDoneSum
+      },
       cats: CATS.map(function (c) {
         var sum = list.filter(function (e) { return e.cat === c.id; })
                      .reduce(function (s, e) { return s + e.amount; }, 0);
@@ -1144,6 +1331,10 @@
       if (a.date !== b.date) return a.date < b.date ? 1 : -1;
       return (b.ts || 0) - (a.ts || 0);
     });
+  }
+
+  function displayName(e) {
+    return String(e.memo || "").replace(/\s*\(회사 선지출\)\s*$/, "").trim() || "회사 선지출";
   }
 
   /* ── 토스트 ──────────────────────────── */
@@ -1225,7 +1416,8 @@
 
   /* ── 렌더: 흐름 ──────────────────────── */
   function renderFlow(c) {
-    $("#flowSub").textContent = monthLabel(viewMonth) + " · 실수령에서 고정비와 변동 지출을 뺀 금액";
+    $("#flowSub").textContent = monthLabel(viewMonth) + " · 실수령에서 고정비와 변동 지출을 뺀 금액" +
+      (c.coop.all.length ? " (회사 선지출 제외)" : "");
 
     var badge = $("#flowBadge");
     if (c.income > 0) {
@@ -1549,10 +1741,89 @@
     }).join("");
   }
 
+  /* ── 렌더: 회사 선지출 · 청구 ────────── */
+  function coopRowHTML(e) {
+    return '<div class="cooprow' + (e.claimed ? " is-done" : "") + '">' +
+      '<label class="cooprow__tap">' +
+        '<input type="checkbox" data-claim="' + e.id + '"' + (e.claimed ? " checked" : "") +
+          ' aria-label="' + esc(displayName(e)) + ' 청구 완료">' +
+        '<span class="cooprow__box" aria-hidden="true"></span>' +
+        '<span class="cooprow__body">' +
+          '<span class="cooprow__title">' + esc(displayName(e)) + "</span>" +
+          '<span class="cooprow__meta">' + dayLabel(e.date) + " · " + (e.claimed ? "청구 완료" : "청구 대기") + "</span>" +
+        "</span>" +
+      "</label>" +
+      '<span class="cooprow__amt">' + won(e.amount) + "원</span>" +
+      '<button class="rowx__del" type="button" data-del-exp="' + e.id + '" aria-label="이 회사 선지출 지우기">✕</button>' +
+    "</div>";
+  }
+
+  function renderCoop(c) {
+    var pending = sortedExpenses(c.coop.pending);
+    var done = sortedExpenses(c.coop.done);
+
+    /* 상단 배너 — 달과 무관하게 항상 표시 */
+    var banner = $("#coopBanner");
+    if (c.coop.pendingSum > 0) {
+      banner.classList.remove("is-clear");
+      $("#coopTotal").textContent = won(c.coop.pendingSum);
+      $("#coopBadge").textContent = pending.length + "건 대기";
+      var names = pending.slice(0, 3).map(function (e) {
+        return displayName(e) + " " + won(e.amount);
+      }).join(" · ");
+      if (pending.length > 3) names += " 외 " + (pending.length - 3) + "건";
+      $("#coopMeta").textContent = names + " · 탭해서 청구 완료 체크";
+    } else {
+      banner.classList.add("is-clear");
+      $("#coopTotal").textContent = "0";
+      $("#coopBadge").textContent = done.length ? "모두 청구 완료" : "대기 없음";
+      $("#coopMeta").textContent = done.length
+        ? "미청구 없음 · 지금까지 " + done.length + "건 " + won(c.coop.doneSum) + "원 돌려받기 완료"
+        : "회사 선지출을 기록하면 여기에 바로 떠요";
+    }
+
+    /* 목록 */
+    $("#coopSub").textContent = pending.length
+      ? "미청구 " + pending.length + "건 · " + won(c.coop.pendingSum) + "원" + (done.length ? " / 완료 " + done.length + "건" : "")
+      : (done.length ? "미청구 없음 · 완료 " + done.length + "건" : "아직 기록된 회사 선지출이 없어요");
+    $("#coopCount").textContent = pending.length ? pending.length + "건 대기" : "완료";
+    $("#coopCount").classList.toggle("is-done", pending.length === 0);
+
+    if (!c.coop.all.length) {
+      $("#coopList").innerHTML = emptyHTML("🏢", "회사 선지출이 아직 없어요", "지출을 기록할 때 '🏢 회사 선지출' 토글을 켜면 여기에 쌓여요");
+      return;
+    }
+
+    var html = "";
+    if (pending.length) {
+      html += '<div class="catrow" style="padding:9px 15px 7px;background:#fffaf2">' +
+          '<div class="catrow__top" style="margin-bottom:0">' +
+            '<span class="catrow__name" style="font-size:11.5px;font-weight:800;color:#8a4b06">청구 대기</span>' +
+            '<span class="catrow__amt" style="font-size:11.5px;color:#a4620f">' + won(c.coop.pendingSum) + "원</span>" +
+          "</div>" +
+        "</div>" +
+        pending.map(coopRowHTML).join("");
+    }
+    if (done.length) {
+      html += '<div class="catrow" style="padding:9px 15px 7px;background:#f7fcf9">' +
+          '<div class="catrow__top" style="margin-bottom:0">' +
+            '<span class="catrow__name" style="font-size:11.5px;font-weight:800;color:#0f8a63">청구 완료</span>' +
+            '<span class="catrow__amt" style="font-size:11.5px;color:#3f9a78">' + won(c.coop.doneSum) + "원</span>" +
+          "</div>" +
+        "</div>" +
+        done.map(coopRowHTML).join("");
+    }
+
+    html += '<div class="total"><span>미청구 합계</span><b style="color:' +
+      (c.coop.pendingSum > 0 ? "#8a4b06" : "#0f8a63") + '">' + won(c.coop.pendingSum) + "원</b></div>";
+    $("#coopList").innerHTML = html;
+  }
+
   /* ── 전체 렌더 ───────────────────────── */
   function render() {
     var c = calc();
     renderHead(c);
+    renderCoop(c);
     renderFlow(c);
     renderCats(c);
     renderRecent(c);
@@ -1641,6 +1912,20 @@
     renderCatChips();
   });
 
+  /* ── 회사 선지출 토글 ────────────────── */
+  var companyOn = false;
+  var coopToggleBtn = $("#coopToggle");
+  function setCompany(on) {
+    companyOn = on;
+    coopToggleBtn.classList.toggle("is-on", on);
+    coopToggleBtn.setAttribute("aria-checked", on ? "true" : "false");
+    $("#catField").hidden = on;
+    $("#expSubmit").textContent = on ? "＋ 회사 선지출로 기록하기" : "＋ 지출 기록하기";
+    $("#expMemo").setAttribute("placeholder", on ? "예) 쿠팡·회사 사무용품을 샀어요" : "예) 점심 김치찌개");
+  }
+  coopToggleBtn.addEventListener("click", function () { setCompany(!companyOn); });
+  setCompany(false);
+
   /* ── 고정비 빠른 선택 ────────────────── */
   var FIXED_PRESETS = ["월세·관리비", "통신비", "보험", "구독료", "카드결제"];
   $("#fixedChips").innerHTML = FIXED_PRESETS.map(function (n) {
@@ -1699,10 +1984,23 @@
       amount: amount,
       memo: (memoEl.value || "").trim().slice(0, 60),
       cat: pickedCat,
+      company: companyOn,
+      claimed: false,
       ts: Date.now()
     };
     state.expenses.push(item);
     save();
+
+    amtEl.value = "";
+    memoEl.value = "";
+
+    if (item.company) {
+      var pend = calc().coop;
+      toast(won(amount) + "원 회사 선지출로 기록 · 청구 대기 " + won(pend.pendingSum) + "원");
+      render();
+      setTab("company");
+      return;
+    }
 
     var m = date.slice(0, 7);
     if (m !== viewMonth) {
@@ -1712,8 +2010,6 @@
       toast(won(amount) + "원 기록했어요");
     }
 
-    amtEl.value = "";
-    memoEl.value = "";
     render();
   });
 
@@ -1840,6 +2136,44 @@
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && sheet.classList.contains("is-open")) closeSheet();
+  });
+
+  /* ── 회사 선지출: 배너 이동 · 청구 완료 · 지우기 ── */
+  $("#coopBanner").addEventListener("click", function () {
+    setTab("company");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  $("#coopList").addEventListener("change", function (e) {
+    var cb = e.target.closest("[data-claim]");
+    if (!cb) return;
+    var id = cb.getAttribute("data-claim");
+    var item = null;
+    state.expenses.forEach(function (x) { if (x.id === id) item = x; });
+    if (!item) return;
+    item.claimed = cb.checked;
+    save();
+    render();
+    toast(item.claimed
+      ? displayName(item) + " " + won(item.amount) + "원 청구 완료로 표시했어요"
+      : displayName(item) + " 다시 청구 대기로 돌렸어요");
+  });
+
+  $("#coopList").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-del-exp]");
+    if (!btn) return;
+    var id = btn.getAttribute("data-del-exp");
+    var idx = -1;
+    state.expenses.forEach(function (x, i) { if (x.id === id) idx = i; });
+    if (idx < 0) return;
+    var removed = state.expenses.splice(idx, 1)[0];
+    save();
+    render();
+    toast("회사 선지출 " + won(removed.amount) + "원을 지웠어요", function () {
+      state.expenses.push(removed);
+      save();
+      render();
+    });
   });
 
   /* ── 시작 ────────────────────────────── */
