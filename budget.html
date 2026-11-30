@@ -1161,16 +1161,104 @@
   var INCOME_DEFAULT = 2489864;
   var CYCLE_START_DAY = 12;   /* 카드 결제 주기: 매월 12일 ~ 다음 달 11일 */
   var STORE          = "daeun-budget-v1";
-  var SEED_KEY       = "daeun-budget-seed-v3";
+  var SEED_KEY       = "daeun-budget-seed-v5";
+  var SEED_KEY_PREV  = "daeun-budget-seed-v5-prev";
 
-  /* 처음 한 번만 병합하는 초기 내역 (확인된 카드 결제 11/22~11/30) */
+  /* 처음 한 번만 병합하는 초기 내역 — 확정된 카드 결제 11/12 ~ 11/30
+     (이미 기록이 있는 항목은 id로 건너뛰고, 없는 항목만 채워 넣습니다) */
   var SEED_ITEMS = [
-    { id: "seed-v2-coop-cavigy",  date: "2026-11-30", amount: 48454, memo: "주식회사 캐비지 (회사 선지출)", cat: "shop",  company: true,  claimed: false, check: false },
-    { id: "seed-v2-coop-coupang", date: "2026-11-29", amount: 41130, memo: "쿠팡 (회사 선지출)",            cat: "shop",  company: true,  claimed: false, check: false },
-    { id: "seed-v2-kakao",        date: "2026-11-30", amount: 16372, memo: "카카오쇼핑하기",               cat: "shop",  company: false, claimed: false, check: false },
-    { id: "seed-v2-innercoffee",  date: "2026-11-29", amount: 10600, memo: "이너커피",                   cat: "cafe",  company: false, claimed: false, check: false },
-    { id: "seed-v2-ikea",         date: "2026-11-28", amount: 23750, memo: "이케아 고양점",                cat: "food",  company: false, claimed: false, check: false }
+    /* ── 11/12 (목) ── */
+    { id: "s5-1112-opton",      date: "2026-11-12", amount: 3500,   memo: "옵튼",                        cat: "cafe" },
+    { id: "s5-1112-olive",      date: "2026-11-12", amount: 3000,   memo: "올리브영 합정카페거리점",     cat: "shop" },
+    { id: "s5-1112-npay40",     date: "2026-11-12", amount: 40000,  memo: "네이버페이",                  cat: "shop" },
+    { id: "s5-1112-kt",         date: "2026-11-12", amount: 44000,  memo: "KT인터넷제휴납부 (대한항공 030)", cat: "life" },
+    /* ── 11/13 (금) ── */
+    { id: "s5-1113-mirak",      date: "2026-11-13", amount: 19000,  memo: "미락",                        cat: "food" },
+    { id: "s5-1113-gamagol",    date: "2026-11-13", amount: 12000,  memo: "가메골옛날손왕만두",          cat: "food" },
+    { id: "s5-1113-enterrace",  date: "2026-11-13", amount: 4500,   memo: "엔테라스",                    cat: "cafe" },
+    { id: "s5-1113-7eleven",    date: "2026-11-13", amount: 1100,   memo: "세븐일레븐 남산서울타워점",   cat: "life" },
+    { id: "s5-1113-npay63040",  date: "2026-11-13", amount: 63040,  memo: "네이버페이",                  cat: "shop" },
+    /* ── 11/14 (토) ── */
+    { id: "s5-1114-cu",         date: "2026-11-14", amount: 1600,   memo: "씨유 센트럴자이점",           cat: "life" },
+    { id: "s5-1114-korail",     date: "2026-11-14", amount: 16100,  memo: "코레일유통 서울역",           cat: "life" },
+    { id: "s5-1114-opton1",     date: "2026-11-14", amount: 15000,  memo: "옵튼",                        cat: "cafe" },
+    { id: "s5-1114-opton2",     date: "2026-11-14", amount: 15500,  memo: "옵튼",                        cat: "cafe" },
+    { id: "s5-1114-kyobo",      date: "2026-11-14", amount: 58140,  memo: "네이버페이 - 교보문고",       cat: "shop" },
+    { id: "s5-1114-gs25",       date: "2026-11-14", amount: 1100,   memo: "GS25 종로도렴점",            cat: "life" },
+    { id: "s5-1114-npay60600",  date: "2026-11-14", amount: 60600,  memo: "네이버페이",                  cat: "shop" },
+    { id: "s5-1114-npay24146",  date: "2026-11-14", amount: 24146,  memo: "네이버페이",                  cat: "shop" },
+    /* ── 11/15 (일) ── */
+    { id: "s5-1115-gs25",       date: "2026-11-15", amount: 3000,   memo: "GS25 남대문시장점",          cat: "life" },
+    { id: "s5-1115-gimbap",     date: "2026-11-15", amount: 5500,   memo: "동교김밥",                    cat: "food" },
+    { id: "s5-1115-abled",      date: "2026-11-15", amount: 35000,  memo: "에이블디자인엔터테인먼트",    cat: "shop" },
+    { id: "s5-1115-kkul",       date: "2026-11-15", amount: 10000,  memo: "꿀조합",                      cat: "shop" },
+    { id: "s5-1115-npay",       date: "2026-11-15", amount: 30000,  memo: "네이버페이",                  cat: "shop" },
+    /* ── 11/16 (월) ── */
+    { id: "s5-1116-cu",         date: "2026-11-16", amount: 2700,   memo: "씨유CU 아현아이파크점",       cat: "life" },
+    { id: "s5-1116-myeonggung", date: "2026-11-16", amount: 2000,   memo: "명궁",                        cat: "food" },
+    { id: "s5-1116-meritz",     date: "2026-11-16", amount: 31980,  memo: "메리츠화재 (대한항공 030)",   cat: "health" },
+    { id: "s5-1116-worldvision",date: "2026-11-16", amount: 30000,  memo: "월드비전 (정기후원)",         cat: "donate" },
+    /* ── 11/18 (수) ── */
+    { id: "s5-1118-cu",         date: "2026-11-18", amount: 2800,   memo: "씨유CU 마포환일길점",        cat: "life" },
+    /* ── 11/19 (목) ── */
+    { id: "s5-1119-sy",         date: "2026-11-19", amount: 135400, memo: "에스와이폴라리스 (할부 3개월)", cat: "shop" },
+    { id: "s5-1119-olive",      date: "2026-11-19", amount: 4300,   memo: "올리브영 내방역점",           cat: "shop" },
+    { id: "s5-1119-gs25",       date: "2026-11-19", amount: 1900,   memo: "GS25 마포만리재점",          cat: "life" },
+    /* ── 11/20 (금) ── */
+    { id: "s5-1120-paldo",      date: "2026-11-20", amount: 4000,   memo: "팔도미역만애옥 서초방배점",   cat: "food" },
+    { id: "s5-1120-yonsei",     date: "2026-11-20", amount: 50000,  memo: "연세대학교신촌장례식장 (경조사)", cat: "shop" },
+    /* ── 11/21 (토) ── */
+    { id: "s5-1121-wow",        date: "2026-11-21", amount: 7890,   memo: "쿠팡 와우멤버십 (대한항공)",  cat: "sub" },
+    { id: "s5-1121-nature",     date: "2026-11-21", amount: 148000, memo: "나투어리베 (메가주·할부 3개월)", cat: "dog" },
+    { id: "s5-1121-igapet",     date: "2026-11-21", amount: 52500,  memo: "이가펫코리아 (메가주·할부 2개월)", cat: "dog" },
+    { id: "s5-1121-kingspet",   date: "2026-11-21", amount: 48900,  memo: "킹스펫",                      cat: "dog" },
+    { id: "s5-1121-keundog",    date: "2026-11-21", amount: 17910,  memo: "큰강아지",                    cat: "dog" },
+    { id: "s5-1121-petrise",    date: "2026-11-21", amount: 20000,  memo: "팻라이즈",                    cat: "dog" },
+    { id: "s5-1121-desimone",   date: "2026-11-21", amount: 50000,  memo: "드시모네",                    cat: "health" },
+    { id: "s5-1121-npay",       date: "2026-11-21", amount: 25193,  memo: "네이버페이",                  cat: "shop" },
+    { id: "s5-1121-gomtang",    date: "2026-11-21", amount: 12000,  memo: "나주곰탕앤불고기",            cat: "food" },
+    /* ── 11/22 (일) — 다은님 확인: 개인 지출 ── */
+    { id: "s5-1122-cavigy",     date: "2026-11-22", amount: 32353,  memo: "주식회사 캐비지",             cat: "shop" },
+    /* ── 11/23 (월) ── */
+    { id: "s5-1123-npay",       date: "2026-11-23", amount: 27000,  memo: "네이버페이",                  cat: "shop" },
+    /* ── 11/24 (화) ── */
+    { id: "s5-1124-security",   date: "2026-11-24", amount: 600,    memo: "마이시큐리티",                cat: "life" },
+    { id: "s5-1124-postime",    date: "2026-11-24", amount: 10000,  memo: "네이버페이 - 포스타임",       cat: "shop" },
+    /* ── 11/25 (수) ── */
+    { id: "s5-1125-baemin",     date: "2026-11-25", amount: 1990,   memo: "배민클럽 (구독)",             cat: "sub" },
+    { id: "s5-1125-relief",     date: "2026-11-25", amount: 10000,  memo: "전국재해구호협회 후원금 (정기후원)", cat: "donate" },
+    { id: "s5-1125-gs25",       date: "2026-11-25", amount: 4000,   memo: "GS25 방배내방점",            cat: "life" },
+    /* ── 11/26 (목) ── */
+    { id: "s5-1126-npay75000",  date: "2026-11-26", amount: 75000,  memo: "네이버페이 (강아지옷·할부 2개월)", cat: "dog" },
+    { id: "s5-1126-mokhwa",     date: "2026-11-26", amount: 12000,  memo: "목화약국",                    cat: "health" },
+    { id: "s5-1126-gs25",       date: "2026-11-26", amount: 2700,   memo: "GS25 마포만리재점",          cat: "life" },
+    /* ── 11/27 (금) ── */
+    { id: "s5-1127-wadiz",      date: "2026-11-27", amount: 4900,   memo: "와디즈",                      cat: "shop" },
+    /* ── 11/28 (토) ── */
+    { id: "s5-1128-ikea-life",  date: "2026-11-28", amount: 62000,  memo: "이케아 고양점 (생활용품)",    cat: "life" },
+    { id: "s5-1128-ikea-food",  date: "2026-11-28", amount: 23750,  memo: "이케아 고양점 (식당)",        cat: "food" },
+    /* ── 11/29 (일) ── */
+    { id: "s5-1129-inner",      date: "2026-11-29", amount: 10600,  memo: "이너커피",                    cat: "cafe" },
+    { id: "s5-1129-coop-coupang", date: "2026-11-29", amount: 41130, memo: "쿠팡 (회사 선지출)",          cat: "shop", company: true },
+    /* ── 11/30 (월) ── */
+    { id: "s5-1130-kakao",      date: "2026-11-30", amount: 16372,  memo: "카카오쇼핑하기",              cat: "shop" },
+    { id: "s5-1130-coop-cavigy", date: "2026-11-30", amount: 48454, memo: "주식회사 캐비지 (회사 선지출)", cat: "shop", company: true }
   ];
+
+  /* 이전 주기(10/12~11/11)로 들어가는 11/10~11/11 내역 */
+  var SEED_ITEMS_PREV = [
+    { id: "s5-1111-opton",  date: "2026-11-11", amount: 4000, memo: "옵튼",          cat: "cafe" },
+    { id: "s5-1111-road",   date: "2026-11-11", amount: 8600, memo: "로드샌드위치",  cat: "food" }
+  ];
+
+  /* 이전 버전에서 이미 깔린 초기 내역의 id → 새 id 매핑 (중복 방지) */
+  var SEED_OLD_IDS = {
+    "seed-v2-coop-cavigy":  "s5-1130-coop-cavigy",
+    "seed-v2-coop-coupang": "s5-1129-coop-coupang",
+    "seed-v2-kakao":        "s5-1130-kakao",
+    "seed-v2-innercoffee":  "s5-1129-inner",
+    "seed-v2-ikea":         "s5-1128-ikea-food"
+  };
 
   var CATS = [
     { id: "food",   name: "식비·배달",   emoji: "🍚", color: "#ee7fa4", tint: "#fdeef3" },
@@ -1179,7 +1267,6 @@
     { id: "life",   name: "교통·생활",   emoji: "🚌", color: "#8f6ae6", tint: "#f1ecfe" },
     { id: "shop",   name: "쇼핑·기타",   emoji: "🛍️", color: "#c07ae0", tint: "#fbeefc" },
     { id: "health", name: "건강·의료",   emoji: "💊", color: "#3f9ada", tint: "#e9f4fd" },
-    { id: "bill",   name: "보험·통신",   emoji: "🛡️", color: "#5b7fd4", tint: "#eaf0fd" },
     { id: "sub",    name: "구독·정기",   emoji: "🔁", color: "#d4693f", tint: "#fdeee7" },
     { id: "donate", name: "기부·나눔",   emoji: "💝", color: "#c9569b", tint: "#fdeaf4" }
   ];
@@ -1280,23 +1367,45 @@
     }
   })();
 
-  /* ── 초기 내역 병합 (한 번만, 기존 기록은 건드리지 않음) ── */
+  /* ── 초기 내역 병합 (기존 기록은 건드리지 않고, 없는 항목만) ── */
+  function sameItem(a, b) {
+    return a.date === b.date && a.amount === b.amount &&
+      String(a.memo || "").trim() === String(b.memo || "").trim();
+  }
+
   (function seed() {
-    var already = false;
-    try { already = localStorage.getItem(SEED_KEY) === "1"; } catch (e) { already = false; }
-    if (already) return;
-    var added = 0;
-    SEED_ITEMS.forEach(function (s) {
-      var exists = state.expenses.some(function (e) { return e.id === s.id; });
-      if (exists) return;
-      state.expenses.push({
-        id: s.id, date: s.date, amount: s.amount, memo: s.memo,
-        cat: s.cat, company: s.company, claimed: s.claimed, check: !!s.check, ts: 0
-      });
-      added++;
+    var changed = false;
+
+    /* 예전 시딩 버전에서 깔린 항목의 id를 새 id로 옮겨 중복을 막는다 */
+    state.expenses.forEach(function (e) {
+      var nid = SEED_OLD_IDS[e.id];
+      if (nid) { e.id = nid; changed = true; }
     });
-    try { localStorage.setItem(SEED_KEY, "1"); } catch (e) {}
-    if (added) save();
+
+    var batches = [
+      { key: SEED_KEY,      items: SEED_ITEMS },
+      { key: SEED_KEY_PREV, items: SEED_ITEMS_PREV }
+    ];
+
+    batches.forEach(function (b) {
+      var already = false;
+      try { already = localStorage.getItem(b.key) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      b.items.forEach(function (s) {
+        var exists = state.expenses.some(function (e) { return e.id === s.id; });
+        if (exists) return;
+        var dup = state.expenses.filter(function (e) { return sameItem(e, s); })[0];
+        if (dup) { dup.id = s.id; changed = true; return; }
+        state.expenses.push({
+          id: s.id, date: s.date, amount: s.amount, memo: s.memo, cat: CATMAP[s.cat] ? s.cat : "shop",
+          company: !!s.company, claimed: false, check: false, ts: 0
+        });
+        changed = true;
+      });
+      try { localStorage.setItem(b.key, "1"); } catch (e) {}
+    });
+
+    if (changed) save();
   })();
 
   function save() {
