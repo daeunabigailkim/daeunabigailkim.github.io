@@ -1060,6 +1060,7 @@
               <option value="구독료"></option>
               <option value="카드결제"></option>
               <option value="대출·이자"></option>
+              <option value="전세이자"></option>
               <option value="반려견 정기지출"></option>
             </datalist>
           </div>
@@ -1138,6 +1139,7 @@
     <div class="sheet__list">
       <div class="sheet__item"><span>🛟</span><div><b>남은 가용 예산</b> = 월 실수령액 − 월 고정비 − 이번 주기(매월 12일~다음 달 11일) 지출. 하루 권장 한도는 그 금액을 리셋까지 남은 날수로 나눈 값이에요.</div></div>
       <div class="sheet__item"><span>🏠</span><div><b>고정비</b>는 한 번 넣어 두면 매달 자동으로 계산에 들어가요. 금액이 바뀌면 그 숫자만 고쳐 주세요.</div></div>
+      <div class="sheet__item"><span>🏦</span><div><b>전세이자</b>처럼 홀수달·짝수달 금액이 다른 고정비는 <b>주기 시작월</b> 기준으로 자동 적용돼요. (홀수달 203,830원 / 짝수달 210,630원)</div></div>
       <div class="sheet__item"><span>✏️</span><div><b>지출 기록</b>은 탭 한 번이면 끝나요. 지운 항목은 아래 <b>되돌리기</b>로 살릴 수 있어요.</div></div>
       <div class="sheet__item"><span>🏢</span><div><b>회사 선지출</b>은 지출 기록에서 토글을 켜서 넣으면 <b>회사 청구</b> 탭과 상단 배너에 쌓여요. 개인 변동 지출 합계에서는 빠지고, 재정신청하고 체크하면 대기 금액에서 사라집니다.</div></div>
       <div class="sheet__item"><span>📅</span><div>왼쪽·오른쪽 화살표로 <b>다른 결제 주기</b>를 볼 수 있어요. 주기는 <b>매월 12일 ~ 다음 달 11일</b>이고, 12일 이전 결제는 이전 주기로 들어가요. (회사 선지출 배너는 주기와 상관없이 미청구가 남아 있으면 계속 떠요.)</div></div>
@@ -1163,6 +1165,8 @@
   var STORE          = "daeun-budget-v1";
   var SEED_KEY       = "daeun-budget-seed-v6";
   var SEED_KEY_PREV  = "daeun-budget-seed-v5-prev";
+  /* 고정비 시드 버전 키 — 이 값을 올리면 기존 브라우저에도 "없는 항목만" 병합됩니다 */
+  var SEED_FIXED_KEY = "daeun-budget-fixed-seed-v1";
 
   /* 처음 한 번만 병합하는 초기 내역 — 확정된 카드 결제 11/12 ~ 11/30
      (이미 기록이 있는 항목은 id로 건너뛰고, 없는 항목만 채워 넣습니다) */
@@ -1263,6 +1267,17 @@
     "seed-v2-ikea":         "s5-1128-ikea-food"
   };
 
+  /* 고정비 초기 항목 — 같은 이름의 고정비가 이미 있으면 손대지 않습니다 */
+  var SEED_FIXED_ITEMS = [
+    {
+      id: "fx-jeonse-interest",
+      name: "전세이자",
+      amount: 203830,   /* 현재 주기(2026-11-12 ~ 2026-12-11) 기준 = 11월분 */
+      memo: "홀수달 203,830원 / 짝수달 210,630원",
+      rule: { type: "parity", odd: 203830, even: 210630 }
+    }
+  ];
+
   var CATS = [
     { id: "food",   name: "식비·배달",   emoji: "🍚", color: "#ee7fa4", tint: "#fdeef3" },
     { id: "cafe",   name: "카페·간식",   emoji: "☕", color: "#eaa347", tint: "#fff4e4" },
@@ -1333,6 +1348,22 @@
   }
 
   /* ── 상태 ────────────────────────────── */
+  /* ── 고정비 금액: 주기 시작월의 홀수/짝수에 따라 금액이 달라지는 항목 ── */
+  function basisMonthOf(cycleKey) { return Number(String(cycleKey || viewCycle).slice(5, 7)); }
+  function fixedAmountOf(f, cycleKey) {
+    if (f && f.rule && f.rule.type === "parity") {
+      return (basisMonthOf(cycleKey) % 2 === 1) ? f.rule.odd : f.rule.even;
+    }
+    return (f && f.amount) || 0;
+  }
+  function fixedMetaOf(f, cycleKey) {
+    if (f && f.rule && f.rule.type === "parity") {
+      return "이번 주기 " + basisMonthOf(cycleKey) + "월분 · 홀수달 " + won(f.rule.odd) +
+             "원 / 짝수달 " + won(f.rule.even) + "원";
+    }
+    return f && f.memo ? f.memo : "매달 반복";
+  }
+
   var state = { income: INCOME_DEFAULT, fixed: [], expenses: [] };
   var todayCache = todayStr();
   var curCycle = cycleKeyOf(todayCache);
@@ -1347,7 +1378,19 @@
       state.fixed = raw.fixed.filter(function (f) {
         return f && typeof f.name === "string" && f.name.trim() && typeof f.amount === "number" && f.amount > 0;
       }).map(function (f) {
-        return { id: String(f.id || uid()), name: String(f.name).slice(0, 40), amount: Math.round(f.amount) };
+        var rule = null;
+        if (f.rule && f.rule.type === "parity" &&
+            typeof f.rule.odd === "number" && f.rule.odd > 0 &&
+            typeof f.rule.even === "number" && f.rule.even > 0) {
+          rule = { type: "parity", odd: Math.round(f.rule.odd), even: Math.round(f.rule.even) };
+        }
+        return {
+          id: String(f.id || uid()),
+          name: String(f.name).slice(0, 40),
+          amount: Math.round(f.amount),
+          memo: String(f.memo || "").slice(0, 80),
+          rule: rule
+        };
       });
     }
     if (Array.isArray(raw.expenses)) {
@@ -1408,6 +1451,24 @@
       try { localStorage.setItem(b.key, "1"); } catch (e) {}
     });
 
+    /* 고정비 병합 — 같은 이름(또는 같은 id)의 고정비가 이미 있으면 건너뜁니다 */
+    (function seedFixed() {
+      var already = false;
+      try { already = localStorage.getItem(SEED_FIXED_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var norm = function (s) { return String(s || "").replace(/\s+/g, ""); };
+      SEED_FIXED_ITEMS.forEach(function (s) {
+        var dup = state.fixed.some(function (f) { return f.id === s.id || norm(f.name) === norm(s.name); });
+        if (dup) return;
+        state.fixed.push({
+          id: s.id, name: s.name, amount: s.amount,
+          memo: s.memo || "", rule: s.rule || null
+        });
+        changed = true;
+      });
+      try { localStorage.setItem(SEED_FIXED_KEY, "1"); } catch (e) {}
+    })();
+
     if (changed) save();
   })();
 
@@ -1428,7 +1489,7 @@
   /* ── 계산 ────────────────────────────── */
   function calc() {
     var income = state.income;
-    var fixed = state.fixed.reduce(function (s, f) { return s + f.amount; }, 0);
+    var fixed = state.fixed.reduce(function (s, f) { return s + fixedAmountOf(f, viewCycle); }, 0);
     var cStart = cycleStartDate(viewCycle);
     var cEnd = cycleEndDate(viewCycle);
     var list = state.expenses.filter(function (e) {
@@ -1735,7 +1796,7 @@
 
   function renderFixed(c) {
     $("#fixedSub").textContent = state.fixed.length
-      ? state.fixed.length + "개 · 매달 " + won(c.fixed) + "원이 나가요"
+      ? state.fixed.length + "개 · 이 주기 " + won(c.fixed) + "원이 나가요"
       : "아직 입력한 고정비가 없어요";
     $("#fixedCount").textContent = state.fixed.length + "개";
 
@@ -1750,9 +1811,9 @@
         '<i class="rowx__icon" style="background:' + ic.t + '">' + ic.e + "</i>" +
         '<div class="rowx__body">' +
           '<p class="rowx__title">' + esc(f.name) + "</p>" +
-          '<p class="rowx__meta">매달 반복</p>' +
+          '<p class="rowx__meta">' + esc(fixedMetaOf(f, viewCycle)) + "</p>" +
         "</div>" +
-        '<span class="rowx__amt">' + won(f.amount) + "원</span>" +
+        '<span class="rowx__amt">' + won(fixedAmountOf(f, viewCycle)) + "원</span>" +
         '<button class="rowx__del" type="button" data-del-fixed="' + f.id + '" aria-label="이 고정비 지우기">✕</button>' +
       "</div>";
     }).join("");
@@ -2210,7 +2271,7 @@
     }
     hideErr(errEl);
 
-    state.fixed.push({ id: uid(), name: name.slice(0, 20), amount: amount });
+    state.fixed.push({ id: uid(), name: name.slice(0, 20), amount: amount, memo: "", rule: null });
     save();
     nameEl.value = "";
     amtEl.value = "";
