@@ -960,7 +960,7 @@
       <div class="panel__head">
         <div>
           <h2 class="panel__title" id="p10"><span>⚡</span>지금 바로 줄일 수 있는 것</h2>
-          <p class="panel__sub">금액이 큰 순서대로 손대면 빨라요</p>
+          <p class="panel__sub">작은 것부터 하나씩 바꿔 보세요</p>
         </div>
       </div>
       <div class="card" id="tipsNow"></div>
@@ -1571,7 +1571,7 @@
     });
     panels.forEach(function (p) {
       var list = (p.getAttribute("data-tabs") || "all").split(" ");
-      var show = name === "all" || list.indexOf(name) !== -1;
+      var show = list.indexOf(name) !== -1;
       p.classList.toggle("is-hidden", !show);
       if (show) {
         p.classList.remove("anim");
@@ -1843,6 +1843,7 @@
   });
 
   /* ── 시작 ────────────────────────────── */
+  setTab("all");
   $("#incomeInput").value = state.income;
   $("#incomeInput").placeholder = String(state.income);
   render();
