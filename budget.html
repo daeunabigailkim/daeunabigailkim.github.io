@@ -1161,7 +1161,7 @@
   var INCOME_DEFAULT = 2489864;
   var CYCLE_START_DAY = 12;   /* 카드 결제 주기: 매월 12일 ~ 다음 달 11일 */
   var STORE          = "daeun-budget-v1";
-  var SEED_KEY       = "daeun-budget-seed-v5";
+  var SEED_KEY       = "daeun-budget-seed-v6";
   var SEED_KEY_PREV  = "daeun-budget-seed-v5-prev";
 
   /* 처음 한 번만 병합하는 초기 내역 — 확정된 카드 결제 11/12 ~ 11/30
@@ -1224,14 +1224,17 @@
     /* ── 11/24 (화) ── */
     { id: "s5-1124-security",   date: "2026-11-24", amount: 600,    memo: "마이시큐리티",                cat: "life" },
     { id: "s5-1124-postime",    date: "2026-11-24", amount: 10000,  memo: "네이버페이 - 포스타임",       cat: "shop" },
+    { id: "s6-1124-coop-eats",  date: "2026-11-24", amount: 11000,  memo: "쿠팡이츠 (회사 식대 청구분)",  cat: "food", company: true },
     /* ── 11/25 (수) ── */
     { id: "s5-1125-baemin",     date: "2026-11-25", amount: 1990,   memo: "배민클럽 (구독)",             cat: "sub" },
     { id: "s5-1125-relief",     date: "2026-11-25", amount: 10000,  memo: "전국재해구호협회 후원금 (정기후원)", cat: "donate" },
     { id: "s5-1125-gs25",       date: "2026-11-25", amount: 4000,   memo: "GS25 방배내방점",            cat: "life" },
+    { id: "s6-1125-coop-hodol", date: "2026-11-25", amount: 11000,  memo: "호돌이 (회사 식대 청구분)",    cat: "food", company: true },
     /* ── 11/26 (목) ── */
     { id: "s5-1126-npay75000",  date: "2026-11-26", amount: 75000,  memo: "네이버페이 (강아지옷·할부 2개월)", cat: "dog" },
     { id: "s5-1126-mokhwa",     date: "2026-11-26", amount: 12000,  memo: "목화약국",                    cat: "health" },
     { id: "s5-1126-gs25",       date: "2026-11-26", amount: 2700,   memo: "GS25 마포만리재점",          cat: "life" },
+    { id: "s6-1126-coop-bakery", date: "2026-11-26", amount: 11000, memo: "다람제과 (회사 식대 청구분)",  cat: "food", company: true },
     /* ── 11/27 (금) ── */
     { id: "s5-1127-wadiz",      date: "2026-11-27", amount: 4900,   memo: "와디즈",                      cat: "shop" },
     /* ── 11/28 (토) ── */
@@ -1485,7 +1488,7 @@
   }
 
   function displayName(e) {
-    return String(e.memo || "").replace(/\s*\(회사 선지출\)\s*$/, "").trim() || "회사 선지출";
+    return String(e.memo || "").replace(/\s*\((회사 선지출|회사 식대 청구분)\)\s*$/, "").trim() || "회사 선지출";
   }
 
   /* ── 토스트 ──────────────────────────── */
