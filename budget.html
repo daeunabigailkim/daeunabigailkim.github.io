@@ -1058,6 +1058,7 @@
               <option value="통신비"></option>
               <option value="보험"></option>
               <option value="구독료"></option>
+              <option value="LG 구독"></option>
               <option value="카드결제"></option>
               <option value="대출·이자"></option>
               <option value="전세이자"></option>
@@ -1166,7 +1167,7 @@
   var SEED_KEY       = "daeun-budget-seed-v6";
   var SEED_KEY_PREV  = "daeun-budget-seed-v5-prev";
   /* 고정비 시드 버전 키 — 이 값을 올리면 기존 브라우저에도 "없는 항목만" 병합됩니다 */
-  var SEED_FIXED_KEY = "daeun-budget-fixed-seed-v1";
+  var SEED_FIXED_KEY = "daeun-budget-fixed-seed-v2";
 
   /* 처음 한 번만 병합하는 초기 내역 — 확정된 카드 결제 11/12 ~ 11/30
      (이미 기록이 있는 항목은 id로 건너뛰고, 없는 항목만 채워 넣습니다) */
@@ -1275,7 +1276,10 @@
       amount: 203830,   /* 현재 주기(2026-11-12 ~ 2026-12-11) 기준 = 11월분 */
       memo: "홀수달 203,830원 / 짝수달 210,630원",
       rule: { type: "parity", odd: 203830, even: 210630 }
-    }
+    },
+    { id: "fx-lg-sub-1", name: "LG 구독 (1)", amount: 22900, memo: "LG 구독 서비스", rule: null },
+    { id: "fx-lg-sub-2", name: "LG 구독 (2)", amount: 59000, memo: "LG 구독 서비스", rule: null },
+    { id: "fx-lg-sub-3", name: "LG 구독 (3)", amount: 26900, memo: "LG 구독 서비스", rule: null }
   ];
 
   var CATS = [
