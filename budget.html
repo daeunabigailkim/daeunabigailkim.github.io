@@ -699,9 +699,9 @@
     box-shadow:0 2px 7px rgba(240,145,46,.28);
     font-variant-numeric:tabular-nums;
   }
-  .coop__num{position:relative;margin-top:5px;font-size:11px;font-weight:700;color:#8a6a3e;letter-spacing:-.02em}
+  .coop__num{position:relative;display:block;margin-top:5px;font-size:11px;font-weight:700;color:#8a6a3e;letter-spacing:-.02em}
   .coop__num b{font-size:23px;font-weight:800;color:#8a4b06;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
-  .coop__meta{position:relative;margin-top:3px;font-size:10.5px;color:#b0855a;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.5}
+  .coop__meta{position:relative;display:block;margin-top:3px;font-size:10.5px;color:#b0855a;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.5}
   .coop.is-clear{background:linear-gradient(122deg,#eefaf3,#e8f7ef);border-color:#cdeedd;box-shadow:0 6px 18px rgba(30,140,100,.1)}
   .coop.is-clear .coop__label{color:#0f8a63}
   .coop.is-clear .coop__badge{background:linear-gradient(135deg,#2bb583,#57cd9f);box-shadow:0 2px 7px rgba(43,181,131,.26)}
@@ -1611,8 +1611,8 @@
     $("#lgLeft").textContent = (c.left < 0 ? "-" : "") + won(Math.abs(c.left)) + "원";
 
     $("#cIncome").textContent = won(c.income) + "원";
-    $("#cFixed").textContent = (c.fixed ? "−" : "") + won(c.fixed) + "원";
-    $("#cVar").textContent = (c.variable ? "−" : "") + won(c.variable) + "원";
+    $("#cFixed").textContent = won(c.fixed) + "원";
+    $("#cVar").textContent = won(c.variable) + "원";
     $("#cLeft").textContent = (c.left < 0 ? "-" : "") + won(Math.abs(c.left)) + "원";
     $("#cLeftRow").classList.toggle("is-over", c.left < 0);
 
