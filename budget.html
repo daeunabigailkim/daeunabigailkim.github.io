@@ -1168,7 +1168,7 @@
   var SEED_KEY       = "daeun-budget-seed-v6";
   var SEED_KEY_PREV  = "daeun-budget-seed-v5-prev";
   /* 고정비 시드 버전 키 — 이 값을 올리면 기존 브라우저에도 "없는 항목만" 병합됩니다 */
-  var SEED_FIXED_KEY = "daeun-budget-fixed-seed-v5";
+  var SEED_FIXED_KEY = "daeun-budget-fixed-seed-v6";
 
   /* 처음 한 번만 병합하는 초기 내역 — 확정된 카드 결제 11/12 ~ 11/30
      (이미 기록이 있는 항목은 id로 건너뛰고, 없는 항목만 채워 넣습니다) */
@@ -1284,7 +1284,7 @@
     { id: "fx-lg-sub-1", name: "LG 구독 (1)", amount: 22900, memo: "LG 구독 서비스", rule: null },
     { id: "fx-lg-sub-2", name: "LG 구독 (2)", amount: 59000, memo: "LG 구독 서비스", rule: null },
     { id: "fx-lg-sub-3", name: "LG 구독 (3)", amount: 26900, memo: "LG 구독 서비스", rule: null },
-    { id: "fx-meritz", name: "메리츠화재", amount: 31980, memo: "매달 카드 결제 · 보험료", rule: null },
+    { id: "fx-meritz", name: "메리츠화재", amount: 31980, memo: "매달 카드 결제 · 펫보험", rule: null },
     { id: "fx-worldvision", name: "월드비전", amount: 30000, memo: "매달 카드 결제 · 정기후원", rule: null },
     { id: "fx-relief", name: "전국재해구호협회", amount: 10000, memo: "매달 카드 결제 · 정기후원", rule: null },
     /* v4 — 다은님이 추가로 알려준 보험·금융 고정비 4건 (합계 158,749원) */
@@ -1293,8 +1293,14 @@
     { id: "fx-hanwha", name: "한화손해보험", amount: 74289, memo: "매달 카드 결제 · 보험료", rule: null },
     { id: "fx-db", name: "DB손해보험", amount: 11790, memo: "매달 카드 결제 · 보험료", rule: null },
     /* v5 — 다은님이 알려준 DB손해보험 추가분 (기존 11,790원과 별도 항목) */
-    { id: "fx-db-2", name: "DB손해보험 (2)", amount: 159090, memo: "매달 카드 결제 · 보험료", rule: null }
+    { id: "fx-db-2", name: "DB손해보험 (2)", amount: 159090, memo: "매달 카드 결제 · 보험료", rule: null },
+    /* v6 — 다은님이 알려준 현대해상 펫보험 (이 주기 고정비 13건 784,619원) */
+    { id: "fx-hyundai-pet", name: "현대해상 (펫보험)", amount: 82170, memo: "매달 카드 결제 · 펫보험", rule: null }
   ];
+
+  /* v6 — 이미 시딩된 브라우저의 메리츠화재 메모를 펫보험으로 한 번만 다듬습니다
+     (메모를 직접 고친 경우에는 건드리지 않도록 예전 기본값일 때만 바꿉니다) */
+  var FIXED_MEMO_PATCH_V6 = { "fx-meritz": { from: "매달 카드 결제 · 보험료", to: "매달 카드 결제 · 펫보험" } };
 
   var CATS = [
     { id: "food",   name: "식비·배달",   emoji: "🍚", color: "#ee7fa4", tint: "#fdeef3" },
@@ -1483,6 +1489,16 @@
           memo: s.memo || "", rule: s.rule || null
         });
         changed = true;
+      });
+      /* v6 — 예전 기본 메모만 새 표현으로 바꿉니다(직접 고친 메모는 유지) */
+      Object.keys(FIXED_MEMO_PATCH_V6).forEach(function (fid) {
+        var patch = FIXED_MEMO_PATCH_V6[fid];
+        state.fixed.forEach(function (f) {
+          if (f.id !== fid) return;
+          if (String(f.memo || "") !== patch.from) return;
+          f.memo = patch.to;
+          changed = true;
+        });
       });
       try { localStorage.setItem(SEED_FIXED_KEY, "1"); } catch (e) {}
     })();
