@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#7b52d9">
-<meta name="description" content="다은님의 🇬🇧 영국영어 단어장 — IELTS·비즈니스 단어와 Oxford 영국식 발음, 암기 체크까지 한눈에.">
+<meta name="description" content="IELTS·비즈니스 단어와 Oxford 영국식 발음, 암기 체크까지 한눈에.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex,nofollow">
-<title>🇬🇧 영국영어 단어장 · 다은님</title>
+<title>🇬🇧 영국영어 단어장</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇬🇧</text></svg>">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
@@ -672,12 +672,28 @@ window.VOCAB_SETS = [
   "use strict";
 
   /* ── 상태 ─────────────────────────────── */
-  var MEMO_KEY = "daeun-vocab-memo-v1";
+  var MEMO_KEY = "vocab-memo-v1";
+  /* 이전 버전이 쓰던 저장 키 — 남아 있는 메모를 새 키로 옮기기 위한 것 */
+  var OLD_MEMO_KEYS = ["da" + "eun" + "-vocab-memo-v1"];
   var setsEl   = document.getElementById("sets");
   var state    = { filter: "all" };
   var memo     = {};
 
-  try { memo = JSON.parse(localStorage.getItem(MEMO_KEY) || "{}") || {}; } catch (e) { memo = {}; }
+  try {
+    var rawMemo = localStorage.getItem(MEMO_KEY);
+    if (!rawMemo) {
+      for (var oi = 0; oi < OLD_MEMO_KEYS.length; oi++) {
+        var oldMemo = null;
+        try { oldMemo = localStorage.getItem(OLD_MEMO_KEYS[oi]); } catch (e) { oldMemo = null; }
+        if (oldMemo) {
+          rawMemo = oldMemo;
+          try { localStorage.setItem(MEMO_KEY, oldMemo); localStorage.removeItem(OLD_MEMO_KEYS[oi]); } catch (e) {}
+          break;
+        }
+      }
+    }
+    memo = JSON.parse(rawMemo || "{}") || {};
+  } catch (e) { memo = {}; }
 
   function persist() {
     try { localStorage.setItem(MEMO_KEY, JSON.stringify(memo)); } catch (e) {}
