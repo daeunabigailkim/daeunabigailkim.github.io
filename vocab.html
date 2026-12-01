@@ -132,6 +132,30 @@
     letter-spacing:-.015em;
     line-height:1.5;
   }
+  /* Oxford 사전 바로가기 (히어로 안 눈에 띄는 버튼) */
+  .oxford-cta{
+    display:flex;align-items:center;gap:9px;
+    margin-top:11px;
+    padding:10px 13px;
+    border-radius:14px;
+    background:rgba(255,255,255,.96);
+    border:1px solid rgba(255,255,255,.75);
+    box-shadow:0 6px 18px rgba(48,20,100,.22);
+    color:#4c2a9e;
+    text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .oxford-cta:hover{background:#fff}
+  .oxford-cta:active{transform:scale(.985);box-shadow:0 3px 12px rgba(48,20,100,.2)}
+  .oxford-cta__icon{font-size:19px;line-height:1;flex:none}
+  .oxford-cta__txt{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+  .oxford-cta__txt b{font-size:13px;font-weight:800;letter-spacing:-.022em;white-space:nowrap}
+  .oxford-cta__txt i{font-style:normal;font-size:10.5px;font-weight:600;color:#7b6aa8;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .oxford-cta__arrow{font-size:13px;font-weight:800;color:#8c62e4;flex:none}
+  @media (max-width:400px){
+    .oxford-cta{padding:9px 11px;gap:8px}
+    .oxford-cta__txt b{font-size:12.5px}
+  }
 
   /* ── 통계 ─────────────────────────────── */
   main{padding:16px 14px 0}
@@ -523,6 +547,16 @@
       </div>
     </div>
     <p class="hero__badge" id="heroBadge">📚 새 세트는 매일 오후 2시에 올라와요</p>
+
+    <!-- ══ Oxford 사전 바로가기 ══ -->
+    <a class="oxford-cta" href="https://www.oxfordlearnersdictionaries.com/" target="_blank" rel="noopener noreferrer" aria-label="Oxford Learner's Dictionaries 사전 열기(새 탭)">
+      <span class="oxford-cta__icon" aria-hidden="true">📖</span>
+      <span class="oxford-cta__txt">
+        <b>Oxford 사전 열기</b>
+        <i>영국식 발음·뜻 바로 확인 ↗</i>
+      </span>
+      <span class="oxford-cta__arrow" aria-hidden="true">↗</span>
+    </a>
   </header>
 
   <main>
@@ -554,7 +588,7 @@
     <p class="foot">
       <span class="foot__heart">💜</span>
       <b id="footDate">2026-12-01 (화)</b> 기준 · IELTS 2 + 비즈니스 1씩 매일 오후 2시에 새 세트가 맨 위에 추가돼요.<br>
-      🔊는 기기의 영국식(en-GB) 음성으로 읽고, 음성이 없으면 <b>Oxford ↗</b>에서 BrE 파란 스피커를 눌러 주세요.<br>
+      🔊는 기기의 영국식(en-GB) <b>여성 음성</b>으로 읽고, 음성이 없으면 <b>Oxford ↗</b>에서 BrE 파란 스피커를 눌러 주세요.<br>
       암기 체크는 <b>이 브라우저에만</b> 저장되고 다른 기기와는 동기화되지 않아요.<br>
       <a href="./index.html">✨ 생활 현황판</a> · <a href="./budget.html">💸 가계부</a>
     </p>
@@ -862,31 +896,67 @@ window.VOCAB_SETS = [
     if (memo[key]) toast("암기 완료로 표시했어요 ✅");
   });
 
-  /* ── 영국식 발음 (Web Speech API) ─────── */
+  /* ── 영국식 여성 발음 (Web Speech API) ─── */
   var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
   var gbVoice = null;
 
-  function pickVoice() {
+  /* en-GB 여성 음성을 최우선으로 고릅니다.
+     (Daniel·Ryan·George·Arthur·Oliver 같은 남성 음성이 먼저 잡히지 않도록 순서를 고정) */
+  var FEMALE_GB_NAMES = ["Google UK English Female", "Microsoft Libby Online", "Microsoft Sonia Online", "Microsoft Hazel", "Microsoft Susan", "Kate", "Serena", "Martha", "Stephanie", "Fiona", "Emma", "Amy"];
+  var MALE_GB_NAMES = ["Daniel", "Ryan", "George", "Arthur", "Oliver", "Male"];
+
+  function voiceName(v) { return String((v && v.name) || ""); }
+  function voiceLang(v) { return String((v && v.lang) || "").toLowerCase().replace("_", "-"); }
+  function isGbVoice(v) { return voiceLang(v).indexOf("en-gb") === 0; }
+  function isEnVoice(v) { return /^en([-]|$)/.test(voiceLang(v)); }
+  function voiceHasName(v, list) {
+    var n = voiceName(v).toLowerCase();
+    for (var i = 0; i < list.length; i++) { if (n.indexOf(list[i].toLowerCase()) !== -1) return true; }
+    return false;
+  }
+  function isFemaleVoice(v) { return /\bfemale\b/i.test(voiceName(v)) || voiceHasName(v, FEMALE_GB_NAMES); }
+  function isMaleVoice(v) { return /\bmale\b/i.test(voiceName(v)) || voiceHasName(v, MALE_GB_NAMES); }
+
+  function pickBritishVoice() {
     if (!synth) return;
     var voices = [];
     try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
     if (!voices.length) return;
 
-    var preferred = ["Daniel", "Kate", "Serena", "Arthur", "Oliver", "Google UK English Female", "Google UK English Male", "Microsoft Ryan", "Microsoft George", "Microsoft Sonia", "Microsoft Libby"];
-    for (var i = 0; i < preferred.length; i++) {
-      var hit = voices.filter(function (v) { return v.name && v.name.indexOf(preferred[i]) !== -1; })[0];
-      if (hit) { gbVoice = hit; return; }
+    /* 1순위: 나열한 en-GB 여성 음성을 적힌 순서대로 */
+    for (var i = 0; i < FEMALE_GB_NAMES.length; i++) {
+      var want = FEMALE_GB_NAMES[i].toLowerCase();
+      for (var j = 0; j < voices.length; j++) {
+        if (isGbVoice(voices[j]) && voiceName(voices[j]).toLowerCase().indexOf(want) !== -1) {
+          gbVoice = voices[j];
+          return;
+        }
+      }
     }
-    var gb = voices.filter(function (v) { return /en[-_]GB/i.test(v.lang || ""); });
-    if (gb.length) { gbVoice = gb[0];return; }
-    var en = voices.filter(function (v) { return /^en/i.test(v.lang || ""); });
-    gbVoice = en[0] || null;
+
+    /* 2순위: 그 밖의 en-GB — 여성 > (남성 아닌 것) > 아무거나, 3순위: 영어 여성 > 영어 아무거나 */
+    function rank(v) {
+      var gb = isGbVoice(v), en = isEnVoice(v);
+      if (gb && isFemaleVoice(v)) return 500;
+      if (gb && !isMaleVoice(v)) return 400;
+      if (gb) return 300;
+      if (en && isFemaleVoice(v)) return 200;
+      if (en) return 100;
+      return 0;
+    }
+
+    var best = null, bestRank = 0;
+    for (var k = 0; k < voices.length; k++) {
+      var r = rank(voices[k]);
+      if (r > bestRank) { best = voices[k]; bestRank = r; }
+    }
+    if (best) gbVoice = best;
   }
 
   if (synth) {
-    pickVoice();
-    if (typeof synth.addEventListener === "function") synth.addEventListener("voiceschanged", pickVoice);
-    else synth.onvoiceschanged = pickVoice;
+    pickBritishVoice();
+    if (typeof synth.addEventListener === "function") synth.addEventListener("voiceschanged", pickBritishVoice);
+    else synth.onvoiceschanged = pickBritishVoice;
   }
 
   var lastBtn = null;
@@ -901,7 +971,7 @@ window.VOCAB_SETS = [
       u.lang = "en-GB";
       u.rate = 0.92;
       u.pitch = 1;
-      if (gbVoice) u.voice = gbVoice;
+      if (gbVoice) { u.voice = gbVoice; if (gbVoice.lang) u.lang = gbVoice.lang; }
       if (lastBtn && lastBtn !== btn) lastBtn.classList.remove("is-speaking");
       lastBtn = btn || null;
       u.onstart = function () { if (btn) btn.classList.add("is-speaking"); };
