@@ -904,6 +904,8 @@ window.VOCAB_SETS = [
      (Daniel·Ryan·George·Arthur·Oliver 같은 남성 음성이 먼저 잡히지 않도록 순서를 고정) */
   var FEMALE_GB_NAMES = ["Google UK English Female", "Microsoft Libby Online", "Microsoft Sonia Online", "Microsoft Hazel", "Microsoft Susan", "Kate", "Serena", "Martha", "Stephanie", "Fiona", "Emma", "Amy"];
   var MALE_GB_NAMES = ["Daniel", "Ryan", "George", "Arthur", "Oliver", "Male"];
+  /* en-GB가 하나도 없을 때 마지막 fallback으로 쓸 여성 영어 음성 이름들 */
+  var FEMALE_EN_NAMES = ["Samantha", "Karen", "Moira", "Tessa", "Victoria", "Aria", "Jenny", "Michelle", "Ava", "Allison", "Zira", "Female"];
 
   function voiceName(v) { return String((v && v.name) || ""); }
   function voiceLang(v) { return String((v && v.lang) || "").toLowerCase().replace("_", "-"); }
@@ -914,7 +916,7 @@ window.VOCAB_SETS = [
     for (var i = 0; i < list.length; i++) { if (n.indexOf(list[i].toLowerCase()) !== -1) return true; }
     return false;
   }
-  function isFemaleVoice(v) { return /\bfemale\b/i.test(voiceName(v)) || voiceHasName(v, FEMALE_GB_NAMES); }
+  function isFemaleVoice(v) { return /\bfemale\b/i.test(voiceName(v)) || voiceHasName(v, FEMALE_GB_NAMES) || voiceHasName(v, FEMALE_EN_NAMES); }
   function isMaleVoice(v) { return /\bmale\b/i.test(voiceName(v)) || voiceHasName(v, MALE_GB_NAMES); }
 
   function pickBritishVoice() {
