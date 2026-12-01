@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b52d9">
+<meta name="description" content="다은님의 🇬🇧 영국영어 단어장 — IELTS·비즈니스 단어와 Oxford 영국식 발음, 암기 체크까지 한눈에.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex,nofollow">
+<title>🇬🇧 영국영어 단어장 · 다은님</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇬🇧</text></svg>">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+  :root{
+    --violet-900:#2f2160;
+    --violet-700:#6b47d6;
+    --violet-600:#7b52d9;
+    --violet-400:#a98bf0;
+    --violet-100:#efeafe;
+    --ink:#241c3d;
+    --ink-2:#3d3559;
+    --muted:#8b86a3;
+    --muted-2:#a9a3bd;
+    --line:#f0edf8;
+    --bg:#f3f1f9;
+    --card:#ffffff;
+    --rose:#e6547c;
+    --mint:#0f8a63;
+    --shadow-sm:0 2px 6px rgba(70,52,140,.05);
+    --shadow:0 6px 20px rgba(70,52,140,.08), 0 1px 2px rgba(70,52,140,.05);
+    --radius:22px;
+    --ease:cubic-bezier(.22,.8,.3,1);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif;
+    color:var(--ink-2);
+    background:
+      radial-gradient(1100px 620px at 50% -12%, #ece5ff 0%, rgba(236,229,255,0) 62%),
+      linear-gradient(180deg,#f4f2fb 0%,#f1eef8 100%);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-.01em;
+  }
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  h1,h2,h3,p,ul,li{margin:0}
+  [hidden]{display:none!important}
+  ul{list-style:none;padding:0}
+
+  .app{
+    width:100%;
+    max-width:480px;
+    margin:0 auto;
+    padding-bottom:calc(34px + env(safe-area-inset-bottom,0px));
+  }
+
+  /* ── 헤더 ─────────────────────────────── */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+    padding:calc(20px + env(safe-area-inset-top,0px)) 18px 18px;
+    border-radius:0 0 28px 28px;
+    background:linear-gradient(133deg,#7448d6 0%,#8c62e4 38%,#ac83ee 68%,#c19cf4 100%);
+    box-shadow:0 10px 30px rgba(76,42,158,.22);
+  }
+  .hero::before{
+    content:"";
+    position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(220px 170px at 88% -30%, rgba(255,255,255,.42), rgba(255,255,255,0) 70%),
+      radial-gradient(240px 200px at 0% 120%, rgba(255,150,205,.28), rgba(255,150,205,0) 72%);
+  }
+  .hero::after{
+    content:"";
+    position:absolute;left:-40px;top:-70px;width:180px;height:180px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.22), rgba(255,255,255,0) 70%);
+    z-index:-1;
+  }
+  .hero__top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .hero__title{
+    font-size:19.5px;
+    font-weight:800;
+    color:#fff;
+    letter-spacing:-.025em;
+    line-height:1.35;
+    text-shadow:0 1px 10px rgba(48,20,100,.18);
+  }
+  .hero__sub{
+    margin-top:5px;
+    font-size:11.5px;
+    font-weight:500;
+    color:rgba(255,255,255,.82);
+    letter-spacing:-.005em;
+    line-height:1.5;
+  }
+  .hero__actions{flex:none;display:flex;align-items:center;gap:6px;margin-top:-2px}
+  .hero__link{
+    flex:none;
+    display:inline-flex;align-items:center;gap:3px;
+    padding:8px 10px;
+    border-radius:11px;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:-.02em;
+    white-space:nowrap;
+    color:#fff;
+    text-decoration:none;
+    background:rgba(255,255,255,.17);
+    border:1px solid rgba(255,255,255,.3);
+    transition:background .2s;
+  }
+  .hero__link:active{background:rgba(255,255,255,.32)}
+  .hero__badge{
+    display:inline-flex;align-items:center;gap:4px;
+    margin-top:9px;
+    padding:5px 10px;
+    border-radius:12px;
+    font-size:10.5px;
+    font-weight:700;
+    color:rgba(255,255,255,.95);
+    background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.24);
+    letter-spacing:-.015em;
+    line-height:1.5;
+  }
+
+  /* ── 통계 ─────────────────────────────── */
+  main{padding:16px 14px 0}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .stat{
+    position:relative;overflow:hidden;
+    padding:14px 14px 13px;
+    border-radius:20px;
+    background:var(--card);
+    box-shadow:var(--shadow);
+  }
+  .stat::before{
+    content:"";position:absolute;top:-32px;right:-30px;
+    width:98px;height:98px;border-radius:50%;
+    background:var(--dot,#e9e2fd);
+  }
+  .stat::after{
+    content:"";position:absolute;top:-12px;right:26px;
+    width:44px;height:44px;border-radius:50%;
+    background:rgba(255,255,255,.5);
+  }
+  .stat--1{--dot:#e8e0fd}
+  .stat--2{--dot:#dcf3ec}
+  .stat__label{
+    position:relative;display:flex;align-items:center;gap:4px;
+    font-size:11.5px;font-weight:700;color:#6f688c;
+    letter-spacing:-.015em;margin-bottom:7px;
+  }
+  .stat__label i{font-style:normal;font-size:12px;line-height:1}
+  .stat__num{
+    position:relative;display:block;
+    font-size:30px;font-weight:800;line-height:1.06;
+    color:var(--ink);letter-spacing:-.04em;
+    font-variant-numeric:tabular-nums;
+  }
+  .stat__num small{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:-.02em;margin-left:2px}
+  .stat__num.is-gradient{
+    background:linear-gradient(135deg,#6238cf 5%,#9a6bee 95%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .stat__bar{position:relative;height:6px;border-radius:999px;background:#ece7f8;margin-top:9px;overflow:hidden}
+  .stat__bar i{
+    position:absolute;top:0;bottom:0;left:0;width:0;
+    border-radius:999px;
+    background:linear-gradient(90deg,#7fd6b6,#2fb98c);
+    transition:width .4s var(--ease);
+  }
+
+  /* ── 필터 ─────────────────────────────── */
+  .filters{
+    display:flex;gap:6px;
+    margin-top:16px;
+    overflow-x:auto;
+    scrollbar-width:none;-ms-overflow-style:none;
+    padding:1px 0 3px;
+    margin-inline:-14px;
+    padding-inline:14px;
+    scroll-behavior:smooth;
+  }
+  .filters::-webkit-scrollbar{display:none}
+  .fchip{
+    flex:none;
+    display:inline-flex;align-items:center;gap:5px;
+    padding:8px 11px;
+    border-radius:999px;
+    font-size:12px;font-weight:700;
+    letter-spacing:-.015em;
+    white-space:nowrap;
+    color:#6f688c;
+    background:#fff;
+    border:1px solid #ece7f8;
+    box-shadow:var(--shadow-sm);
+    transition:background .2s,color .2s,border-color .2s,transform .16s var(--ease);
+  }
+  .fchip:active{transform:scale(.96)}
+  .fchip b{
+    font-size:10px;font-weight:800;
+    padding:1px 5px;border-radius:999px;
+    color:#8f87a9;background:#f5f2fc;
+    font-variant-numeric:tabular-nums;
+  }
+  .fchip.is-active{
+    color:#fff;
+    background:linear-gradient(135deg,#7b52d9,#9a6fee);
+    border-color:transparent;
+    box-shadow:0 6px 16px rgba(107,71,214,.26);
+  }
+  .fchip.is-active b{color:#5f3bc9;background:#fff}
+
+  /* ── 세트 ─────────────────────────────── */
+  .set{margin-top:20px}
+  .set:first-of-type{margin-top:18px}
+  .set__head{
+    display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+    padding:0 5px 8px;
+  }
+  .set__date{
+    font-size:11px;font-weight:800;
+    color:#5f3bc9;background:var(--violet-100);
+    padding:4px 9px;border-radius:999px;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:-.01em;
+  }
+  .set__label{
+    font-size:14.5px;font-weight:800;color:var(--ink);
+    letter-spacing:-.025em;
+  }
+  .set__count{
+    margin-left:auto;
+    font-size:10.5px;font-weight:800;
+    color:var(--violet-700);background:#f3eeff;
+    padding:4px 9px;border-radius:999px;
+    font-variant-numeric:tabular-nums;
+    transition:background .25s,color .25s;
+  }
+  .set__count.is-done{background:#e4f6ee;color:var(--mint)}
+
+  /* ── 단어 카드 ────────────────────────── */
+  .word{
+    position:relative;
+    padding:15px 15px 13px;
+    border-radius:var(--radius);
+    background:var(--card);
+    box-shadow:var(--shadow);
+    transition:box-shadow .25s,background .25s;
+  }
+  .word + .word{margin-top:10px}
+  .word.is-memo{background:linear-gradient(180deg,#fbfffd 0%,#ffffff 55%);box-shadow:0 5px 18px rgba(47,185,140,.13),0 1px 2px rgba(47,185,140,.08)}
+  .word.is-memo::after{
+    content:"✓";
+    position:absolute;top:-6px;right:-4px;
+    width:24px;height:24px;border-radius:50%;
+    display:grid;place-items:center;
+    font-size:12px;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,#2fb98c,#57d3a6);
+    box-shadow:0 4px 10px rgba(47,185,140,.32);
+  }
+  .word__top{display:flex;align-items:flex-start;gap:8px}
+  .word__no{
+    flex:none;width:21px;height:21px;margin-top:4px;
+    border-radius:7px;
+    display:grid;place-items:center;
+    font-size:11px;font-weight:800;
+    color:#7a4fdc;background:#f3eeff;
+    font-variant-numeric:tabular-nums;
+  }
+  .word__main{flex:1;min-width:0}
+  .word__line{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .word__word{
+    font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
+    font-size:21px;font-weight:700;
+    color:var(--ink);
+    letter-spacing:-.015em;
+    line-height:1.24;
+    word-break:break-word;
+  }
+  .word.is-memo .word__word{color:#4a4268}
+  .word__ipa{
+    font-size:11.5px;font-weight:600;color:var(--muted);
+    letter-spacing:.005em;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .word__meta{margin-top:5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .badge{
+    display:inline-flex;align-items:center;
+    padding:2.5px 7px;border-radius:7px;
+    font-size:10px;font-weight:800;letter-spacing:-.01em;
+    white-space:nowrap;
+  }
+  .badge--ielts{color:#5f3bc9;background:#efeafe}
+  .badge--biz{color:#a4580e;background:#fdf0d9}
+  .word__meaning{
+    font-size:12.8px;font-weight:600;color:#4a4268;
+    letter-spacing:-.02em;line-height:1.45;
+  }
+  .word__tools{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+  .btn-listen{
+    display:inline-flex;align-items:center;gap:3px;
+    padding:7px 9px;
+    border-radius:10px;
+    font-size:11px;font-weight:800;
+    letter-spacing:-.02em;
+    white-space:nowrap;
+    color:#5f3bc9;
+    background:#f3eeff;
+    border:1px solid #e6dcfd;
+    transition:background .18s,color .18s,transform .16s var(--ease);
+  }
+  .btn-listen:active{transform:scale(.95)}
+  .btn-listen.is-speaking{color:#fff;background:linear-gradient(135deg,#7b52d9,#9a6fee);border-color:transparent}
+  .btn-oxford{
+    display:inline-flex;align-items:center;gap:2px;
+    padding:5px 7px;
+    border-radius:9px;
+    font-size:10px;font-weight:800;
+    letter-spacing:-.01em;
+    white-space:nowrap;
+    text-decoration:none;
+    color:#2f66c9;
+    background:#eef4ff;
+    border:1px solid #dbe7ff;
+  }
+  .btn-oxford:active{background:#e2edff}
+
+  /* ── 예문 ─────────────────────────────── */
+  .exs{
+    margin-top:12px;
+    padding-top:11px;
+    border-top:1px solid #f4f1fa;
+    display:grid;gap:11px;
+  }
+  .ex__en{
+    display:flex;align-items:flex-start;gap:6px;
+    font-size:13px;line-height:1.55;font-weight:600;
+    color:#2f2748;letter-spacing:-.015em;
+  }
+  .mini-spk{
+    flex:none;
+    width:23px;height:23px;margin-top:1px;
+    border-radius:8px;
+    display:grid;place-items:center;
+    font-size:10px;line-height:1;
+    color:#7a4fdc;
+    background:#f5f2fc;
+    border:1px solid #eee8fb;
+    transition:background .18s,color .18s,transform .16s var(--ease);
+  }
+  .mini-spk:active{transform:scale(.92)}
+  .mini-spk.is-speaking{color:#fff;background:linear-gradient(135deg,#7b52d9,#9a6fee);border-color:transparent}
+  .ex__ko{
+    margin-top:3px;padding-left:29px;
+    font-size:11.5px;line-height:1.55;
+    color:#8b86a3;letter-spacing:-.015em;
+  }
+  .ex__phrase{
+    margin-top:5px;padding-left:29px;
+    display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;
+  }
+  .ex__phrase b{
+    display:inline-flex;align-items:center;gap:3px;
+    padding:3px 7px;
+    border-radius:8px;
+    font-size:10.8px;font-weight:800;
+    color:#0b7a58;background:#eefaf4;
+    border:1px solid #dff5ea;
+    letter-spacing:-.01em;
+  }
+  .ex__phrase span{
+    font-size:10.8px;font-weight:600;
+    color:#79937f;letter-spacing:-.015em;
+  }
+  .tip{
+    display:flex;gap:6px;
+    margin-top:12px;
+    padding:9px 11px;
+    border-radius:12px;
+    font-size:11.3px;line-height:1.55;
+    color:#5b3fb4;
+    background:linear-gradient(100deg,#f6f1ff,#fbf9ff);
+    border:1px solid #ece3fd;
+    letter-spacing:-.015em;
+  }
+  .tip b{font-weight:800;color:#5b3fb4}
+  .tip span:first-child{flex:none;line-height:1.5}
+
+  /* ── 암기 토글 ────────────────────────── */
+  .memo{
+    width:100%;
+    margin-top:12px;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    padding:10px;
+    border-radius:13px;
+    font-size:12.3px;font-weight:800;
+    letter-spacing:-.02em;
+    color:#7a4fdc;
+    background:#f7f4ff;
+    border:1px solid #e9e2fb;
+    transition:background .2s,color .2s,border-color .2s,transform .16s var(--ease);
+  }
+  .memo:active{transform:scale(.985)}
+  .memo__box{
+    width:17px;height:17px;flex:none;
+    border-radius:6px;
+    border:1.7px solid #d7cdf0;
+    background:#fff;
+    display:grid;place-items:center;
+    transition:background .2s,border-color .2s;
+  }
+  .memo__box::after{
+    content:"";
+    width:8px;height:4.5px;margin-top:-2.5px;
+    border-left:1.9px solid #fff;
+    border-bottom:1.9px solid #fff;
+    transform:rotate(-45deg) scale(.5);
+    opacity:0;
+    transition:opacity .15s,transform .2s var(--ease);
+  }
+  .memo[aria-pressed="true"]{color:#0b7a58;background:#eafaf3;border-color:#cdeee1}
+  .memo[aria-pressed="true"] .memo__box{background:linear-gradient(135deg,#2fb98c,#4ecd9f);border-color:transparent}
+  .memo[aria-pressed="true"] .memo__box::after{opacity:1;transform:rotate(-45deg) scale(1)}
+
+  /* ── 빈 상태 ──────────────────────────── */
+  .empty{
+    margin-top:16px;
+    padding:30px 18px;
+    border-radius:var(--radius);
+    background:#fff;
+    box-shadow:var(--shadow);
+    text-align:center;
+  }
+  .empty span{display:block;font-size:30px;margin-bottom:8px}
+  .empty b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.025em}
+  .empty p{margin-top:5px;font-size:11.5px;line-height:1.6;color:var(--muted)}
+
+  /* ── 푸터 ─────────────────────────────── */
+  .foot{
+    margin-top:24px;
+    padding:0 8px;
+    text-align:center;
+    font-size:10.5px;
+    line-height:1.75;
+    color:#b3adc6;
+    letter-spacing:-.01em;
+  }
+  .foot b{font-weight:700;color:#9c95b5}
+  .foot__heart{display:block;margin-bottom:4px;font-size:13px}
+  .foot a{color:#8a7fc0;font-weight:700;text-decoration:none}
+
+  /* ── 토스트 ───────────────────────────── */
+  .toast{
+    position:fixed;left:50%;z-index:80;
+    bottom:calc(20px + env(safe-area-inset-bottom,0px));
+    transform:translate(-50%,14px);
+    width:max-content;max-width:min(88vw,420px);
+    padding:10px 14px;
+    border-radius:12px;
+    font-size:11.5px;font-weight:600;line-height:1.5;
+    color:#fff;background:rgba(42,28,84,.94);
+    box-shadow:0 10px 26px rgba(40,22,90,.28);
+    letter-spacing:-.015em;
+    opacity:0;pointer-events:none;
+    transition:opacity .22s,transform .22s var(--ease);
+  }
+  .toast.is-open{opacity:1;transform:translate(-50%,0)}
+
+  /* ── 데스크톱 ─────────────────────────── */
+  @media (min-width:600px){
+    body{padding:34px 0 46px}
+    .app{
+      border-radius:32px;
+      overflow:hidden;
+      background:linear-gradient(180deg,#f4f2fb,#f1eef8);
+      box-shadow:0 26px 70px rgba(52,30,110,.18),0 2px 6px rgba(52,30,110,.06);
+      padding-bottom:26px;
+    }
+    .hero{border-radius:0}
+    .word:hover{box-shadow:0 10px 26px rgba(70,52,140,.12)}
+    .word.is-memo:hover{box-shadow:0 10px 26px rgba(47,185,140,.16)}
+  }
+  @media (max-width:400px){
+    .hero__title{font-size:18px}
+    .hero__link{font-size:10.5px;padding:7px 8px}
+    .word__word{font-size:19.5px}
+    .stat__num{font-size:27px}
+  }
+  @media (max-width:359px){
+    .hero__title{font-size:16.5px}
+    .word__ipa{font-size:10.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ══ 헤더 ══ -->
+  <header class="hero">
+    <div class="hero__top">
+      <div>
+        <h1 class="hero__title">🇬🇧 영국영어 단어장</h1>
+        <p class="hero__sub" id="heroSub">IELTS 2 · 비즈니스 1 · Oxford 영국식 발음</p>
+      </div>
+      <div class="hero__actions">
+        <a class="hero__link" href="./index.html">🏠 현황판</a>
+        <a class="hero__link" href="./budget.html">💸 가계부</a>
+      </div>
+    </div>
+    <p class="hero__badge" id="heroBadge">📚 새 세트는 매일 오후 2시에 올라와요</p>
+  </header>
+
+  <main>
+
+    <!-- ══ 통계 ══ -->
+    <section class="stats" aria-label="학습 현황">
+      <div class="stat stat--1">
+        <span class="stat__label"><i>📚</i>총 단어</span>
+        <span class="stat__num is-gradient" id="statTotal">0<small>개</small></span>
+      </div>
+      <div class="stat stat--2">
+        <span class="stat__label"><i>✅</i>암기 완료</span>
+        <span class="stat__num" id="statDone">0<small>/ 0</small></span>
+        <div class="stat__bar" aria-hidden="true"><i id="statBar"></i></div>
+      </div>
+    </section>
+
+    <!-- ══ 필터 ══ -->
+    <nav class="filters" id="filters" role="tablist" aria-label="단어 필터">
+      <button class="fchip is-active" role="tab" aria-selected="true" data-filter="all">전체 <b data-n="all">0</b></button>
+      <button class="fchip" role="tab" aria-selected="false" data-filter="todo">미암기 <b data-n="todo">0</b></button>
+      <button class="fchip" role="tab" aria-selected="false" data-filter="IELTS">IELTS <b data-n="IELTS">0</b></button>
+      <button class="fchip" role="tab" aria-selected="false" data-filter="비즈니스">비즈니스 <b data-n="비즈니스">0</b></button>
+    </nav>
+
+    <!-- ══ 세트 목록 ══ -->
+    <div id="sets" aria-live="polite"></div>
+
+    <p class="foot">
+      <span class="foot__heart">💜</span>
+      <b id="footDate">2026-12-01 (화)</b> 기준 · IELTS 2 + 비즈니스 1씩 매일 오후 2시에 새 세트가 맨 위에 추가돼요.<br>
+      🔊는 기기의 영국식(en-GB) 음성으로 읽고, 음성이 없으면 <b>Oxford ↗</b>에서 BrE 파란 스피커를 눌러 주세요.<br>
+      암기 체크는 <b>이 브라우저에만</b> 저장되고 다른 기기와는 동기화되지 않아요.<br>
+      <a href="./index.html">✨ 생활 현황판</a> · <a href="./budget.html">💸 가계부</a>
+    </p>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     VOCAB_SETS — 단어 데이터
+     ──────────────────────────────────────────────────────────────────
+     · 새 세트는 이 배열의 "맨 위"(첫 번째 요소)에 하나만 추가하면 됩니다.
+     · 아래 형식을 그대로 복사해서 값만 바꾸면 돼요. (필드가 빠져도 화면은 깨지지 않아요.)
+
+       {
+         id: "2026-12-02",                 // 세트 고유 id (보통 날짜)
+         date: "2026-12-02",               // 화면 표시·정렬용 YYYY-MM-DD
+         label: "클로드 6번째 세트",        // 세트 이름 (선택)
+         words: [
+           {
+             word: "colour",               // 영국식 철자
+             ipa: "/ˈkʌlə/",               // 영국식 IPA
+             tag: "IELTS",                 // "IELTS" 또는 "비즈니스"
+             meaning: "색, 색깔",           // 한국어 뜻
+             examples: [                   // 예문 3개 (en + ko)
+               { en: "What colour is it?", ko: "그거 무슨 색이야?" }
+             ],
+             phrases: [                    // 📌 핵심 숙어·연어 3개
+               { en: "in colour", ko: "컬러로" }
+             ],
+             tip: "colour는 첫 음절(col)에 강세가 와요."   // 발음 팁 (선택)
+           }
+         ]
+       }
+
+     · Oxford 링크는 단어 철자로 자동 생성돼요:
+       https://www.oxfordlearnersdictionaries.com/definition/english/{word}
+     ══════════════════════════════════════════════════════════════════ -->
+<script>
+window.VOCAB_SETS = [
+  {
+    id: "set-5-2026-12-01",
+    date: "2026-12-01",
+    label: "클로드 5번째 세트",
+    words: [
+      {
+        word: "inevitable",
+        ipa: "/ɪnˈevɪtəbl/",
+        tag: "IELTS",
+        meaning: "피할 수 없는, 불가피한",
+        examples: [
+          { en: "Some delays are inevitable when you travel during the holidays.", ko: "연휴에 여행하면 어느 정도 지연은 피할 수 없다." },
+          { en: "It was inevitable that prices would rise after the shortage.", ko: "부족 사태 이후 가격이 오르는 건 불가피했다." },
+          { en: "Change is inevitable, so we must learn to adapt.", ko: "변화는 피할 수 없으니 적응하는 법을 배워야 한다." }
+        ],
+        phrases: [
+          { en: "inevitable delays", ko: "불가피한 지연" },
+          { en: "It is inevitable that ~", ko: "~는 불가피하다" },
+          { en: "learn to adapt", ko: "적응하는 법을 배우다" }
+        ],
+        tip: "inevitable은 두 번째 음절(ev)에 강세가 와요."
+      },
+      {
+        word: "predominantly",
+        ipa: "/prɪˈdɒmɪnəntli/",
+        tag: "IELTS",
+        meaning: "주로, 대개",
+        examples: [
+          { en: "The audience was predominantly made up of young professionals.", ko: "청중은 주로 젊은 직장인들로 이루어져 있었다." },
+          { en: "The region’s economy is predominantly agricultural.", ko: "그 지역 경제는 주로 농업 중심이다." },
+          { en: "Our customers are predominantly based in the UK and Ireland.", ko: "우리 고객은 주로 영국과 아일랜드에 있다." }
+        ],
+        phrases: [
+          { en: "be made up of", ko: "~로 구성되다" },
+          { en: "predominantly agricultural", ko: "주로 농업 중심의" },
+          { en: "be based in", ko: "~에 기반을 두다" }
+        ],
+        tip: "predominantly는 세 번째 음절(dom)에 강세가 와요. 영국식 ɒ는 짧은 ‘오’에 가깝습니다."
+      },
+      {
+        word: "leverage",
+        ipa: "/ˈliːvərɪdʒ/",
+        tag: "비즈니스",
+        meaning: "활용하다 / 영향력, 협상력",
+        examples: [
+          { en: "We plan to leverage our existing network to enter new markets.", ko: "우리는 기존 네트워크를 활용해 신규 시장에 진출할 계획이다." },
+          { en: "Having more experience gave her leverage in the salary negotiation.", ko: "더 많은 경력이 그녀에게 연봉 협상에서 유리한 입지를 주었다." },
+          { en: "The company leveraged data to improve customer satisfaction.", ko: "회사는 데이터를 활용해 고객 만족도를 높였다." }
+        ],
+        phrases: [
+          { en: "enter a market", ko: "시장에 진출하다" },
+          { en: "have leverage in ~", ko: "~에서 협상력을 갖다" },
+          { en: "customer satisfaction", ko: "고객 만족도" }
+        ],
+        tip: "영국식은 첫 음절을 길게 /ˈliː/로 읽어요. 미국식 /ˈlev-/보다 ‘리-버-리지’에 가깝습니다."
+      }
+    ]
+  }
+];
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ── 상태 ─────────────────────────────── */
+  var MEMO_KEY = "daeun-vocab-memo-v1";
+  var setsEl   = document.getElementById("sets");
+  var state    = { filter: "all" };
+  var memo     = {};
+
+  try { memo = JSON.parse(localStorage.getItem(MEMO_KEY) || "{}") || {}; } catch (e) { memo = {}; }
+
+  function persist() {
+    try { localStorage.setItem(MEMO_KEY, JSON.stringify(memo)); } catch (e) {}
+  }
+
+  function keyOf(set, w) {
+    return (set.id || set.date || "set") + "::" + w.word;
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  var WD = ["일", "월", "화", "수", "목", "금", "토"];
+
+  function shortDate(str) {
+    var p = String(str || "").split("-").map(Number);
+    if (p.length !== 3 || !p[0]) return String(str || "");
+    var d = new Date(p[0], p[1] - 1, p[2]);
+    return p[1] + "/" + (p[2] < 10 ? "0" + p[2] : p[2]) + " (" + WD[d.getDay()] + ")";
+  }
+
+  function oxfordUrl(word) {
+    return "https://www.oxfordlearnersdictionaries.com/definition/english/" + encodeURIComponent(String(word || "").toLowerCase());
+  }
+
+  function tagClass(tag) {
+    return String(tag || "").indexOf("비즈니스") !== -1 ? "badge--biz" : "badge--ielts";
+  }
+
+  function plainTag(tag) {
+    return String(tag || "").indexOf("비즈니스") !== -1 ? "비즈니스" : "IELTS";
+  }
+
+  function allWords() {
+    var out = [];
+    (window.VOCAB_SETS || []).forEach(function (set) {
+      (set.words || []).forEach(function (w, i) { out.push({ set: set, w: w, i: i }); });
+    });
+    return out;
+  }
+
+  function matches(item) {
+    if (state.filter === "todo") return !memo[keyOf(item.set, item.w)];
+    if (state.filter === "IELTS" || state.filter === "비즈니스") return plainTag(item.w.tag) === state.filter;
+    return true;
+  }
+
+  /* ── 단어 카드 ───────────────────────── */
+  function wordHTML(set, w, idx) {
+    var key = keyOf(set, w);
+    var done = !!memo[key];
+    var no  = idx + 1;
+    var h = [];
+
+    h.push('<article class="word' + (done ? " is-memo" : "") + '" data-word="' + esc(key) + '">');
+    h.push('  <div class="word__top">');
+    h.push('    <span class="word__no" aria-hidden="true">' + no + "</span>");
+    h.push('    <div class="word__main">');
+    h.push('      <div class="word__line">');
+    h.push('        <h3 class="word__word">' + esc(w.word) + "</h3>");
+    if (w.ipa) h.push('        <span class="word__ipa">' + esc(w.ipa) + "</span>");
+    h.push("      </div>");
+    h.push('      <div class="word__meta">');
+    h.push('        <span class="badge ' + tagClass(w.tag) + '">' + esc(plainTag(w.tag)) + "</span>");
+    if (w.meaning) h.push('        <span class="word__meaning">' + esc(w.meaning) + "</span>");
+    h.push("      </div>");
+    h.push("    </div>");
+    h.push('    <div class="word__tools">');
+    h.push('      <button class="btn-listen" type="button" data-say="' + esc(w.word) + '" data-btn aria-label="' + esc(w.word) + ' 영국식 발음 듣기">🔊 듣기</button>');
+    h.push('      <a class="btn-oxford" href="' + esc(oxfordUrl(w.word)) + '" target="_blank" rel="noopener noreferrer" title="Oxford Learner’s Dictionaries에서 영국식 발음 듣기">Oxford ↗</a>');
+    h.push("    </div>");
+    h.push("  </div>");
+
+    if ((w.examples || []).length) {
+      h.push('  <div class="exs">');
+      (w.examples || []).forEach(function (ex) {
+        h.push('    <div class="ex">');
+        h.push('      <div class="ex__en">');
+        h.push('        <button class="mini-spk" type="button" data-say="' + esc(ex.en) + '" data-btn aria-label="예문 영국식 발음 듣기">🔊</button>');
+        h.push("        <span>" + esc(ex.en) + "</span>");
+        h.push("      </div>");
+        if (ex.ko) h.push('      <p class="ex__ko">→ ' + esc(ex.ko) + "</p>");
+        h.push("    </div>");
+      });
+      h.push("  </div>");
+    }
+
+    if ((w.phrases || []).length) {
+      h.push('  <div class="exs" style="margin-top:9px;padding-top:0;border-top:0;gap:6px">');
+      (w.phrases || []).forEach(function (p) {
+        h.push('    <div class="ex__phrase"><b>📌 ' + esc(p.en) + "</b><span>" + esc(p.ko || "") + "</span></div>");
+      });
+      h.push("  </div>");
+    }
+
+    if (w.tip) {
+      h.push('  <p class="tip"><span>💡</span><span><b>발음 팁</b> ' + esc(w.tip) + "</span></p>");
+    }
+
+    h.push('  <button class="memo" type="button" data-memo="' + esc(key) + '" aria-pressed="' + (done ? "true" : "false") + '">');
+    h.push('    <span class="memo__box" aria-hidden="true"></span>');
+    h.push('    <span class="memo__text">' + (done ? "암기 완료" : "암기 완료로 표시") + "</span>");
+    h.push("  </button>");
+    h.push("</article>");
+    return h.join("\n");
+  }
+
+  function emptyHTML() {
+    if (state.filter === "todo") {
+      return '<div class="empty"><span>🎉</span><b>지금은 다 외웠어요</b><p>새 세트가 올라오면 다시 채워져요.<br>매일 오후 2시에 만나요.</p></div>';
+    }
+    return '<div class="empty"><span>🗂️</span><b>이 필터에 단어가 없어요</b><p>다른 필터를 눌러 보세요.</p></div>';
+  }
+
+  /* ── 렌더 ─────────────────────────────── */
+  function render() {
+    var flat = allWords();
+    var total = flat.length;
+    var doneCount = flat.filter(function (x) { return !!memo[keyOf(x.set, x.w)]; }).length;
+
+    // 통계
+    document.getElementById("statTotal").innerHTML = total + "<small>개</small>";
+    document.getElementById("statDone").innerHTML = doneCount + "<small>/ " + total + "</small>";
+    document.getElementById("statBar").style.width = (total ? Math.round(doneCount / total * 100) : 0) + "%";
+
+    // 필터 개수
+    var counts = { all: total, todo: total - doneCount, IELTS: 0, "비즈니스": 0 };
+    flat.forEach(function (x) { counts[plainTag(x.w.tag)] += 1; });
+    ["all", "todo", "IELTS", "비즈니스"].forEach(function (k) {
+      var b = document.querySelector('[data-n="' + k + '"]');
+      if (b) b.textContent = counts[k];
+    });
+
+    // 세트별 카드
+    var html = "";
+    (window.VOCAB_SETS || []).forEach(function (set) {
+      var items = (set.words || []).map(function (w, i) { return { w: w, i: i }; }).filter(function (it) {
+        return matches({ set: set, w: it.w, i: it.i });
+      });
+      if (!items.length) return;
+
+      var setDone = (set.words || []).filter(function (w) { return !!memo[keyOf(set, w)]; }).length;
+      var allDone = setDone === (set.words || []).length;
+
+      html += '<section class="set">';
+      html += '  <div class="set__head">';
+      html += '    <span class="set__date">' + esc(shortDate(set.date)) + "</span>";
+      html += '    <h2 class="set__label">' + esc(set.label || "새 세트") + "</h2>";
+      html += '    <span class="set__count' + (allDone ? " is-done" : "") + '">' + (allDone ? "다 외웠어요 ✨" : setDone + "/" + (set.words || []).length) + "</span>";
+      html += "  </div>";
+      items.forEach(function (it) { html += wordHTML(set, it.w, it.i); });
+      html += "</section>";
+    });
+
+    setsEl.innerHTML = html || emptyHTML();
+
+    // 헤더 기준일 · 안내
+    var latest = (window.VOCAB_SETS || [])[0];
+    if (latest && latest.date) {
+      var p = String(latest.date).split("-").map(Number);
+      var d = new Date(p[0], p[1] - 1, p[2]);
+      document.getElementById("footDate").textContent = p[0] + "-" + (p[1] < 10 ? "0" + p[1] : p[1]) + "-" + (p[2] < 10 ? "0" + p[2] : p[2]) + " (" + WD[d.getDay()] + ")";
+      var setCount = (window.VOCAB_SETS || []).length;
+      document.getElementById("heroSub").textContent = "IELTS 2 · 비즈니스 1 · Oxford 영국식 발음";
+      document.getElementById("heroBadge").textContent = "📚 " + setCount + "세트 · " + total + "단어 · 매일 오후 2시 새 세트";
+    }
+  }
+
+  /* ── 필터 클릭 ────────────────────────── */
+  document.getElementById("filters").addEventListener("click", function (e) {
+    var chip = e.target.closest ? e.target.closest(".fchip") : null;
+    if (!chip) return;
+    state.filter = chip.getAttribute("data-filter");
+    Array.prototype.forEach.call(document.querySelectorAll(".fchip"), function (c) {
+      var on = c === chip;
+      c.classList.toggle("is-active", on);
+      c.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    render();
+  });
+
+  /* ── 암기 토글 ────────────────────────── */
+  setsEl.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-memo]") : null;
+    if (!btn) return;
+    var key = btn.getAttribute("data-memo");
+    if (memo[key]) delete memo[key]; else memo[key] = 1;
+    persist();
+    render();
+    if (memo[key]) toast("암기 완료로 표시했어요 ✅");
+  });
+
+  /* ── 영국식 발음 (Web Speech API) ─────── */
+  var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+  var gbVoice = null;
+
+  function pickVoice() {
+    if (!synth) return;
+    var voices = [];
+    try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+    if (!voices.length) return;
+
+    var preferred = ["Daniel", "Kate", "Serena", "Arthur", "Oliver", "Google UK English Female", "Google UK English Male", "Microsoft Ryan", "Microsoft George", "Microsoft Sonia", "Microsoft Libby"];
+    for (var i = 0; i < preferred.length; i++) {
+      var hit = voices.filter(function (v) { return v.name && v.name.indexOf(preferred[i]) !== -1; })[0];
+      if (hit) { gbVoice = hit; return; }
+    }
+    var gb = voices.filter(function (v) { return /en[-_]GB/i.test(v.lang || ""); });
+    if (gb.length) { gbVoice = gb[0];return; }
+    var en = voices.filter(function (v) { return /^en/i.test(v.lang || ""); });
+    gbVoice = en[0] || null;
+  }
+
+  if (synth) {
+    pickVoice();
+    if (typeof synth.addEventListener === "function") synth.addEventListener("voiceschanged", pickVoice);
+    else synth.onvoiceschanged = pickVoice;
+  }
+
+  var lastBtn = null;
+  function speak(text, btn) {
+    if (!synth || typeof window.SpeechSynthesisUtterance !== "function") {
+      toast("이 브라우저는 음성 재생을 지원하지 않아요. Oxford ↗를 눌러 보세요.");
+      return;
+    }
+    try {
+      synth.cancel();
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.lang = "en-GB";
+      u.rate = 0.92;
+      u.pitch = 1;
+      if (gbVoice) u.voice = gbVoice;
+      if (lastBtn && lastBtn !== btn) lastBtn.classList.remove("is-speaking");
+      lastBtn = btn || null;
+      u.onstart = function () { if (btn) btn.classList.add("is-speaking"); };
+      u.onend = u.onerror = function () { if (btn) btn.classList.remove("is-speaking"); };
+      synth.speak(u);
+    } catch (err) {
+      toast("음성을 재생하지 못했어요. Oxford ↗를 눌러 보세요.");
+    }
+  }
+
+  setsEl.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-say]") : null;
+    if (!b) return;
+    speak(b.getAttribute("data-say"), b);
+  });
+
+  /* ── 토스트 ───────────────────────────── */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-open");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-open"); }, 2400);
+  }
+
+  /* ── 시작 ─────────────────────────────── */
+  render();
+})();
+</script>
+</body>
+</html>
