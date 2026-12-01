@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e7a55">
+<meta name="description" content="오늘의 끼니와 간식 기록, 13:00~21:00 식사 창과 데일리 루틴 체크, 혈당·붓기 관리 가이드를 한 페이지에 담았습니다.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex,nofollow">
+<title>🥗 매일 식단 기록장</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+  :root{
+    --leaf-900:#0f3d2b;
+    --leaf-800:#155d41;
+    --leaf-700:#1e7a55;
+    --leaf-600:#2b9166;
+    --leaf-500:#3ea878;
+    --leaf-200:#c8ead6;
+    --leaf-100:#e6f6ec;
+    --leaf-50:#f2fbf5;
+    --lime:#a9d96b;
+    --amber:#d4832f;
+    --amber-100:#fff4e5;
+    --rose:#cf4c6b;
+    --rose-100:#ffeff3;
+    --ink:#1b2a22;
+    --ink-2:#374840;
+    --muted:#7c8b83;
+    --muted-2:#a3b0a8;
+    --line:#e9f1ea;
+    --card:#ffffff;
+    --shadow-sm:0 2px 6px rgba(18,70,45,.05);
+    --shadow:0 6px 20px rgba(18,70,45,.08), 0 1px 2px rgba(18,70,45,.05);
+    --radius:22px;
+    --ease:cubic-bezier(.22,.8,.3,1);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif;
+    color:var(--ink-2);
+    background:
+      radial-gradient(1100px 620px at 50% -12%, #dff3e6 0%, rgba(223,243,230,0) 62%),
+      linear-gradient(180deg,#f4faf6 0%,#eef7f1 100%);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-.01em;
+  }
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  h1,h2,h3,p,ul,li,table{margin:0}
+  [hidden]{display:none!important}
+  ul{list-style:none;padding:0}
+  input{font:inherit;color:inherit}
+
+  .app{
+    width:100%;
+    max-width:480px;
+    margin:0 auto;
+    padding-bottom:calc(34px + env(safe-area-inset-bottom,0px));
+  }
+
+  /* ── 헤더 ─────────────────────────────── */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+    padding:calc(20px + env(safe-area-inset-top,0px)) 18px 16px;
+    border-radius:0 0 28px 28px;
+    background:linear-gradient(133deg,#1a6e4e 0%,#27916a 40%,#4fb886 70%,#8fd49f 100%);
+    box-shadow:0 10px 30px rgba(16,86,56,.24);
+  }
+  .hero::before{
+    content:"";
+    position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(220px 170px at 88% -30%, rgba(255,255,255,.40), rgba(255,255,255,0) 70%),
+      radial-gradient(240px 200px at 0% 120%, rgba(215,255,190,.30), rgba(215,255,190,0) 72%);
+  }
+  .hero::after{
+    content:"";
+    position:absolute;left:-40px;top:-70px;width:180px;height:180px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.22), rgba(255,255,255,0) 70%);
+    z-index:-1;
+  }
+  .hero__kicker{
+    font-size:9.5px;font-weight:800;letter-spacing:.16em;
+    color:rgba(255,255,255,.68);
+  }
+  .hero__title{
+    margin-top:3px;
+    font-size:21px;
+    font-weight:800;
+    color:#fff;
+    letter-spacing:-.03em;
+    line-height:1.3;
+    text-shadow:0 1px 10px rgba(6,44,28,.2);
+    word-break:keep-all;
+  }
+  .hero__sub{
+    margin-top:6px;
+    font-size:12px;
+    font-weight:500;
+    color:rgba(255,255,255,.86);
+    letter-spacing:-.005em;
+    line-height:1.5;
+    word-break:keep-all;
+  }
+  .hero__sub b{font-weight:800;color:#eaffd4}
+  .hero__stats{
+    display:flex;gap:7px;
+    margin-top:12px;
+  }
+  .stat{
+    flex:1;
+    padding:8px 10px;
+    border-radius:14px;
+    background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.26);
+    text-align:left;
+  }
+  .stat b{
+    display:block;
+    font-size:17px;font-weight:800;
+    color:#fff;
+    letter-spacing:-.03em;
+    font-variant-numeric:tabular-nums;
+    line-height:1.2;
+  }
+  .stat span{
+    display:block;
+    margin-top:1px;
+    font-size:9.5px;font-weight:700;
+    letter-spacing:.03em;
+    color:rgba(255,255,255,.74);
+  }
+  .hero__stats .stat--win b{font-size:13px;padding-top:3px}
+  .is-open b{color:#f2ffd9}
+  .is-closed b{color:#ffe0c9}
+
+  /* ── 탭 ───────────────────────────────── */
+  .tabs{
+    display:flex;
+    gap:6px;
+    margin-top:12px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+    scroll-behavior:smooth;
+    padding:1px 0 2px;
+    margin-inline:-18px;
+    padding-inline:18px;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:none;
+    padding:8px 12px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:-.015em;
+    white-space:nowrap;
+    color:rgba(255,255,255,.94);
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.32);
+    transition:background .22s var(--ease), color .22s, transform .18s var(--ease), box-shadow .22s;
+  }
+  .tab:active{transform:scale(.96)}
+  .tab.is-on{
+    color:var(--leaf-800);
+    background:#fff;
+    border-color:#fff;
+    font-weight:800;
+    box-shadow:0 4px 12px rgba(8,50,32,.18);
+  }
+
+  /* ── 공통 ─────────────────────────────── */
+  main{padding:14px 16px 0;display:block}
+  .page{display:block}
+  .page[hidden]{display:none!important}
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .card + .card{margin-top:11px}
+  .card__head{
+    display:flex;align-items:center;gap:8px;
+    padding:14px 15px 10px;
+  }
+  .card__title{
+    font-size:13.5px;font-weight:800;
+    color:var(--ink);
+    letter-spacing:-.025em;
+  }
+  .card__side{
+    margin-left:auto;
+    font-size:10.5px;font-weight:700;
+    color:var(--muted-2);
+    letter-spacing:-.01em;
+    font-variant-numeric:tabular-nums;
+  }
+  .card__body{padding:0 15px 15px}
+  .note{
+    display:flex;gap:8px;
+    margin:0 0 10px;
+    padding:11px 13px;
+    border-radius:14px;
+    font-size:11.5px;
+    line-height:1.55;
+    color:#2b6b4c;
+    background:linear-gradient(100deg,#eefaf1,#f7fdf8);
+    border:1px solid #dcf0e3;
+    letter-spacing:-.015em;
+  }
+  .note b{font-weight:800;color:#176b45}
+  .note--amber{color:#8a5620;background:linear-gradient(100deg,#fff7ea,#fffdf8);border-color:#f6e5c9}
+  .note--amber b{color:#8a5620}
+  .note--rose{color:#8c3a4f;background:linear-gradient(100deg,#fff1f4,#fff8f9);border-color:#ffdfe7}
+  .note--rose b{color:#a8294a}
+
+  .sec__title{
+    display:flex;align-items:center;gap:7px;
+    padding:2px 2px 8px;
+    font-size:12px;font-weight:800;
+    color:var(--muted);
+    letter-spacing:-.01em;
+  }
+  .sec__title i{font-style:normal;font-size:13px}
+
+  /* ── 날짜 바 ─────────────────────────────── */
+  .datebar{
+    display:flex;align-items:center;gap:8px;
+    padding:10px 10px 10px 12px;
+    border-radius:18px;
+    background:#fff;
+    box-shadow:var(--shadow);
+  }
+  .datebar__nav{
+    flex:none;
+    width:32px;height:32px;
+    border-radius:11px;
+    display:grid;place-items:center;
+    font-size:14px;font-weight:800;
+    color:var(--leaf-700);
+    background:var(--leaf-50);
+    border:1px solid #dcefe3;
+    transition:background .18s, opacity .18s;
+  }
+  .datebar__nav:active{background:#d9f0e2}
+  .datebar__nav:disabled{opacity:.35}
+  .datebar__now{
+    flex:1;min-width:0;
+    text-align:center;
+  }
+  .datebar__label{
+    font-size:14px;font-weight:800;
+    color:var(--ink);
+    letter-spacing:-.025em;
+    line-height:1.3;
+    font-variant-numeric:tabular-nums;
+  }
+  .datebar__label em{
+    font-style:normal;
+    margin-left:5px;
+    padding:1px 6px;
+    border-radius:999px;
+    font-size:9.5px;font-weight:800;
+    vertical-align:2px;
+    color:#fff;background:var(--leaf-600);
+    letter-spacing:0;
+  }
+  .datebar__pick{
+    margin-top:3px;
+    font-size:10.5px;font-weight:600;
+    color:var(--muted);
+  }
+  .datebar__pick input{
+    border:0;background:none;
+    font-size:10.5px;font-weight:700;
+    color:var(--leaf-700);
+    padding:0 2px;
+    letter-spacing:0;
+    max-width:116px;
+  }
+  .datebar__pick input:focus{outline:1px solid #bfe3cf;border-radius:5px}
+  .datebar__today{
+    margin-top:5px;
+    padding:4px 10px;
+    border-radius:999px;
+    font-size:10.5px;font-weight:800;
+    letter-spacing:-.01em;
+    color:#fff;
+    background:var(--leaf-600);
+    box-shadow:0 3px 9px rgba(30,122,85,.22);
+  }
+  .datebar__today:active{background:var(--leaf-700)}
+
+  /* ── 요약 카드 ───────────────────────────── */
+  .sum{
+    display:flex;align-items:stretch;gap:10px;
+    margin-top:11px;
+    padding:14px 15px;
+    border-radius:var(--radius);
+    background:linear-gradient(122deg,#1c7050 0%,#2b936a 58%,#4fb583 100%);
+    box-shadow:0 8px 22px rgba(16,86,56,.18);
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+  }
+  .sum::after{
+    content:"";position:absolute;right:-40px;top:-52px;width:150px;height:150px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.26),rgba(255,255,255,0) 68%);
+  }
+  .sum__main{flex:1;min-width:0;position:relative;z-index:1}
+  .sum__k{
+    font-size:9.5px;font-weight:800;letter-spacing:.1em;
+    color:rgba(255,255,255,.72);
+  }
+  .sum__num{
+    margin-top:3px;
+    font-size:29px;font-weight:800;
+    letter-spacing:-.045em;
+    font-variant-numeric:tabular-nums;
+    line-height:1.1;
+  }
+  .sum__num small{font-size:12px;font-weight:700;margin-left:3px;color:rgba(255,255,255,.8);letter-spacing:-.01em}
+  .sum__sub{
+    margin-top:4px;
+    font-size:11px;font-weight:600;
+    color:rgba(255,255,255,.82);
+    letter-spacing:-.015em;
+    line-height:1.5;
+  }
+  .sum__side{
+    flex:none;width:96px;
+    display:flex;flex-direction:column;justify-content:center;gap:6px;
+    position:relative;z-index:1;
+  }
+  .sum__chip{
+    padding:5px 8px;
+    border-radius:10px;
+    background:rgba(255,255,255,.17);
+    border:1px solid rgba(255,255,255,.28);
+    font-size:10px;font-weight:700;
+    letter-spacing:-.01em;
+    line-height:1.3;
+    white-space:nowrap;
+  }
+  .sum__chip b{font-weight:800;color:#f0ffd8}
+
+  /* ── 끼니 카드 ──────────────────────────── */
+  .meal{
+    margin-top:11px;
+    background:#fff;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .meal__head{
+    display:flex;align-items:center;gap:9px;
+    padding:12px 13px;
+    background:linear-gradient(180deg,#fbfefb,#fff);
+    border-bottom:1px solid var(--line);
+  }
+  .meal__emoji{
+    flex:none;width:34px;height:34px;
+    border-radius:12px;
+    display:grid;place-items:center;
+    font-size:16px;
+    background:var(--leaf-50);
+    border:1px solid #e2f2e8;
+  }
+  .meal__name{
+    font-size:13px;font-weight:800;
+    color:var(--ink);
+    letter-spacing:-.025em;
+  }
+  .meal__meta{
+    margin-top:1px;
+    font-size:10.5px;font-weight:600;
+    color:var(--muted-2);
+    letter-spacing:-.015em;
+    font-variant-numeric:tabular-nums;
+  }
+  .meal__add{
+    margin-left:auto;
+    flex:none;
+    padding:6px 10px;
+    border-radius:10px;
+    font-size:11px;font-weight:800;
+    letter-spacing:-.02em;
+    color:var(--leaf-700);
+    background:var(--leaf-100);
+    border:1px solid #d5eede;
+    transition:background .18s, transform .15s;
+  }
+  .meal__add:active{background:#d2f0de;transform:scale(.96)}
+  .items{padding:4px 0 2px}
+  .item{
+    display:flex;align-items:flex-start;gap:8px;
+    padding:4px 12px 4px 14px;
+  }
+  .item__main{
+    flex:1;min-width:0;
+    display:block;
+    text-align:left;
+    padding:5px 0;
+  }
+  .item__top{
+    display:flex;align-items:baseline;gap:6px;
+  }
+  .item__name{
+    font-size:12.8px;font-weight:700;
+    color:var(--ink-2);
+    letter-spacing:-.02em;
+    line-height:1.45;
+    word-break:keep-all;
+  }
+  .item__kcal{
+    flex:none;
+    margin-left:auto;
+    font-size:10.5px;font-weight:800;
+    color:var(--amber);
+    font-variant-numeric:tabular-nums;
+    letter-spacing:-.01em;
+  }
+  .item__note{
+    display:block;
+    margin-top:1px;
+    font-size:10.8px;font-weight:500;
+    color:var(--muted);
+    line-height:1.5;
+    letter-spacing:-.015em;
+    word-break:keep-all;
+  }
+  .item__del{
+    flex:none;
+    width:26px;height:26px;
+    margin-top:4px;
+    border-radius:9px;
+    display:grid;place-items:center;
+    font-size:11px;
+    color:#c0c9c3;
+    transition:background .18s,color .18s;
+  }
+  .item__del:active{background:var(--rose-100);color:var(--rose)}
+  .meal__empty{
+    padding:2px 15px 14px;
+    font-size:11.5px;font-weight:500;
+    color:var(--muted-2);
+    letter-spacing:-.015em;
+    line-height:1.55;
+  }
+  .meal__empty button{
+    font-weight:800;
+    color:var(--leaf-700);
+    text-decoration:underline;
+    text-underline-offset:2px;
+  }
+
+  /* ── 루틴 ──────────────────────────────── */
+  .win{
+    margin-top:11px;
+    padding:14px 15px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+    color:#fff;
+  }
+  .win--open{background:linear-gradient(122deg,#1c7050,#31a074 70%,#63c493)}
+  .win--closed{background:linear-gradient(122deg,#4b5f7a,#63799a 70%,#8aa0bb)}
+  .win__k{
+    font-size:9.5px;font-weight:800;letter-spacing:.1em;
+    color:rgba(255,255,255,.72);
+  }
+  .win__title{
+    margin-top:3px;
+    font-size:17px;font-weight:800;
+    letter-spacing:-.03em;
+    line-height:1.35;
+    word-break:keep-all;
+  }
+  .win__sub{
+    margin-top:4px;
+    font-size:11.5px;font-weight:600;
+    color:rgba(255,255,255,.86);
+    letter-spacing:-.015em;
+    font-variant-numeric:tabular-nums;
+    line-height:1.5;
+  }
+  .win__bar{
+    margin-top:11px;
+    height:7px;
+    border-radius:999px;
+    background:rgba(255,255,255,.22);
+    overflow:hidden;
+  }
+  .win__bar i{
+    display:block;height:100%;
+    border-radius:999px;
+    background:linear-gradient(90deg,#eaffd0,#a9e86b);
+    transition:width .4s var(--ease);
+  }
+  .win__scale{
+    display:flex;justify-content:space-between;
+    margin-top:5px;
+    font-size:9.5px;font-weight:700;
+    color:rgba(255,255,255,.7);
+    font-variant-numeric:tabular-nums;
+    letter-spacing:0;
+  }
+
+  .rt{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:13px 14px;
+    border-top:1px solid var(--line);
+  }
+  .rt:first-child{border-top:0}
+  .rt__toggle{
+    flex:none;
+    width:24px;height:24px;
+    margin-top:1px;
+    border-radius:9px;
+    border:1.8px solid #d7e4da;
+    background:#fff;
+    display:grid;place-items:center;
+    font-size:12px;font-weight:800;
+    color:transparent;
+    transition:background .2s var(--ease),border-color .2s,color .2s,transform .15s;
+  }
+  .rt__toggle:active{transform:scale(.93)}
+  .rt.is-on .rt__toggle{
+    color:#fff;
+    background:var(--leaf-600);
+    border-color:var(--leaf-600);
+  }
+  .rt__body{flex:1;min-width:0}
+  .rt__title{
+    font-size:12.8px;font-weight:800;
+    color:var(--ink-2);
+    letter-spacing:-.02em;
+    line-height:1.45;
+    word-break:keep-all;
+  }
+  .rt.is-on .rt__title{color:var(--leaf-800)}
+  .rt__sub{
+    margin-top:2px;
+    font-size:10.8px;font-weight:500;
+    color:var(--muted);
+    line-height:1.5;
+    letter-spacing:-.015em;
+    font-variant-numeric:tabular-nums;
+    word-break:keep-all;
+  }
+  .rt__sub b{font-weight:800;color:var(--leaf-700)}
+  .rt__bar{
+    margin-top:7px;
+    height:6px;
+    border-radius:999px;
+    background:#eef5f0;
+    overflow:hidden;
+  }
+  .rt__bar i{
+    display:block;height:100%;
+    border-radius:999px;
+    background:linear-gradient(90deg,#5ec6f0,#3a9fd8);
+    transition:width .35s var(--ease);
+  }
+  .rt__add{
+    flex:none;
+    padding:6px 9px;
+    margin-top:-1px;
+    border-radius:9px;
+    font-size:10.5px;font-weight:800;
+    color:#2b7fa8;
+    background:#eef8fd;
+    border:1px solid #d7ecf7;
+    letter-spacing:-.01em;
+  }
+  .rt__add:active{background:#dceffa}
+  .rt__reset{
+    font-size:10px;font-weight:700;
+    color:var(--muted-2);
+    text-decoration:underline;
+    text-underline-offset:2px;
+  }
+
+  /* ── 최근 기록 ──────────────────────────── */
+  .logrow{
+    display:flex;align-items:center;gap:10px;
+    width:100%;
+    padding:12px 14px;
+    text-align:left;
+    border-top:1px solid var(--line);
+    transition:background .16s;
+  }
+  .logrow:first-child{border-top:0}
+  .logrow:active{background:var(--leaf-50)}
+  .logrow__date{
+    flex:none;width:62px;
+    font-size:12px;font-weight:800;
+    color:var(--ink-2);
+    letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;
+    line-height:1.35;
+  }
+  .logrow__date em{
+    display:block;
+    font-style:normal;
+    font-size:9.5px;font-weight:700;
+    color:var(--muted-2);
+  }
+  .logrow__body{flex:1;min-width:0}
+  .logrow__menu{
+    display:block;
+    font-size:11.8px;font-weight:600;
+    color:var(--ink-2);
+    letter-spacing:-.02em;
+    line-height:1.45;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .logrow__menu.is-empty{color:var(--muted-2);font-weight:500}
+  .logrow__tags{
+    display:flex;gap:4px;flex-wrap:wrap;
+    margin-top:3px;
+  }
+  .tag{
+    padding:1px 6px;
+    border-radius:999px;
+    font-size:9px;font-weight:800;
+    letter-spacing:-.01em;
+    background:#f1f6f2;
+    color:var(--muted);
+    line-height:1.6;
+  }
+  .tag--on{background:var(--leaf-100);color:var(--leaf-700)}
+  .logrow__kcal{
+    flex:none;
+    text-align:right;
+    font-size:12px;font-weight:800;
+    color:var(--amber);
+    font-variant-numeric:tabular-nums;
+    letter-spacing:-.02em;
+    line-height:1.3;
+  }
+  .logrow__kcal em{
+    display:block;
+    font-style:normal;
+    font-size:9px;font-weight:700;
+    color:var(--muted-2);
+  }
+
+  /* ── 가이드 ────────────────────────────── */
+  .guide{padding:0 15px 15px}
+  .step{
+    display:flex;gap:10px;
+    padding:9px 0;
+    border-top:1px dashed #e6f1e9;
+  }
+  .step:first-child{border-top:0;padding-top:2px}
+  .step__no{
+    flex:none;width:22px;height:22px;
+    border-radius:8px;
+    display:grid;place-items:center;
+    font-size:10.5px;font-weight:800;
+    color:#fff;
+    background:var(--leaf-500);
+  }
+  .step__t{font-size:12.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.02em;line-height:1.5}
+  .step__d{margin-top:1px;font-size:11px;font-weight:500;color:var(--muted);line-height:1.6;letter-spacing:-.015em}
+  .bullets li{
+    position:relative;
+    padding:6px 0 6px 15px;
+    font-size:11.8px;
+    font-weight:500;
+    color:var(--ink-2);
+    line-height:1.6;
+    letter-spacing:-.015em;
+    word-break:keep-all;
+  }
+  .bullets li::before{
+    content:"";
+    position:absolute;left:2px;top:13px;
+    width:5px;height:5px;border-radius:50%;
+    background:var(--leaf-400,#7cc79b);
+  }
+  .bullets li b{font-weight:800;color:var(--leaf-800)}
+  .snacks{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:7px;
+    padding-top:2px;
+  }
+  .snack{
+    padding:9px 10px;
+    border-radius:13px;
+    background:var(--leaf-50);
+    border:1px solid #e3f2e8;
+  }
+  .snack b{
+    display:block;
+    font-size:11.3px;font-weight:700;
+    color:var(--ink-2);
+    letter-spacing:-.02em;
+    line-height:1.4;
+    word-break:keep-all;
+  }
+  .snack span{
+    display:block;
+    margin-top:2px;
+    font-size:9.5px;font-weight:700;
+    color:var(--leaf-600);
+    font-variant-numeric:tabular-nums;
+  }
+  .tblwrap{
+    margin:2px -15px 0;
+    padding:0 15px 4px;
+    overflow-x:auto;
+    scrollbar-width:thin;
+  }
+  table.plan{
+    border-collapse:separate;
+    border-spacing:0;
+    width:100%;
+    min-width:520px;
+    font-size:10.5px;
+  }
+  table.plan th,table.plan td{
+    padding:8px 7px;
+    vertical-align:top;
+    text-align:left;
+    border-bottom:1px solid #eef5f0;
+    letter-spacing:-.015em;
+    line-height:1.45;
+  }
+  table.plan thead th{
+    position:sticky;top:0;
+    background:#f5fbf7; z-index:2;
+    font-size:9.5px;font-weight:800;
+    color:var(--leaf-800);
+    border-bottom:1px solid #e0eee6;
+    white-space:nowrap;
+  }
+  table.plan tbody th{
+    font-size:11px;font-weight:800;
+    color:var(--ink-2);
+    white-space:nowrap;
+    background:#fff;
+    font-variant-numeric:tabular-nums;
+    position:sticky;left:0;z-index:1;
+    box-shadow:1px 0 0 #eef5f0;
+  }
+  table.plan thead th:first-child{left:0;z-index:3;box-shadow:1px 0 0 #e0eee6}
+  table.plan tbody th em{display:block;font-style:normal;font-size:9px;font-weight:700;color:var(--muted-2)}
+  table.plan tbody td{color:var(--ink-2);font-weight:500;word-break:keep-all}
+  table.plan tbody tr:last-child th,table.plan tbody tr:last-child td{border-bottom:0}
+  .legend{
+    display:flex;flex-wrap:wrap;gap:5px;
+    margin-top:9px;
+  }
+  .legend span{
+    padding:3px 8px;
+    border-radius:999px;
+    font-size:9.5px;font-weight:700;
+    color:var(--leaf-700);
+    background:var(--leaf-50);
+    border:1px solid #e2f2e8;
+    letter-spacing:-.01em;
+  }
+
+  /* ── 푸터 ──────────────────────────────── */
+  .foot{
+    margin:16px 16px 0;
+    padding:14px 15px;
+    border-radius:18px;
+    background:#fff;
+    box-shadow:var(--shadow-sm);
+  }
+  .foot p{
+    font-size:10.5px;font-weight:500;
+    color:var(--muted);
+    line-height:1.65;
+    letter-spacing:-.015em;
+    word-break:keep-all;
+  }
+  .foot p + p{margin-top:5px}
+  .foot b{font-weight:800;color:var(--leaf-700)}
+
+  /* ── 시트 ──────────────────────────────── */
+  .sheet{
+    position:fixed;inset:0;z-index:60;
+    display:flex;align-items:flex-end;justify-content:center;
+  }
+  .sheet__back{
+    position:absolute;inset:0;
+    background:rgba(16,40,28,.42);
+    backdrop-filter:blur(2px);
+    animation:fade .2s ease;
+  }
+  .sheet__panel{
+    position:relative;
+    width:100%;
+    max-width:480px;
+    background:#fff;
+    border-radius:26px 26px 0 0;
+    padding:10px 18px calc(18px + env(safe-area-inset-bottom,0px));
+    box-shadow:0 -8px 30px rgba(12,40,26,.22);
+    animation:up .26s var(--ease);
+  }
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes up{from{transform:translateY(22px);opacity:.6}to{transform:translateY(0);opacity:1}}
+  .sheet__grab{
+    width:38px;height:4px;border-radius:999px;
+    background:#e3ece6;
+    margin:0 auto 10px;
+  }
+  .sheet__title{
+    font-size:15px;font-weight:800;
+    color:var(--ink);
+    letter-spacing:-.03em;
+  }
+  .sheet__sub{
+    margin-top:2px;
+    font-size:10.8px;font-weight:600;
+    color:var(--muted-2);
+    letter-spacing:-.01em;
+  }
+  .seg{
+    display:flex;gap:5px;
+    margin-top:11px;
+  }
+  .seg button{
+    flex:1;
+    padding:8px 4px;
+    border-radius:11px;
+    font-size:11.5px;font-weight:700;
+    color:var(--muted);
+    background:#f5f9f6;
+    border:1px solid #e8f1ea;
+    letter-spacing:-.02em;
+    transition:background .18s,color .18s,border-color .18s;
+  }
+  .seg button.is-on{
+    color:#fff;
+    background:var(--leaf-600);
+    border-color:var(--leaf-600);
+    font-weight:800;
+  }
+  .field{display:block;margin-top:10px}
+  .field span{
+    display:block;
+    margin-bottom:4px;
+    font-size:10.5px;font-weight:800;
+    color:var(--muted);
+    letter-spacing:-.01em;
+  }
+  .field input{
+    width:100%;
+    padding:11px 12px;
+    border-radius:13px;
+    background:#f7fbf8;
+    border:1.5px solid #e4f0e8;
+    font-size:13px;font-weight:600;
+    color:var(--ink);
+    letter-spacing:-.02em;
+    transition:border-color .18s,background .18s;
+  }
+  .field input:focus{
+    outline:none;
+    background:#fff;
+    border-color:var(--leaf-500);
+  }
+  .field input::placeholder{color:#bcc9c1;font-weight:500}
+  .sheet__actions{
+    display:flex;gap:8px;
+    margin-top:14px;
+  }
+  .sheet__actions button{
+    flex:1;
+    padding:13px 10px;
+    border-radius:14px;
+    font-size:13px;font-weight:800;
+    letter-spacing:-.02em;
+  }
+  .btn--primary{color:#fff;background:var(--leaf-600);box-shadow:0 6px 16px rgba(30,122,85,.24)}
+  .btn--primary:active{background:var(--leaf-700)}
+  .btn--ghost{color:var(--muted);background:#f3f8f4;border:1px solid #e7f0ea}
+  .btn--danger{
+    flex:none!important;
+    width:46px;
+    color:var(--rose);
+    background:var(--rose-100);
+    border:1px solid #ffdde6;
+    font-size:15px!important;
+  }
+
+  /* ── 토스트 ────────────────────────────── */
+  .toast{
+    position:fixed;
+    left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));
+    transform:translateX(-50%) translateY(8px);
+    z-index:80;
+    padding:10px 16px;
+    border-radius:12px;
+    font-size:11.5px;font-weight:700;
+    color:#fff;
+    background:rgba(22,58,42,.94);
+    letter-spacing:-.015em;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .22s, transform .22s var(--ease);
+    white-space:nowrap;
+  }
+  .toast.is-on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:420px){
+    .hero__title{font-size:19.5px}
+    .hero__stats .stat b{font-size:15.5px}
+    .sum__num{font-size:26px}
+    .sum__side{width:88px}
+    .item__name{font-size:12.4px}
+  }
+  @media (max-width:359px){
+    main{padding:12px 12px 0}
+    .foot{margin:14px 12px 0}
+    .snacks{grid-template-columns:1fr}
+    .sum__side{display:none}
+    .logrow__date{width:54px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <p class="hero__kicker">DAILY MEAL LOG</p>
+    <h1 class="hero__title">🥗 매일 식단 기록장</h1>
+    <p class="hero__sub">식사 창은 <b>13:00 – 21:00</b> · 오늘 먹은 것을 가볍게 남겨 보세요.</p>
+
+    <div class="hero__stats">
+      <div class="stat">
+        <b id="statKcal">0</b>
+        <span>KCAL</span>
+      </div>
+      <div class="stat">
+        <b id="statItems">0</b>
+        <span>기록</span>
+      </div>
+      <div class="stat stat--win" id="statWinBox">
+        <b id="statWin">–</b>
+        <span>식사 창</span>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="화면 전환">
+      <button class="tab is-on" data-tab="today">📝 오늘 기록</button>
+      <button class="tab" data-tab="routine">✅ 루틴</button>
+      <button class="tab" data-tab="log">📊 최근</button>
+      <button class="tab" data-tab="guide">🍽 가이드</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ── 오늘 기록 ───────────────────────── -->
+    <section class="page" id="page-today">
+      <div class="datebar">
+        <button class="datebar__nav" id="prevDay" aria-label="이전 날짜">‹</button>
+        <div class="datebar__now">
+          <div class="datebar__label" id="dateLabel">–</div>
+          <div class="datebar__pick">
+            <span>날짜 선택</span>
+            <input type="date" id="datePick" aria-label="날짜 선택">
+          </div>
+          <button class="datebar__today" id="goToday" hidden>오늘로 돌아가기</button>
+        </div>
+        <button class="datebar__nav" id="nextDay" aria-label="다음 날짜">›</button>
+      </div>
+
+      <div class="sum">
+        <div class="sum__main">
+          <p class="sum__k">하루 합계</p>
+          <p class="sum__num" id="sumKcal">0<small>kcal</small></p>
+          <p class="sum__sub" id="sumSub">아직 기록이 없어요</p>
+        </div>
+        <div class="sum__side">
+          <div class="sum__chip" id="sumChipMeal">끼니 <b>0</b></div>
+          <div class="sum__chip" id="sumChipSnack">간식 <b>0</b></div>
+        </div>
+      </div>
+
+      <div class="note">
+        <span>💡</span>
+        <div>메뉴는 <b>짧게</b> 적어도 충분해요. 칼로리는 아는 만큼만 남겨 두면 나중에 보기 좋아요.</div>
+      </div>
+
+      <div id="mealList"></div>
+
+      <p class="meal__empty" style="padding:12px 4px 0;text-align:center">기록은 이 브라우저에만 저장되고, 다른 기기와는 동기화되지 않아요.</p>
+    </section>
+
+    <!-- ── 루틴 ───────────────────────────── -->
+    <section class="page" id="page-routine" hidden>
+      <div class="win win--open" id="winCard">
+        <p class="win__k">EATING WINDOW</p>
+        <p class="win__title" id="winTitle">지금은 식사 창이에요</p>
+        <p class="win__sub" id="winSub">13:00 – 21:00</p>
+        <div class="win__bar"><i id="winBar" style="width:0%"></i></div>
+        <div class="win__scale"><span>13:00</span><span>21:00</span></div>
+      </div>
+
+      <div class="card" style="margin-top:11px">
+        <div class="card__head">
+          <p class="card__title" id="routineDate">오늘의 루틴</p>
+          <p class="card__side" id="routineDone">0 / 3</p>
+        </div>
+        <div class="card__body" style="padding:0">
+          <div class="rt" data-rt="window">
+            <button class="rt__toggle" data-toggle="window" aria-pressed="false" aria-label="식사 창 준수 체크">✓</button>
+            <div class="rt__body">
+              <p class="rt__title">🕐 식사 창 13:00 – 21:00 지키기</p>
+              <p class="rt__sub">마감 뒤에는 물·차만 · 공복 16시간</p>
+            </div>
+          </div>
+
+          <div class="rt" data-rt="water">
+            <button class="rt__toggle" data-toggle="water" aria-pressed="false" aria-label="물 500ml 이상 체크">✓</button>
+            <div class="rt__body">
+              <p class="rt__title">💧 물 500ml 이상 마시기</p>
+              <p class="rt__sub">오늘 <b id="waterMl">0</b>ml · 하루 1.5L쯤이 좋아요</p>
+              <div class="rt__bar"><i id="waterBar" style="width:0%"></i></div>
+            </div>
+            <div style="flex:none;display:flex;flex-direction:column;gap:5px;align-items:flex-end">
+              <button class="rt__add" data-water="250">+250ml</button>
+              <button class="rt__reset" data-water="reset">초기화</button>
+            </div>
+          </div>
+
+          <div class="rt" data-rt="move">
+            <button class="rt__toggle" data-toggle="move" aria-pressed="false" aria-label="산책·스트레칭 체크">✓</button>
+            <div class="rt__body">
+              <p class="rt__title">🚶 산책·스트레칭 10분</p>
+              <p class="rt__sub">식사 뒤 10분 걷기는 혈당 완만하게</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note note--amber" style="margin-top:11px">
+        <span>🌙</span>
+        <div>마감은 <b>21:00</b>. 늦은 시각의 간식은 다음 날 붓기로 이어지기 쉬워요. 배가 고프면 따뜻한 차 한 잔으로 마무리해 보세요.</div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><p class="card__title">🕐 식사 창 안에서의 하루 예시</p></div>
+        <div class="card__body">
+          <ul class="bullets">
+            <li><b>13:00</b> 첫 끼 — 채소 먼저, 단백질, 마지막에 탄수화물</li>
+            <li><b>15:00 – 16:00</b> 간식 — 100kcal 안쪽으로 가볍게</li>
+            <li><b>18:30 – 19:30</b> 두 번째 끼 — 국물은 적게, 천천히</li>
+            <li><b>21:00</b> 마감 — 물·허브티만, 다음 날 13:00까지 공복</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 최근 기록 ───────────────────────── -->
+    <section class="page" id="page-log" hidden>
+      <div class="card">
+        <div class="card__head">
+          <p class="card__title">📊 최근 7일</p>
+          <p class="card__side">눌러서 그날 기록 보기</p>
+        </div>
+        <div class="card__body" style="padding:0" id="logList"></div>
+      </div>
+      <div class="note" style="margin-top:11px">
+        <span>📈</span>
+        <div>칼로리는 <b>적어 둔 값 기준</b>의 대략치예요. 숫자보다 <b>무엇을 언제 먹었는지</b>가 더 중요해요.</div>
+      </div>
+      <div class="card">
+        <div class="card__head"><p class="card__title">🧾 이번 주 한눈에</p></div>
+        <div class="card__body">
+          <ul class="bullets" id="weekSum"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 가이드 ─────────────────────────── -->
+    <section class="page" id="page-guide" hidden>
+      <div class="card">
+        <div class="card__head">
+          <p class="card__title">🥬 거꾸로 식사법</p>
+          <p class="card__side">같은 밥도 순서를 바꾸면</p>
+        </div>
+        <div class="guide">
+          <div class="step">
+            <span class="step__no">1</span>
+            <div>
+              <p class="step__t">채소 먼저</p>
+              <p class="step__d">나물·샐러드·쌈채소로 시작하면 식이섬유가 먼저 들어가 혈당이 천천히 올라요.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step__no">2</span>
+            <div>
+              <p class="step__t">단백질 다음</p>
+              <p class="step__d">두부·달걀·생선·닭가슴살·살코기. 포만감이 오래가고 간식 생각이 줄어요.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step__no">3</span>
+            <div>
+              <p class="step__t">탄수화물은 마지막</p>
+              <p class="step__d">밥·면은 마지막에, 반 공기부터. 면 요리는 채소와 단백질을 곁들이면 좋아요.</p>
+            </div>
+          </div>
+          <div class="note" style="margin:11px 0 0">
+            <span>⏱</span>
+            <div>한 끼는 <b>15분 이상</b> 천천히. 첫 젓가락을 채소에 두는 것만으로도 순서가 지켜져요.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <p class="card__title">🧂 저염 · 💧 수분</p>
+        </div>
+        <div class="guide">
+          <ul class="bullets">
+            <li><b>국물은 반만</b> — 국·찌개·탕은 건더기 위주로. 나트륨이 가장 큰 몫을 차지해요.</li>
+            <li><b>양념은 따로</b> — 소스·드레싱은 찍어 먹기. 간장·고추장은 반 숟가락부터.</li>
+            <li><b>가공식품 줄이기</b> — 라면·햄·어묵·절임류는 붓기와 함께 혈압에도 부담이에요.</li>
+            <li><b>물은 하루 1.5L</b> — 한 번에 몰아 마시기보다 200ml씩 나눠서. 식사 30분 전 한 잔이 좋아요.</li>
+            <li><b>칼륨 채소</b> — 시금치·브로콜리·양배추·토마토가 나트륨 배출을 도와요.</li>
+            <li><b>늦은 밤 물은 조금만</b> — 다음 날 얼굴 붓기를 줄이는 데 도움이 돼요.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <p class="card__title">🍎 100kcal 이하 대체 간식</p>
+          <p class="card__side">과자·빵 대신</p>
+        </div>
+        <div class="guide">
+          <div class="snacks">
+            <div class="snack"><b>방울토마토 10알</b><span>약 30kcal</span></div>
+            <div class="snack"><b>삶은 달걀 흰자 2개</b><span>약 35kcal</span></div>
+            <div class="snack"><b>그릭요거트 3큰술</b><span>약 45kcal</span></div>
+            <div class="snack"><b>무가당 두유 반 컵</b><span>약 45kcal</span></div>
+            <div class="snack"><b>김 스낵 1봉</b><span>약 30kcal</span></div>
+            <div class="snack"><b>데친 브로콜리 + 레몬</b><span>약 25kcal</span></div>
+            <div class="snack"><b>파프리카 스틱</b><span>약 30kcal</span></div>
+            <div class="snack"><b>아몬드 8알</b><span>약 55kcal</span></div>
+            <div class="snack"><b>캐모마일·허브티</b><span>0kcal</span></div>
+            <div class="snack"><b>미역냉국 작은 그릇</b><span>약 40kcal</span></div>
+          </div>
+          <div class="note note--amber" style="margin:11px 0 0">
+            <span>🍬</span>
+            <div>단 간식이 당길 때는 <b>단백질과 함께</b>(예: 요거트 + 견과) 먹으면 혈당이 덜 튀어요.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <p class="card__title">🗓 1주일 혈당·붓기 관리 식단표</p>
+          <p class="card__side">옆으로 넘겨 보세요</p>
+        </div>
+        <div class="card__body" style="padding:0 0 14px">
+          <div class="tblwrap">
+            <table class="plan">
+              <thead>
+                <tr>
+                  <th>요일</th>
+                  <th>첫 끼 (13:00)</th>
+                  <th>간식 (15:30)</th>
+                  <th>두 끼 (19:00)</th>
+                  <th>마감 전 (20:30)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>월<em>가볍게</em></th>
+                  <td>현미 닭가슴살 비빔밥(양념 적게) + 미역국</td>
+                  <td>방울토마토 10알 + 아몬드 8알</td>
+                  <td>두부구이 + 브로콜리 + 잡곡밥 반 공기</td>
+                  <td>캐모마일티 + 그릭요거트 3큰술</td>
+                </tr>
+                <tr>
+                  <th>화<em>단백질</em></th>
+                  <td>연어구이 + 양배추 샐러드 + 잡곡밥 반 공기</td>
+                  <td>삶은 달걀 1개 + 무가당 두유</td>
+                  <td>닭가슴살 스테이크 + 파프리카·버섯 볶음</td>
+                  <td>김 스낵 1봉 + 허브티</td>
+                </tr>
+                <tr>
+                  <th>수<em>나물</em></th>
+                  <td>소고기 미역국(저염) + 잡곡밥 + 나물 3종</td>
+                  <td>그릭요거트 + 블루베리 한 줌</td>
+                  <td>흰살생선 조림 + 시금치 나물 + 두부</td>
+                  <td>데친 브로콜리 + 캐모마일티</td>
+                </tr>
+                <tr>
+                  <th>목<em>샐러드</em></th>
+                  <td>닭가슴살 샐러드(올리브오일·레몬) + 고구마 반 개</td>
+                  <td>방울토마토 + 삶은 달걀 흰자 2개</td>
+                  <td>돼지고기 안심구이 + 버섯구이 + 잡곡밥 반 공기</td>
+                  <td>무가당 두유 반 컵</td>
+                </tr>
+                <tr>
+                  <th>금<em>찌개</em></th>
+                  <td>두부 김치찌개(저염, 국물 적게) + 현미밥</td>
+                  <td>아몬드 10알 + 아메리카노</td>
+                  <td>닭다리살 구이 + 양배추쌈 + 파프리카</td>
+                  <td>허브티 + 그릭요거트 3큰술</td>
+                </tr>
+                <tr>
+                  <th>토<em>외식 대비</em></th>
+                  <td>메밀국수(저염 육수) + 삶은 달걀</td>
+                  <td>사과 반 개 + 무가당 요거트</td>
+                  <td>오리불고기 + 숙주·버섯 + 잡곡밥 반 공기</td>
+                  <td>캐모마일티</td>
+                </tr>
+                <tr>
+                  <th>일<em>쉬어가기</em></th>
+                  <td>잡곡밥 + 된장국(저염) + 두부조림</td>
+                  <td>방울토마토 + 김 스낵</td>
+                  <td>닭가슴살 볶음 + 브로콜리 + 잡곡밥 반 공기</td>
+                  <td>따뜻한 차 한 잔 + 아몬드 5알</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="legend" style="padding:0 15px">
+            <span>국물은 건더기 위주</span>
+            <span>탄수화물은 반 공기부터</span>
+            <span>면·빵은 낮 시간에</span>
+            <span>마감 뒤에는 물·차만</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><p class="card__title">🌿 오늘의 작은 습관</p></div>
+        <div class="guide">
+          <ul class="bullets">
+            <li><b>식후 10분 걷기</b> — 식사 뒤 가볍게 걸으면 혈당 곡선이 완만해져요.</li>
+            <li><b>천천히 씹기</b> — 한 입에 20번. 포만감이 뇌에 닿는 시간을 벌어 줘요.</li>
+            <li><b>잠들기 3시간 전 공복</b> — 21:00 마감은 이 리듬과도 잘 맞아요.</li>
+            <li><b>기록은 짧게</b> — 완벽한 기록보다 꾸준한 한 줄이 오래가요.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="meal__empty" style="padding:14px 4px 0;text-align:center">이 가이드는 일반적인 참고 자료예요. 몸 상태에 맞게 조정하고, 필요할 때는 전문가와 상의해 주세요.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><b>🥗 매일 식단 기록장</b> — 입력한 내용은 이 브라우저(localStorage)에만 저장돼요. 다른 기기와 동기화되지 않고, 인터넷에 올라가지 않아요.</p>
+    <p>브라우저 기록을 지우면 함께 사라져요. 칼로리는 적어 둔 값 기준의 대략치예요.</p>
+  </footer>
+</div>
+
+<!-- ── 입력 시트 ───────────────────────────── -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__back" data-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet__grab"></div>
+    <p class="sheet__title" id="sheetTitle">식사 추가</p>
+    <p class="sheet__sub" id="sheetSub">–</p>
+
+    <div class="seg" id="mealSeg">
+      <button data-meal="breakfast">🌅 아침</button>
+      <button data-meal="lunch">☀️ 점심</button>
+      <button data-meal="snack">🍎 간식</button>
+      <button data-meal="dinner">🌙 저녁</button>
+    </div>
+
+    <label class="field">
+      <span>메뉴 *</span>
+      <input type="text" id="fName" maxlength="60" placeholder="예: 순살해장국" autocomplete="off">
+    </label>
+    <label class="field">
+      <span>칼로리 (선택)</span>
+      <input type="number" id="fKcal" inputmode="numeric" min="0" max="5000" placeholder="예: 480">
+    </label>
+    <label class="field">
+      <span>메모 (선택)</span>
+      <input type="text" id="fNote" maxlength="80" placeholder="예: 국물은 반만" autocomplete="off">
+    </label>
+
+    <div class="sheet__actions">
+      <button class="btn--danger" id="btnDel" hidden aria-label="삭제">🗑</button>
+      <button class="btn--ghost" data-close>취소</button>
+      <button class="btn--primary" id="btnSave">저장</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── 저장 키 ───────────────────────────── */
+  var LS_KEY   = 'daily-meal-log-v1';
+  var SEED_KEY = 'daily-meal-log-seed-v1';
+
+  var MEALS = [
+    {k:'breakfast', label:'아침', emoji:'🌅', sub:'첫 끼'},
+    {k:'lunch',     label:'점심', emoji:'☀️', sub:'낮 끼니'},
+    {k:'snack',     label:'간식', emoji:'🍎', sub:'사이 끼니'},
+    {k:'dinner',    label:'저녁', emoji:'🌙', sub:'마감 전'}
+  ];
+  var WEEK = ['일','월','화','수','목','금','토'];
+
+  /* ── 유틸 ─────────────────────────────── */
+  function $(s,r){ return (r||document).querySelector(s); }
+  function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function pad(n){ return (n<10?'0':'')+n; }
+  function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function parseYmd(s){
+    var p = String(s||'').split('-').map(Number);
+    if(p.length!==3 || !p[0] || !p[1] || !p[2]) return new Date();
+    return new Date(p[0], p[1]-1, p[2]);
+  }
+  function todayStr(){ return ymd(new Date()); }
+  function shiftDate(s, n){
+    var d = parseYmd(s);
+    d.setDate(d.getDate()+n);
+    return ymd(d);
+  }
+  function fmtDate(s){
+    var d = parseYmd(s);
+    return (d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WEEK[d.getDay()]+')';
+  }
+  function fmtShort(s){
+    var d = parseYmd(s);
+    return { md:(d.getMonth()+1)+'/'+d.getDate(), wd:WEEK[d.getDay()] };
+  }
+  function esc(v){
+    return String(v==null?'':v)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function uid(){ return Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3); }
+  function num(v){ var n = parseInt(v,10); return isFinite(n) && n>0 ? n : 0; }
+
+  /* ── 상태 ─────────────────────────────── */
+  var state = (function(){
+    var raw = null;
+    try{ raw = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); }catch(e){ raw = null; }
+    if(!raw || typeof raw !== 'object') raw = {};
+    raw.v = raw.v || 1;
+    raw.entries = raw.entries || {};
+    raw.routines = raw.routines || {};
+    if(!raw.sel) raw.sel = todayStr();
+    return raw;
+  })();
+
+  function save(){
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+  }
+  function dayOf(date){
+    var d = state.entries[date];
+    if(!d || typeof d !== 'object') d = state.entries[date] = {};
+    MEALS.forEach(function(m){
+      if(!Array.isArray(d[m.k])) d[m.k] = [];
+    });
+    return d;
+  }
+  function routineOf(date){
+    var r = state.routines[date];
+    if(!r || typeof r !== 'object') r = state.routines[date] = {window:false, water:false, move:false, waterMl:0};
+    if(typeof r.waterMl !== 'number') r.waterMl = 0;
+    return r;
+  }
+
+  /* ── 최근 3일 초기 기록 ───────────────── */
+  var SEED = [
+    { date:'2026-11-29', meals:{
+        breakfast:[['방탄커피',75,''],['캐모마일티',0,'']],
+        lunch:[['트러플 크림 생면파스타',850,''],['클룹 애사비소다',5,'']],
+        dinner:[['오리불고기·숙주·버섯',520,''],['안성탕면 작은컵',340,'']]
+      } },
+    { date:'2026-11-30', meals:{
+        breakfast:[['방탄커피',75,'']],
+        lunch:[['돌솥비빔밥',600,''],['미역국',80,''],['전',150,''],['깻잎김치',20,'']],
+        snack:[['아메리카노',10,''],['귤 4개',160,''],['그래놀라 50g',240,''],['우유 반잔',65,'']],
+        dinner:[['칼국수',550,''],['석박지',15,'']]
+      } },
+    { date:'2026-12-01', meals:{
+        lunch:[['아메리카노 1잔',10,''],['순살해장국',480,'']],
+        snack:[['연유버터프레즐 1/2',380,''],['아몬드크림사과빵 1/2',320,''],['우유 2/3잔',90,'']]
+      } }
+  ];
+
+  function seedIfNeeded(){
+    var done = null;
+    try{ done = localStorage.getItem(SEED_KEY); }catch(e){}
+    if(done === 'done') return;
+    var changed = false;
+    SEED.forEach(function(seed){
+      var day = dayOf(seed.date);
+      Object.keys(seed.meals).forEach(function(mk){
+        if(day[mk] && day[mk].length) return;
+        day[mk] = seed.meals[mk].map(function(row){
+          return { id:uid(), name:row[0], kcal:row[1] ? String(row[1]) : '', note:row[2] || '' };
+        });
+        changed = true;
+      });
+    });
+    if(changed) save();
+    try{ localStorage.setItem(SEED_KEY, 'done'); }catch(e){}
+  }
+
+  /* ── 토스트 ───────────────────────────── */
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('is-on'); }, 1700);
+  }
+
+  /* ── 합계 계산 ────────────────────────── */
+  function dayStats(date){
+    var day = dayOf(date), total = 0, count = 0, per = {};
+    MEALS.forEach(function(m){
+      var kc = 0;
+      day[m.k].forEach(function(it){ kc += num(it.kcal); count++; });
+      per[m.k] = { kcal:kc, n:day[m.k].length };
+      total += kc;
+    });
+    return { total:total, count:count, per:per };
+  }
+
+  /* ── 오늘 탭 렌더 ─────────────────────── */
+  function renderToday(){
+    var date = state.sel;
+    var st = dayStats(date);
+    var isToday = date === todayStr();
+
+    $('#dateLabel').innerHTML = fmtDate(date) + (isToday ? '<em>오늘</em>' : '');
+    $('#datePick').value = date;
+    $('#nextDay').disabled = date >= todayStr();
+    $('#goToday').hidden = isToday;
+
+    $('#sumKcal').innerHTML = st.total + '<small>kcal</small>';
+    if(!st.count){
+      $('#sumSub').textContent = '아직 기록이 없어요 · 아래에서 추가해 보세요';
+    }else{
+      var tops = MEALS.filter(function(m){ return st.per[m.k].n; })
+        .map(function(m){ return m.label+' '+st.per[m.k].n; }).join(' · ');
+      $('#sumSub').textContent = tops;
+    }
+    var mealN = st.per.breakfast.n + st.per.lunch.n + st.per.dinner.n;
+    $('#sumChipMeal').innerHTML = '끼니 <b>'+mealN+'</b>';
+    $('#sumChipSnack').innerHTML = '간식 <b>'+st.per.snack.n+'</b>';
+
+    $('#statKcal').textContent = st.total;
+    $('#statItems').textContent = st.count;
+
+    var html = MEALS.map(function(m){
+      var items = dayOf(date)[m.k];
+      var kc = st.per[m.k].kcal;
+      var list = items.map(function(it){
+        return '' +
+          '<li class="item">' +
+            '<button class="item__main" data-edit="'+esc(it.id)+'" data-meal="'+m.k+'">' +
+              '<span class="item__top">' +
+                '<span class="item__name">'+esc(it.name)+'</span>' +
+                '<span class="item__kcal">'+(it.kcal!=='' && num(it.kcal) ? num(it.kcal)+' kcal' : '–')+'</span>' +
+              '</span>' +
+              (it.note ? '<span class="item__note">'+esc(it.note)+'</span>' : '') +
+            '</button>' +
+            '<button class="item__del" data-del="'+esc(it.id)+'" data-meal="'+m.k+'" aria-label="'+esc(it.name)+' 삭제">✕</button>' +
+          '</li>';
+      }).join('');
+
+      return '' +
+        '<div class="meal">' +
+          '<div class="meal__head">' +
+            '<span class="meal__emoji">'+m.emoji+'</span>' +
+            '<div>' +
+              '<p class="meal__name">'+m.label+'</p>' +
+              '<p class="meal__meta">'+items.length+'개'+(kc?' · '+kc+' kcal':'')+'</p>' +
+            '</div>' +
+            '<button class="meal__add" data-add="'+m.k+'">+ 추가</button>' +
+          '</div>' +
+          (items.length
+            ? '<ul class="items">'+list+'</ul>'
+            : '<p class="meal__empty">아직 비어 있어요. <button data-add="'+m.k+'">여기에 기록 남기기</button></p>') +
+        '</div>';
+    }).join('');
+
+    $('#mealList').innerHTML = html;
+    renderWindowBadge();
+  }
+
+  /* ── 식사 창 상태 ─────────────────────── */
+  function windowInfo(){
+    var now = new Date();
+    var mins = now.getHours()*60 + now.getMinutes();
+    var start = 13*60, end = 21*60;
+    if(mins >= start && mins < end){
+      return { open:true, mins:mins, start:start, end:end,
+        title:'지금은 식사 창이에요',
+        sub:'21:00 마감까지 ' + Math.floor((end-mins)/60) + '시간 ' + ((end-mins)%60) + '분 남았어요' };
+    }
+    var wait = mins < start ? (start - mins) : (24*60 - mins + start);
+    return { open:false, mins:mins, start:start, end:end,
+      title:'지금은 공복 시간이에요',
+      sub:(mins < start ? '오늘' : '내일') + ' 13:00에 식사 창이 열려요 · ' + Math.floor(wait/60) + '시간 ' + (wait%60) + '분 뒤' };
+  }
+  function renderWindowBadge(){
+    var w = windowInfo();
+    var b = $('#statWin');
+    var box = $('#statWinBox');
+    b.textContent = w.open ? '열림' : '공복';
+    box.classList.toggle('is-open', w.open);
+    box.classList.toggle('is-closed', !w.open);
+  }
+
+  /* ── 루틴 탭 ──────────────────────────── */
+  function renderRoutine(){
+    var date = state.sel;
+    var r = routineOf(date);
+    var isToday = date === todayStr();
+
+    $('#routineDate').textContent = fmtDate(date) + (isToday ? ' 루틴' : ' 루틴');
+
+    $$('.rt').forEach(function(row){
+      var key = row.getAttribute('data-rt');
+      var on = !!r[key];
+      row.classList.toggle('is-on', on);
+      var btn = $('.rt__toggle', row);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    $('#waterMl').textContent = r.waterMl;
+    $('#waterBar').style.width = Math.min(100, Math.round(r.waterMl/500*100)) + '%';
+
+    var done = 0;
+    ['window','water','move'].forEach(function(k){ if(r[k]) done++; });
+    $('#routineDone').textContent = done + ' / 3';
+
+    var w = windowInfo();
+    var card = $('#winCard');
+    card.className = 'win ' + (w.open ? 'win--open' : 'win--closed');
+    $('#winTitle').textContent = w.title;
+    $('#winSub').textContent = w.sub;
+    var pct = 0;
+    if(w.mins >= w.start && w.mins < w.end){ pct = (w.mins - w.start) / (w.end - w.start) * 100; }
+    else if(w.mins >= w.end){ pct = 100; }
+    $('#winBar').style.width = Math.max(0, Math.min(100, pct)).toFixed(1) + '%';
+  }
+
+  /* ── 최근 기록 탭 ─────────────────────── */
+  function renderLog(){
+    var today = todayStr();
+    var rows = '', kcalWeek = 0, mealWeek = 0, days = 0;
+    for(var i=0;i<7;i++){
+      var date = shiftDate(today, -i);
+      var st = dayStats(date);
+      var r = state.routines[date] || {};
+      var s = fmtShort(date);
+      var names = [];
+      MEALS.forEach(function(m){
+        dayOf(date)[m.k].forEach(function(it){ names.push(it.name); });
+      });
+      if(st.total) kcalWeek += st.total;
+      if(st.count) days++;
+      mealWeek += st.per.breakfast.n + st.per.lunch.n + st.per.dinner.n;
+
+      var hasState = st.count > 0 || r.window || r.water || r.move;
+      var tags = !hasState ? '' : '' +
+        '<span class="tag'+(r.window?' tag--on':'')+'">🕐 식사 창</span>' +
+        '<span class="tag'+(r.water?' tag--on':'')+'">💧 물</span>' +
+        '<span class="tag'+(r.move?' tag--on':'')+'">🚶 산책</span>';
+
+      rows += '' +
+        '<button class="logrow" data-day="'+date+'">' +
+          '<span class="logrow__date">'+s.md+' ('+s.wd+')'+(i===0?'<em>오늘</em>':'')+'</span>' +
+          '<span class="logrow__body">' +
+            '<span class="logrow__menu'+(names.length?'':' is-empty')+'">' +
+              (names.length ? esc(names.slice(0,3).join(' · ')) + (names.length>3 ? ' 외 '+(names.length-3) : '') : '기록 없음') +
+            '</span>' +
+            '<span class="logrow__tags">'+tags+'</span>' +
+          '</span>' +
+          '<span class="logrow__kcal">'+(st.total||'–')+(st.total?'':'')+'<em>kcal</em></span>' +
+        '</button>';
+    }
+    $('#logList').innerHTML = rows;
+
+    var avg = days ? Math.round(kcalWeek/days) : 0;
+    $('#weekSum').innerHTML = '' +
+      '<li>기록한 날 <b>'+days+'일</b> · 끼니 기록 <b>'+mealWeek+'개</b></li>' +
+      '<li>기록한 날 평균 <b>'+avg+' kcal</b> (적어 둔 값 기준)</li>' +
+      '<li>식사 창을 지킨 날 <b>'+countWindow()+'일</b></li>';
+  }
+  function countWindow(){
+    var n = 0;
+    for(var i=0;i<7;i++){
+      var r = state.routines[shiftDate(todayStr(), -i)];
+      if(r && r.window) n++;
+    }
+    return n;
+  }
+
+  /* ── 시트(추가/수정) ──────────────────── */
+  var sheet = { meal:'lunch', id:null, date:null };
+
+  function openSheet(mealKey, id, date){
+    sheet.meal = mealKey;
+    sheet.id = id || null;
+    sheet.date = date || state.sel;
+    var day = dayOf(sheet.date);
+    var entry = null;
+    if(id){
+      MEALS.forEach(function(m){
+        day[m.k].forEach(function(it){ if(it.id === id) entry = it; });
+      });
+    }
+    $('#sheetTitle').textContent = entry ? '기록 수정' : '식사 추가';
+    $('#sheetSub').textContent = fmtDate(sheet.date);
+    $('#fName').value = entry ? entry.name : '';
+    $('#fKcal').value = entry && entry.kcal !== '' ? entry.kcal : '';
+    $('#fNote').value = entry ? entry.note : '';
+    $('#btnDel').hidden = !entry;
+    syncSeg();
+    $('#sheet').hidden = false;
+    setTimeout(function(){ $('#fName').focus(); }, 60);
+  }
+  function closeSheet(){
+    $('#sheet').hidden = true;
+    sheet.id = null;
+  }
+  function syncSeg(){
+    $$('#mealSeg button').forEach(function(b){
+      b.classList.toggle('is-on', b.getAttribute('data-meal') === sheet.meal);
+    });
+  }
+  function saveSheet(){
+    var name = $('#fName').value.trim();
+    if(!name){ toast('메뉴를 적어 주세요'); $('#fName').focus(); return; }
+    var kcal = $('#fKcal').value.trim();
+    var note = $('#fNote').value.trim();
+    var day = dayOf(sheet.date);
+
+    if(sheet.id){
+      var found = false, from = null;
+      MEALS.forEach(function(m){
+        day[m.k].forEach(function(it){
+          if(it.id === sheet.id){ found = true; from = m.k; it.name = name; it.kcal = kcal; it.note = note; }
+        });
+      });
+      if(found && from !== sheet.meal){
+        day[from] = day[from].filter(function(it){ return it.id !== sheet.id; });
+        day[sheet.meal].push({ id:sheet.id, name:name, kcal:kcal, note:note });
+      }
+      toast(found ? '수정했어요' : '저장했어요');
+    }else{
+      day[sheet.meal].push({ id:uid(), name:name, kcal:kcal, note:note });
+      toast('기록을 추가했어요');
+    }
+    save();
+    closeSheet();
+    renderAll();
+  }
+  function deleteSheet(){
+    if(!sheet.id) return;
+    var day = dayOf(sheet.date);
+    MEALS.forEach(function(m){
+      day[m.k] = day[m.k].filter(function(it){ return it.id !== sheet.id; });
+    });
+    save();
+    closeSheet();
+    renderAll();
+    toast('삭제했어요');
+  }
+
+  /* ── 전체 렌더 ────────────────────────── */
+  function renderAll(){
+    renderToday();
+    renderRoutine();
+    renderLog();
+  }
+
+  /* ── 이벤트 ───────────────────────────── */
+  // 탭
+  $$('.tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var key = tab.getAttribute('data-tab');
+      $$('.tab').forEach(function(t){ t.classList.toggle('is-on', t === tab); });
+      $$('.page').forEach(function(p){ p.hidden = p.id !== 'page-' + key; });
+      window.scrollTo({ top:0, behavior:'smooth' });
+      if(key === 'routine') renderRoutine();
+      if(key === 'log') renderLog();
+    });
+  });
+
+  // 날짜 이동
+  $('#prevDay').addEventListener('click', function(){
+    state.sel = shiftDate(state.sel, -1); save(); renderAll();
+  });
+  $('#nextDay').addEventListener('click', function(){
+    if(state.sel >= todayStr()) return;
+    state.sel = shiftDate(state.sel, 1); save(); renderAll();
+  });
+  $('#datePick').addEventListener('change', function(e){
+    var v = e.target.value;
+    if(!v) return;
+    state.sel = v > todayStr() ? todayStr() : v;
+    save(); renderAll();
+  });
+  $('#goToday').addEventListener('click', function(){
+    state.sel = todayStr(); save(); renderAll();
+  });
+
+  // 끼니 카드 안의 버튼들
+  $('#mealList').addEventListener('click', function(e){
+    var add = e.target.closest('[data-add]');
+    if(add){ openSheet(add.getAttribute('data-add'), null, state.sel); return; }
+    var del = e.target.closest('[data-del]');
+    if(del){
+      var id = del.getAttribute('data-del'), mk = del.getAttribute('data-meal');
+      var day = dayOf(state.sel);
+      day[mk] = day[mk].filter(function(it){ return it.id !== id; });
+      save(); renderAll(); toast('삭제했어요');
+      return;
+    }
+    var edit = e.target.closest('[data-edit]');
+    if(edit){ openSheet(edit.getAttribute('data-meal'), edit.getAttribute('data-edit'), state.sel); }
+  });
+
+  // 루틴 토글
+  $$('.rt__toggle').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-toggle');
+      var r = routineOf(state.sel);
+      r[key] = !r[key];
+      if(key === 'water' && r.water && r.waterMl < 500) r.waterMl = 500;
+      if(key === 'water' && !r.water && r.waterMl >= 500) r.waterMl = 250;
+      save(); renderRoutine();
+    });
+  });
+
+  // 물 기록
+  $$('[data-water]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var v = btn.getAttribute('data-water');
+      var r = routineOf(state.sel);
+      if(v === 'reset'){ r.waterMl = 0; r.water = false; }
+      else{
+        r.waterMl = Math.min(4000, r.waterMl + parseInt(v,10));
+        if(r.waterMl >= 500) r.water = true;
+      }
+      save(); renderRoutine();
+    });
+  });
+
+  // 최근 기록 → 그 날짜로
+  $('#logList').addEventListener('click', function(e){
+    var row = e.target.closest('[data-day]');
+    if(!row) return;
+    state.sel = row.getAttribute('data-day');
+    save(); renderAll();
+    $$('.tab').forEach(function(t){ t.classList.toggle('is-on', t.getAttribute('data-tab') === 'today'); });
+    $$('.page').forEach(function(p){ p.hidden = p.id !== 'page-today'; });
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+
+  // 시트
+  $$('[data-close]').forEach(function(el){
+    el.addEventListener('click', closeSheet);
+  });
+  $$('#mealSeg button').forEach(function(b){
+    b.addEventListener('click', function(){ sheet.meal = b.getAttribute('data-meal'); syncSeg(); });
+  });
+  $('#btnSave').addEventListener('click', saveSheet);
+  $('#btnDel').addEventListener('click', deleteSheet);
+  $('#fName').addEventListener('keydown', function(e){ if(e.key === 'Enter') saveSheet(); });
+  $('#fKcal').addEventListener('keydown', function(e){ if(e.key === 'Enter') saveSheet(); });
+  $('#fNote').addEventListener('keydown', function(e){ if(e.key === 'Enter') saveSheet(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeSheet(); });
+
+  // 시간 갱신
+  setInterval(function(){
+    renderWindowBadge();
+    if(!$('#page-routine').hidden) renderRoutine();
+  }, 60000);
+
+  /* ── 시작 ─────────────────────────────── */
+  seedIfNeeded();
+  if(state.sel > todayStr()) state.sel = todayStr();
+  renderAll();
+})();
+</script>
+</body>
+</html>
