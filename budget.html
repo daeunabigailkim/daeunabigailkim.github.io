@@ -1275,6 +1275,14 @@
     { id: "s7-1201-bus-2",      date: "2026-12-01", amount: 44900,  memo: "모바일티머니버스 (후불교통 정산)", cat: "life" }
   ];
 
+  /* 12/1~12/2 회사 선지출(식대) 2건 — 카드 내역에 없는 따로 청구할 건이라
+     회사 선지출 목록에만 배치로 추가합니다 (합계 22,000원) */
+  var SEED_KEY_COOP2  = "daeun-budget-seed-v8";
+  var SEED_ITEMS_COOP2 = [
+    { id: "s8-1201-coop-dinner", date: "2026-12-01", amount: 11000, memo: "저녁 식대 (회사 식대 청구분)", cat: "food", company: true },
+    { id: "s8-1202-coop-lunch",  date: "2026-12-02", amount: 11000, memo: "점심 식대 (회사 식대 청구분)", cat: "food", company: true }
+  ];
+
   /* 이전 주기(10/12~11/11)로 들어가는 11/10~11/11 내역 */
   var SEED_ITEMS_PREV = [
     { id: "s5-1111-opton",  date: "2026-11-11", amount: 4000, memo: "옵튼",          cat: "cafe" },
@@ -1477,7 +1485,8 @@
     var batches = [
       { key: SEED_KEY,      items: SEED_ITEMS },
       { key: SEED_KEY_PREV, items: SEED_ITEMS_PREV },
-      { key: SEED_KEY_DEC,  items: SEED_ITEMS_DEC }
+      { key: SEED_KEY_DEC,  items: SEED_ITEMS_DEC },
+      { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
     batches.forEach(function (b) {
