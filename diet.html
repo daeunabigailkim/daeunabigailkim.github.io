@@ -1320,7 +1320,7 @@
 
   /* ── 저장 키 ───────────────────────────── */
   var LS_KEY   = 'daily-meal-log-v1';
-  var SEED_KEY = 'daily-meal-log-seed-v5';
+  var SEED_KEY = 'daily-meal-log-seed-v6';
 
   var MEALS = [
     {k:'breakfast', label:'아침', emoji:'🌅', sub:'첫 끼'},
@@ -1418,7 +1418,7 @@
       } },
     { date:'2026-12-03', meals:{
         lunch:[['샤브샤브 (야채 위주 · 고기 4점)',300,'소고기 약 70g + 야채·폰즈 소스 · 나트륨 약 700mg 추정'],['샤브샤브 죽',180,'마무리 죽 소량 1그릇 · 150~200 추정 · 나트륨 약 400mg']],
-        snack:[['귤 3개',120,'1개 약 40kcal'],['화이트리에 생식빵 2cm 1장',130,'약 50g · 100g 264kcal 기준 · 나트륨 약 130mg'],['블루베리버터잼',80,'1큰술 약 20g 추정'],['오징어 30g',100,'마른·조미 오징어 · 나트륨 약 300mg']],
+        snack:[['귤 3개',120,'1개 약 40kcal'],['화이트리에 생식빵 2cm 1장',130,'약 50g · 100g 264kcal 기준 · 나트륨 약 130mg'],['블루베리버터잼',80,'1큰술 약 20g 추정'],['오징어 30g',100,'마른·조미 오징어 · 나트륨 약 300mg'],['쟈지푸딩 1개',153,'오하요 저지우유푸딩 115g · 표시 153~155kcal · 당류 11g · 나트륨 81mg',1],['콜라 1잔',100,'일반 콜라 약 230ml · 100ml당 43kcal 기준 · 당류 약 25g · 제로 여부 미정이라 일반 기준',1],['클룹 애사비소다 작은캔 1개',5,'250ml 캔 · 제로 0kcal 표시(당류 0g) · 나트륨 약 25mg · 오리지널이면 약 40kcal',1]],
         dinner:[['동원 양반 100밥 현미밥 130g',210,'표시 210kcal · 나트륨 15mg'],['농심 안성탕면 작은컵 66g',285,'표시 285kcal · 나트륨 1,000mg'],['진미채 약 35g',130,'1회분 30~40g · 나트륨 약 700mg'],['참치 1캔 100g',210,'라이트스탠다드 표시 210kcal · 나트륨 430mg'],['깍두기 5개',20,'약 50g · 나트륨 약 400mg']]
       } }
   ];
@@ -1459,6 +1459,21 @@
             it.kcal = String(hit[1]); changed = true;
           }
           if(!it.note && hit[2]){ it.note = hit[2]; changed = true; }
+        });
+        /* 나중에 알려진 항목(row[3]===1): 같은 이름이 아직 없을 때만 뒤에 덧붙인다.
+           표시가 없는 행은 지난 기록에 끼어들지 않으므로, 지운 항목이 되살아나지 않는다. */
+        rows.forEach(function(row){
+          if(row[3] !== 1) return;
+          var addName = normName(row[0]);
+          if(!addName) return;
+          var has = day[mk].some(function(it){ return it && normName(it.name) === addName; });
+          if(has) return;
+          day[mk].push({
+            id:uid(), name:row[0],
+            kcal:(row[1] !== '' && row[1] !== null && row[1] !== undefined) ? String(row[1]) : '',
+            note:row[2] || ''
+          });
+          changed = true;
         });
       });
     });
