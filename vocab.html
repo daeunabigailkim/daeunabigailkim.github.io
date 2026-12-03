@@ -142,7 +142,7 @@
 
   /* ── 통계 ─────────────────────────────── */
   main{padding:16px 14px 0}
-  .stats{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}
   .stat{
     position:relative;overflow:hidden;
     padding:14px 14px 13px;
@@ -485,6 +485,146 @@
   }
   .toast.is-open{opacity:1;transform:translate(-50%,0)}
 
+  /* ── 발음 연습 설정 ───────────────────── */
+  .practice{
+    padding:12px 13px 11px;
+    border-radius:18px;
+    background:var(--card);
+    box-shadow:var(--shadow);
+  }
+  .practice__row{display:flex;align-items:center;gap:9px}
+  .practice__label{
+    flex:none;display:flex;align-items:center;gap:4px;
+    font-size:11.5px;font-weight:800;color:#5f3bc9;letter-spacing:-.02em;
+    white-space:nowrap;
+  }
+  .rate{display:flex;gap:5px;flex:1;justify-content:flex-end;min-width:0}
+  .rate__btn{
+    flex:1;min-width:0;max-width:100px;
+    display:flex;flex-direction:column;align-items:center;gap:1px;
+    padding:5px 3px 6px;
+    border-radius:11px;
+    background:#f7f4ff;
+    border:1px solid #ece3fd;
+    color:#6f688c;
+    letter-spacing:-.025em;
+    transition:background .18s,color .18s,border-color .18s,box-shadow .18s,transform .16s var(--ease);
+  }
+  .rate__btn:active{transform:scale(.96)}
+  .rate__btn b{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+  .rate__btn small{font-size:8.5px;font-weight:700;color:#9a92b5;letter-spacing:-.01em;line-height:1.2}
+  .rate__btn.is-on{
+    color:#fff;
+    background:linear-gradient(135deg,#7b52d9,#9a6fee);
+    border-color:transparent;
+    box-shadow:0 4px 12px rgba(107,71,214,.26);
+  }
+  .rate__btn.is-on small{color:rgba(255,255,255,.86)}
+  .practice__hint{
+    margin-top:9px;
+    font-size:10.3px;line-height:1.55;
+    color:#8b86a3;letter-spacing:-.015em;
+    word-break:keep-all;
+  }
+  .practice__hint b{font-weight:800;color:#6b47d6}
+
+  /* ── 예문 속 탭하는 단어 ──────────────── */
+  .ex__text{
+    flex:1;min-width:0;margin:0;
+    font-size:13px;line-height:1.8;font-weight:600;
+    color:#2f2748;letter-spacing:-.015em;
+    overflow-wrap:break-word;
+  }
+  .tapw{
+    display:inline;
+    padding:1px 2px;margin:0 -1px;
+    border-radius:6px;
+    font:inherit;color:inherit;letter-spacing:inherit;
+    line-height:inherit;
+    background:transparent;
+    -webkit-tap-highlight-color:transparent;
+    transition:background .16s,color .16s,box-shadow .16s;
+  }
+  .tapw:active{background:#f1ebff}
+  .tapw.is-hit{background:#efeafe;color:#5f3bc9;box-shadow:inset 0 0 0 1px #ddd0fb}
+  .tapw.is-range{background:#f4ecff;color:#5a34c4}
+  .tapw.is-range.is-range-edge{background:linear-gradient(135deg,#8c62e4,#a98bf0);color:#fff;box-shadow:0 1px 4px rgba(107,71,214,.28)}
+  .tapw.is-range-on{background:linear-gradient(135deg,#7b52d9,#a476f0);color:#fff}
+
+  /* ── 예문 컨트롤 (반복·구간) ───────────── */
+  .ex__ctrl{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:5px;padding-left:29px}
+  .echip{
+    display:inline-flex;align-items:center;gap:3px;
+    padding:4px 8px;
+    border-radius:9px;
+    font-size:10.3px;font-weight:800;letter-spacing:-.018em;
+    white-space:nowrap;
+    color:#6b47d6;background:#f7f4ff;
+    border:1px solid #ebe2fb;
+    transition:background .18s,color .18s,border-color .18s,box-shadow .18s,transform .16s var(--ease);
+  }
+  .echip:active{transform:scale(.95)}
+  .echip__ic{font-style:normal;font-size:10.5px;line-height:1}
+  .echip.is-on{
+    color:#fff;
+    background:linear-gradient(135deg,#7b52d9,#9a6fee);
+    border-color:transparent;
+    box-shadow:0 3px 10px rgba(107,71,214,.24);
+  }
+  .echip.is-armed{
+    color:#fff;
+    background:linear-gradient(135deg,#d9457a,#ef7aa5);
+    border-color:transparent;
+    box-shadow:0 3px 10px rgba(217,69,122,.24);
+  }
+
+  /* ── 미니 플레이어 (일시정지·정지) ────── */
+  .player{
+    position:fixed;left:50%;z-index:70;
+    bottom:calc(10px + env(safe-area-inset-bottom,0px));
+    transform:translate(-50%,130%);
+    display:flex;align-items:center;gap:8px;
+    width:min(94vw,452px);
+    padding:8px 9px 8px 13px;
+    border-radius:16px;
+    background:rgba(255,255,255,.97);
+    border:1px solid rgba(236,229,255,.9);
+    box-shadow:0 12px 34px rgba(48,26,100,.22),0 1px 3px rgba(48,26,100,.12);
+    opacity:0;pointer-events:none;
+    transition:transform .28s var(--ease),opacity .2s;
+  }
+  .player.is-open{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+  .player__info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .player__label{
+    display:block;
+    font-size:9.8px;font-weight:800;color:#8c62e4;letter-spacing:-.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .player__text{
+    display:block;
+    font-size:11.5px;font-weight:700;color:#2f2748;letter-spacing:-.015em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .player__btn{
+    flex:none;width:34px;height:34px;border-radius:11px;
+    display:grid;place-items:center;
+    font-size:13px;line-height:1;
+    color:#5f3bc9;background:#f3eeff;
+    border:1px solid #e7ddfc;
+    transition:transform .16s var(--ease),background .18s;
+  }
+  .player__btn:active{transform:scale(.93)}
+  .player__btn--primary{
+    color:#fff;
+    background:linear-gradient(135deg,#7b52d9,#9a6fee);
+    border-color:transparent;
+    box-shadow:0 4px 12px rgba(107,71,214,.26);
+    font-size:12px;
+  }
+  .player__btn--stop{color:#8b86a3;background:#f7f5fc;border-color:#efeaf9}
+  body.has-player .app{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  body.has-player .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+
   /* ── 데스크톱 ─────────────────────────── */
   @media (min-width:600px){
     body{padding:34px 0 46px}
@@ -539,6 +679,19 @@
 
   <main>
 
+    <!-- ══ 발음 연습 ══ -->
+    <section class="practice" aria-label="발음 연습 설정">
+      <div class="practice__row">
+        <span class="practice__label" id="practiceLabel">🎧 재생 속도</span>
+        <div class="rate" role="group" aria-label="재생 속도 선택">
+          <button class="rate__btn" type="button" data-rate="0.6" aria-pressed="false"><b>0.6x</b><small>느리게</small></button>
+          <button class="rate__btn" type="button" data-rate="0.8" aria-pressed="false"><b>0.8x</b><small>천천히</small></button>
+          <button class="rate__btn is-on" type="button" data-rate="1" aria-pressed="true"><b>1.0x</b><small>보통</small></button>
+        </div>
+      </div>
+      <p class="practice__hint">문장 속 <b>단어를 콕</b> 누르면 그 단어만, <b>🔁</b>는 한 문장을 계속, <b>🎯</b>는 시작·끝 단어를 골라 그 구간만 반복해요.</p>
+    </section>
+
     <!-- ══ 통계 ══ -->
     <section class="stats" aria-label="학습 현황">
       <div class="stat stat--1">
@@ -567,9 +720,20 @@
       <span class="foot__heart">💜</span>
       <b id="footDate">2026-12-01 (화)</b> 기준 · IELTS 2 + 비즈니스 1씩 매일 오후 2시에 새 세트가 맨 위에 추가돼요.<br>
       🔊는 기기의 영국식(en-GB) <b>여성 음성</b>으로 읽고, 음성이 없으면 <b>Oxford ↗</b>에서 BrE 파란 스피커를 눌러 주세요.<br>
+      문장 속 <b>단어를 탭</b>하면 그 단어만, <b>🔁</b>는 문장 반복, <b>🎯</b>는 구간 반복이에요.<br>
       암기 체크는 <b>이 브라우저에만</b> 저장되고 다른 기기와는 동기화되지 않아요.
     </p>
   </main>
+</div>
+
+<!-- ══ 미니 플레이어 (문장 재생 중에만 나타남) ══ -->
+<div class="player" id="player" aria-live="polite">
+  <div class="player__info">
+    <span class="player__label" id="playerLabel">재생 중</span>
+    <span class="player__text" id="playerText"></span>
+  </div>
+  <button class="player__btn player__btn--primary" type="button" id="playerToggle" aria-label="일시정지">⏸</button>
+  <button class="player__btn player__btn--stop" type="button" id="playerStop" aria-label="정지">⏹</button>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -892,6 +1056,45 @@ window.VOCAB_SETS = [
     return p[1] + "/" + (p[2] < 10 ? "0" + p[2] : p[2]) + " (" + WD[d.getDay()] + ")";
   }
 
+  /* 문장을 단어별 버튼으로 쪼개요. 구두점은 버튼 밖에 그대로 붙습니다. */
+  function tokenizeSentence(s) {
+    var parts = String(s == null ? "" : s).split(/(\s+)/);
+    var out = [];
+    parts.forEach(function (p) {
+      if (!p) return;
+      if (/^\s+$/.test(p)) { out.push({ type: "space", text: p }); return; }
+      /* 문장부호는 단어 버튼 안에 붙여 두어, 탭 영역과 간격이 자연스럽게 보이게 해요. */
+      p.split(/([—–])/).forEach(function (piece) {
+        if (!piece) return;
+        if (piece === "—" || piece === "–") { out.push({ type: "punct", text: piece }); return; }
+        var m = piece.match(/^([^A-Za-z0-9'’]*)([A-Za-z0-9'’][A-Za-z0-9'’\-]*)([^A-Za-z0-9'’]*)$/);
+        if (!m) { out.push({ type: "punct", text: piece }); return; }
+        out.push({
+          type: "word",
+          text: m[2],
+          lead: m[1] || "",
+          tail: m[3] || "",
+          clean: m[2].replace(/^[’']+|[’']+$/g, "") || m[2]
+        });
+      });
+    });
+    return out;
+  }
+
+  function sentenceHTML(en) {
+    var out = "", wi = 0;
+    tokenizeSentence(en).forEach(function (t) {
+      if (t.type === "space") { out += " "; return; }
+      if (t.type === "word") {
+        out += '<button type="button" class="tapw" data-wi="' + wi + '" data-w="' + esc(t.clean) + '" aria-label="' + esc(t.clean) + ' 발음 듣기">' + esc(t.lead + t.text + t.tail) + "</button>";
+        wi++;
+        return;
+      }
+      out += esc(t.text);
+    });
+    return out;
+  }
+
   function oxfordUrl(word) {
     return "https://www.oxfordlearnersdictionaries.com/definition/english/" + encodeURIComponent(String(word || "").toLowerCase());
   }
@@ -947,10 +1150,15 @@ window.VOCAB_SETS = [
     if ((w.examples || []).length) {
       h.push('  <div class="exs">');
       (w.examples || []).forEach(function (ex) {
-        h.push('    <div class="ex">');
+        var en = String(ex.en || "");
+        h.push('    <div class="ex" data-en="' + esc(en) + '">');
         h.push('      <div class="ex__en">');
-        h.push('        <button class="mini-spk" type="button" data-say="' + esc(ex.en) + '" data-btn aria-label="예문 영국식 발음 듣기">🔊</button>');
-        h.push("        <span>" + esc(ex.en) + "</span>");
+        h.push('        <button class="mini-spk" type="button" data-play="sentence" aria-label="예문 전체 영국식 발음 듣기">🔊</button>');
+        h.push('        <p class="ex__text">' + sentenceHTML(en) + "</p>");
+        h.push("      </div>");
+        h.push('      <div class="ex__ctrl">');
+        h.push('        <button class="echip" type="button" data-loop aria-pressed="false"><i class="echip__ic" aria-hidden="true">🔁</i><span>문장 반복</span></button>');
+        h.push('        <button class="echip" type="button" data-range aria-pressed="false"><i class="echip__ic" aria-hidden="true">🎯</i><span>구간 반복</span></button>');
         h.push("      </div>");
         if (ex.ko) h.push('      <p class="ex__ko">→ ' + esc(ex.ko) + "</p>");
         h.push("    </div>");
@@ -987,6 +1195,8 @@ window.VOCAB_SETS = [
 
   /* ── 렌더 ─────────────────────────────── */
   function render() {
+    /* 다시 그리면 재생 중이던 요소가 사라지므로 먼저 멈춰요 */
+    try { stopAll(); } catch (e) {}
     var flat = allWords();
     var total = flat.length;
     var doneCount = flat.filter(function (x) { return !!memo[keyOf(x.set, x.w)]; }).length;
@@ -1128,34 +1338,439 @@ window.VOCAB_SETS = [
     else synth.onvoiceschanged = pickBritishVoice;
   }
 
-  var lastBtn = null;
-  function speak(text, btn) {
-    if (!synth || typeof window.SpeechSynthesisUtterance !== "function") {
-      toast("이 브라우저는 음성 재생을 지원하지 않아요. Oxford ↗를 눌러 보세요.");
+  /* ── 재생 속도 (0.6x · 0.8x · 1.0x) ─────── */
+  var RATE_KEY = "vocab-rate-v1";
+  var rate = 1;
+  try {
+    var savedRate = parseFloat(localStorage.getItem(RATE_KEY));
+    if (savedRate === 0.6 || savedRate === 0.8 || savedRate === 1) rate = savedRate;
+  } catch (e) {}
+
+  function rateText(r) { return (r === 1 ? "1.0" : String(r)) + "x"; }
+
+  function applyRateUI() {
+    Array.prototype.forEach.call(document.querySelectorAll(".rate__btn"), function (b) {
+      var on = parseFloat(b.getAttribute("data-rate")) === rate;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function setRate(r, quiet) {
+    if (r !== 0.6 && r !== 0.8 && r !== 1) return;
+    var changed = r !== rate;
+    rate = r;
+    try { localStorage.setItem(RATE_KEY, String(r)); } catch (e) {}
+    applyRateUI();
+    if (changed && currentJob) {
+      refreshPlayer();
+      if (!playing.paused) speakNow(currentJob);   /* 바꾼 속도로 처음부터 다시 */
+    }
+    if (changed && !quiet) toast("재생 속도 " + rateText(r));
+  }
+
+  /* ── 재생 상태 · 미니 플레이어 ─────────── */
+  var jobSeq = 0;
+  var currentJob = null;
+  var playing = { paused: false };
+
+  var playerEl      = document.getElementById("player");
+  var playerLabelEl = document.getElementById("playerLabel");
+  var playerTextEl  = document.getElementById("playerText");
+  var playerToggleEl = document.getElementById("playerToggle");
+  var playerStopEl  = document.getElementById("playerStop");
+
+  function refreshPlayer() {
+    if (!currentJob) { closePlayer(); return; }
+    var lbl = currentJob.label || "재생 중";
+    if (rate !== 1) lbl += " · " + rateText(rate);
+    playerLabelEl.textContent = playing.paused ? lbl + " · 일시정지" : lbl;
+    playerTextEl.textContent = currentJob.display || currentJob.text;
+    playerToggleEl.textContent = playing.paused ? "▶" : "⏸";
+    playerToggleEl.setAttribute("aria-label", playing.paused ? "이어 듣기" : "일시정지");
+  }
+
+  function openPlayer() {
+    playerEl.classList.add("is-open");
+    document.body.classList.add("has-player");
+    refreshPlayer();
+  }
+
+  function closePlayer() {
+    playerEl.classList.remove("is-open");
+    document.body.classList.remove("has-player");
+  }
+
+  function markJob(job, on) {
+    if (!job) return;
+    if (job.btn) job.btn.classList.toggle("is-speaking", !!on);
+    (job.marks || []).forEach(function (el) {
+      if (!el) return;
+      if (on) el.classList.add(job.markClass || "is-hit");
+      else el.classList.remove(job.markClass || "is-hit");
+    });
+  }
+
+  function releaseJob(job) {
+    if (!job) return;
+    clearTimeout(job.timer);
+    markJob(job, false);
+    if (job.chip) {
+      job.chip.classList.remove("is-on", "is-armed");
+      job.chip.setAttribute("aria-pressed", "false");
+    }
+    if (typeof job.onEnd === "function") job.onEnd();
+    job.id = -1;
+  }
+
+  function stopAll() {
+    if (currentJob) releaseJob(currentJob);
+    currentJob = null;
+    playing.paused = false;
+    try { if (synth) synth.cancel(); } catch (e) {}
+    closePlayer();
+  }
+
+  function finishJob(job) {
+    if (!job || job !== currentJob) return;
+    releaseJob(job);
+    currentJob = null;
+    playing.paused = false;
+    closePlayer();
+  }
+
+  function canSpeak() {
+    if (synth && typeof window.SpeechSynthesisUtterance === "function") return true;
+    toast("이 브라우저는 음성 재생을 지원하지 않아요. Oxford ↗를 눌러 보세요.");
+    return false;
+  }
+
+  function makeUtterance(text) {
+    var u = new window.SpeechSynthesisUtterance(text);
+    u.lang = "en-GB";
+    u.rate = rate;
+    u.pitch = 1;
+    if (gbVoice) { u.voice = gbVoice; if (gbVoice.lang) u.lang = gbVoice.lang; }
+    return u;
+  }
+
+  function speakNow(job) {
+    if (!job || job !== currentJob || !synth) return;
+    try { synth.cancel(); } catch (e) {}
+    var u;
+    try {
+      u = makeUtterance(job.text);
+    } catch (e) {
+      toast("음성을 재생하지 못했어요. Oxford ↗를 눌러 보세요.");
+      finishJob(job);
       return;
     }
-    try {
-      synth.cancel();
-      var u = new window.SpeechSynthesisUtterance(text);
-      u.lang = "en-GB";
-      u.rate = 0.92;
-      u.pitch = 1;
-      if (gbVoice) { u.voice = gbVoice; if (gbVoice.lang) u.lang = gbVoice.lang; }
-      if (lastBtn && lastBtn !== btn) lastBtn.classList.remove("is-speaking");
-      lastBtn = btn || null;
-      u.onstart = function () { if (btn) btn.classList.add("is-speaking"); };
-      u.onend = u.onerror = function () { if (btn) btn.classList.remove("is-speaking"); };
-      synth.speak(u);
-    } catch (err) {
-      toast("음성을 재생하지 못했어요. Oxford ↗를 눌러 보세요.");
+    job.utter = u;
+
+    u.onstart = function () {
+      if (job !== currentJob) return;
+      markJob(job, true);
+    };
+
+    u.onend = function () {
+      if (job !== currentJob) return;
+      markJob(job, false);
+      if (playing.paused) return;
+      if (job.repeat) {
+        job.timer = setTimeout(function () {
+          if (job === currentJob && !playing.paused) speakNow(job);
+        }, job.gap);
+      } else {
+        finishJob(job);
+      }
+    };
+
+    u.onerror = function (ev) {
+      if (job !== currentJob) return;
+      markJob(job, false);
+      var err = String((ev && ev.error) || "");
+      if (err === "interrupted" || err === "canceled") return;
+      finishJob(job);
+    };
+
+    /* cancel() 직후 speak()가 묵살되는 크롬 버그를 피해 짧게 띄웁니다. */
+    job.timer = setTimeout(function () {
+      if (job !== currentJob || playing.paused) return;
+      try {
+        synth.speak(u);
+      } catch (e) {
+        toast("음성을 재생하지 못했어요. Oxford ↗를 눌러 보세요.");
+        finishJob(job);
+      }
+    }, 30);
+  }
+
+  function startJob(cfg) {
+    if (!canSpeak()) return;
+    stopAll();
+    var job = {
+      id: ++jobSeq,
+      text: String(cfg.text || ""),
+      display: cfg.display || String(cfg.text || ""),
+      repeat: !!cfg.repeat,
+      gap: typeof cfg.gap === "number" ? cfg.gap : 700,
+      label: cfg.label || "재생 중",
+      btn: cfg.btn || null,
+      marks: cfg.marks || [],
+      markClass: cfg.markClass || "is-hit",
+      chip: cfg.chip || null,
+      onEnd: cfg.onEnd || null,
+      timer: null
+    };
+    if (!job.text.trim()) return;
+    currentJob = job;
+    playing.paused = false;
+    if (job.chip) {
+      job.chip.classList.add("is-on");
+      job.chip.classList.remove("is-armed");
+      job.chip.setAttribute("aria-pressed", "true");
+    }
+    /* 짧은 단어 하나는 바가 깜박이지 않게, 반복·긴 문장만 바를 띄웁니다. */
+    if (cfg.player !== false && (job.repeat || job.text.length > 18)) openPlayer();
+    speakNow(job);
+  }
+
+  /* ── 일시정지 / 이어듣기 ──────────────── */
+  function pauseCurrent() {
+    if (!currentJob || playing.paused) return;
+    var job = currentJob;
+    playing.paused = true;
+    clearTimeout(job.timer);
+    try { synth.pause(); } catch (e) {}
+    refreshPlayer();
+    /* 안드로이드 크롬에서 pause()가 먹지 않는 경우 → 멈추고 이어듣기 때 처음부터 다시 */
+    setTimeout(function () {
+      if (currentJob !== job || !playing.paused) return;
+      if (!synth.paused) {
+        job.restartOnResume = true;
+        try { synth.cancel(); } catch (e) {}
+      }
+    }, 320);
+  }
+
+  function resumeCurrent() {
+    if (!currentJob || !playing.paused) return;
+    var job = currentJob;
+    playing.paused = false;
+    refreshPlayer();
+    if (job.restartOnResume) {
+      job.restartOnResume = false;
+      speakNow(job);
+      return;
+    }
+    try { synth.resume(); } catch (e) {}
+    setTimeout(function () {
+      if (currentJob !== job || playing.paused) return;
+      if (!synth.speaking) speakNow(job);   /* resume()이 먹지 않으면 다시 재생 */
+    }, 420);
+  }
+
+  /* ── 예문 재생 · 단어 탭 · 반복 ─────────── */
+  function exOf(el) { return (el && el.closest) ? el.closest(".ex") : null; }
+
+  function speakWord(wEl) {
+    var w = (wEl.getAttribute("data-w") || wEl.textContent || "").trim();
+    if (!w) return;
+    startJob({ text: w, display: w, label: "단어 발음", marks: [wEl], markClass: "is-hit" });
+  }
+
+  function speakSentence(ex, btn) {
+    var en = ex.getAttribute("data-en") || "";
+    if (!en) return;
+    startJob({ text: en, display: en, label: "문장 재생", btn: btn });
+  }
+
+  function toggleLoop(btn) {
+    var ex = exOf(btn);
+    if (!ex) return;
+    if (currentJob && currentJob.chip === btn) { stopAll(); return; }
+    if (!canSpeak()) return;
+    var en = ex.getAttribute("data-en") || "";
+    if (!en) return;
+    resetAllRanges(ex);
+    startJob({
+      text: en,
+      display: "🔁 " + en,
+      repeat: true,
+      gap: 700,
+      label: "문장 반복 중",
+      chip: btn
+    });
+  }
+
+  function clearRangeMarks(ex) {
+    Array.prototype.forEach.call(ex.querySelectorAll(".tapw.is-range, .tapw.is-range-edge, .tapw.is-range-on"), function (el) {
+      el.classList.remove("is-range", "is-range-edge", "is-range-on");
+    });
+  }
+
+  function rangeChipOf(ex) { return ex.querySelector("[data-range]"); }
+
+  function setRangeChip(chip, state) {
+    if (!chip) return;
+    var label = "구간 반복";
+    if (state === "armed") label = "시작 단어 탭";
+    else if (state === "pick1") label = "끝 단어 탭";
+    else if (state === "playing") label = "구간 반복 중";
+    chip.innerHTML = '<i class="echip__ic" aria-hidden="true">🎯</i><span>' + label + "</span>";
+    chip.classList.toggle("is-armed", state === "armed" || state === "pick1");
+    if (!state) chip.classList.remove("is-on");
+    chip.setAttribute("aria-pressed", state ? "true" : "false");
+  }
+
+  function resetRange(ex) {
+    if (!ex) return;
+    ex.removeAttribute("data-rstate");
+    ex.removeAttribute("data-rstart");
+    clearRangeMarks(ex);
+    setRangeChip(rangeChipOf(ex), "");
+  }
+
+  function resetAllRanges(except) {
+    Array.prototype.forEach.call(document.querySelectorAll(".ex[data-rstate]"), function (ex) {
+      if (ex === except) return;
+      resetRange(ex);
+    });
+  }
+
+  function toggleRange(btn) {
+    var ex = exOf(btn);
+    if (!ex) return;
+    var st = ex.getAttribute("data-rstate") || "";
+    if (st) {
+      if (currentJob && currentJob.chip === btn) stopAll();
+      else resetRange(ex);
+      return;
+    }
+    if (!canSpeak()) return;
+    stopAll();
+    resetAllRanges(ex);
+    ex.setAttribute("data-rstate", "armed");
+    setRangeChip(btn, "armed");
+    toast("구간으로 반복할 시작 단어를 탭하세요");
+  }
+
+  function handleRangeTap(ex, wEl) {
+    var idx = parseInt(wEl.getAttribute("data-wi"), 10);
+    if (isNaN(idx)) return;
+    var st = ex.getAttribute("data-rstate") || "";
+
+    if (st === "playing") {
+      stopAll();
+      clearRangeMarks(ex);
+      ex.setAttribute("data-rstate", "armed");
+      st = "armed";
+    }
+
+    if (st === "armed") {
+      clearRangeMarks(ex);
+      ex.setAttribute("data-rstate", "pick1");
+      ex.setAttribute("data-rstart", String(idx));
+      wEl.classList.add("is-range", "is-range-edge");
+      setRangeChip(rangeChipOf(ex), "pick1");
+      return;
+    }
+
+    if (st === "pick1") {
+      var s = parseInt(ex.getAttribute("data-rstart"), 10);
+      if (isNaN(s)) s = idx;
+      var from = Math.min(s, idx), to = Math.max(s, idx);
+      clearRangeMarks(ex);
+      var words = [];
+      Array.prototype.forEach.call(ex.querySelectorAll(".tapw"), function (el) {
+        var i = parseInt(el.getAttribute("data-wi"), 10);
+        if (i >= from && i <= to) {
+          words.push(el.getAttribute("data-w") || el.textContent);
+          el.classList.add("is-range");
+          if (i === from || i === to) el.classList.add("is-range-edge");
+        }
+      });
+      var text = words.join(" ");
+      if (!text) return;
+      ex.setAttribute("data-rstate", "playing");
+      var chip = rangeChipOf(ex);
+      setRangeChip(chip, "playing");
+      startJob({
+        text: text,
+        display: "🎯 " + text,
+        repeat: true,
+        gap: 700,
+        label: "구간 반복 중",
+        chip: chip,
+        marks: Array.prototype.slice.call(ex.querySelectorAll(".tapw.is-range")),
+        markClass: "is-range-on",
+        onEnd: function () {
+          clearRangeMarks(ex);
+          ex.setAttribute("data-rstate", "");
+          ex.removeAttribute("data-rstart");
+          setRangeChip(chip, "");
+        }
+      });
     }
   }
 
-  setsEl.addEventListener("click", function (e) {
-    var b = e.target.closest ? e.target.closest("[data-say]") : null;
-    if (!b) return;
-    speak(b.getAttribute("data-say"), b);
+  /* ── 클릭 한 곳에서 처리 ──────────────── */
+  var rateWrap = document.querySelector(".rate");
+  if (rateWrap) {
+    rateWrap.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-rate]") : null;
+      if (!b) return;
+      setRate(parseFloat(b.getAttribute("data-rate")));
+    });
+  }
+
+  playerToggleEl.addEventListener("click", function () {
+    if (!currentJob) return;
+    if (playing.paused) resumeCurrent(); else pauseCurrent();
   });
+
+  playerStopEl.addEventListener("click", function () {
+    if (!currentJob) return;
+    stopAll();
+  });
+
+  window.addEventListener("pagehide", function () { try { stopAll(); } catch (e) {} });
+
+  setsEl.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+
+    var wEl = t.closest(".tapw");
+    if (wEl) {
+      var ex = exOf(wEl);
+      var st = ex ? (ex.getAttribute("data-rstate") || "") : "";
+      if (ex && st) handleRangeTap(ex, wEl);
+      else speakWord(wEl);
+      return;
+    }
+
+    var playEl = t.closest("[data-play]");
+    if (playEl) {
+      var ex2 = exOf(playEl);
+      if (playEl.getAttribute("data-play") === "sentence" && ex2) speakSentence(ex2, playEl);
+      return;
+    }
+
+    var loopEl = t.closest("[data-loop]");
+    if (loopEl) { toggleLoop(loopEl); return; }
+
+    var rangeEl = t.closest("[data-range]");
+    if (rangeEl) { toggleRange(rangeEl); return; }
+
+    var sayEl = t.closest("[data-say]");
+    if (sayEl) {
+      var sayTxt = sayEl.getAttribute("data-say") || "";
+      startJob({ text: sayTxt, display: sayTxt, label: "단어 발음", btn: sayEl });
+      return;
+    }
+  });
+
+  applyRateUI();
 
   /* ── 토스트 ───────────────────────────── */
   var toastEl = document.getElementById("toast");
