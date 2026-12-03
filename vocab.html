@@ -1695,6 +1695,7 @@ window.VOCAB_SETS = [
       ex.setAttribute("data-rstate", "playing");
       var chip = rangeChipOf(ex);
       setRangeChip(chip, "playing");
+      hideToast();
       startJob({
         text: text,
         display: "🎯 " + text,
@@ -1780,6 +1781,10 @@ window.VOCAB_SETS = [
     toastEl.classList.add("is-open");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.classList.remove("is-open"); }, 2400);
+  }
+  function hideToast() {
+    clearTimeout(toastTimer);
+    toastEl.classList.remove("is-open");
   }
 
   /* ── 시작 ─────────────────────────────── */
