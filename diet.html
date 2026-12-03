@@ -358,6 +358,89 @@
   }
   .sum__chip b{font-weight:800;color:#f0ffd8}
 
+  /* ── 걸음 수 카드 ────────────────────────── */
+  .steps{
+    margin-top:11px;
+    padding:13px 15px 14px;
+    border-radius:20px;
+    background:linear-gradient(165deg,#ffffff,#f7fdf9);
+    border:1px solid #e3f2e8;
+    box-shadow:var(--shadow-sm);
+  }
+  .steps__head{display:flex;align-items:center;gap:9px}
+  .steps__emoji{
+    flex:none;width:34px;height:34px;
+    border-radius:12px;
+    display:grid;place-items:center;
+    font-size:16px;
+    background:var(--leaf-50);
+    border:1px solid #e2f2e8;
+  }
+  .steps__name{
+    font-size:13px;font-weight:800;
+    color:var(--ink);
+    letter-spacing:-.025em;
+  }
+  .steps__meta{
+    margin-top:1px;
+    font-size:10px;font-weight:600;
+    color:var(--muted-2);
+    letter-spacing:-.015em;
+    font-variant-numeric:tabular-nums;
+  }
+  .steps__body{display:flex;align-items:flex-end;gap:10px;margin-top:11px}
+  .steps__field{
+    flex:1;min-width:0;
+    display:flex;align-items:center;gap:6px;
+    padding:7px 12px;
+    border-radius:14px;
+    background:#fff;
+    border:1.5px solid #e0efe6;
+    transition:border-color .18s, box-shadow .18s;
+  }
+  .steps__field:focus-within{border-color:var(--leaf-500);box-shadow:0 0 0 3px rgba(62,168,120,.12)}
+  .steps__field input{
+    flex:1;min-width:0;width:100%;
+    padding:0;
+    border:0;background:none;outline:none;
+    font-size:20px;font-weight:800;
+    color:var(--ink);
+    letter-spacing:-.03em;
+    font-variant-numeric:tabular-nums;
+  }
+  .steps__field input::placeholder{color:#c3cfc8;font-weight:700;font-size:14px;letter-spacing:-.02em}
+  .steps__field > span{flex:none;font-size:11.5px;font-weight:800;color:var(--muted-2)}
+  .steps__side{flex:none;min-width:88px;text-align:right;padding-bottom:3px}
+  .steps__sideK{font-size:9px;font-weight:800;letter-spacing:.06em;color:var(--muted-2)}
+  .steps__sideV{
+    margin-top:2px;
+    font-size:15.5px;font-weight:800;
+    color:var(--amber);
+    letter-spacing:-.03em;
+    font-variant-numeric:tabular-nums;
+    line-height:1.2;
+    white-space:nowrap;
+  }
+  .steps__sideV.is-empty{color:var(--muted-2)}
+  .steps__sideV small{font-size:9.5px;font-weight:700;color:var(--muted-2);margin-left:1px}
+  .steps__net{
+    margin-top:9px;padding-top:9px;
+    border-top:1px dashed #e4f0e8;
+    font-size:11px;font-weight:600;
+    color:var(--muted);
+    letter-spacing:-.015em;
+    line-height:1.55;
+    word-break:keep-all;
+  }
+  .steps__net b{font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .steps__net b.is-neg{color:var(--leaf-700)}
+  .steps__net b.is-pos{color:var(--amber)}
+  .steps__net .steps__ref{
+    margin-left:2px;
+    font-size:9px;font-weight:700;
+    color:var(--muted-2);
+  }
+
   /* ── 끼니 카드 ──────────────────────────── */
   .meal{
     margin-top:11px;
@@ -633,6 +716,19 @@
     white-space:nowrap;
   }
   .logrow__menu.is-empty{color:var(--muted-2);font-weight:500}
+  .logrow__steps{
+    display:block;
+    margin-top:2px;
+    font-size:10.5px;font-weight:700;
+    color:var(--leaf-700);
+    letter-spacing:-.015em;
+    font-variant-numeric:tabular-nums;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .logrow__steps b{font-weight:800;color:var(--amber)}
+  .logrow__steps.is-empty{color:var(--muted-2);font-weight:500}
   .logrow__tags{
     display:flex;gap:4px;flex-wrap:wrap;
     margin-top:3px;
@@ -939,6 +1035,8 @@
     .snacks{grid-template-columns:1fr}
     .sum__side{display:none}
     .logrow__date{width:54px}
+    .steps__field input{font-size:18px}
+    .steps__side{min-width:66px}
   }
 </style>
 </head>
@@ -999,6 +1097,27 @@
           <div class="sum__chip" id="sumChipMeal">끼니 <b>0</b></div>
           <div class="sum__chip" id="sumChipSnack">간식 <b>0</b></div>
         </div>
+      </div>
+
+      <div class="steps">
+        <div class="steps__head">
+          <span class="steps__emoji">👟</span>
+          <div style="min-width:0">
+            <p class="steps__name">걸음 수 &amp; 활동 소모</p>
+            <p class="steps__meta" id="stepsMeta">1,000보 ≈ 35 kcal 추정</p>
+          </div>
+        </div>
+        <div class="steps__body">
+          <label class="steps__field">
+            <input type="text" id="stepsInput" inputmode="numeric" autocomplete="off" placeholder="예: 12,604" aria-label="이 날의 걸음 수">
+            <span>보</span>
+          </label>
+          <div class="steps__side">
+            <p class="steps__sideK">예상 소모</p>
+            <p class="steps__sideV is-empty" id="stepsBurn">–</p>
+          </div>
+        </div>
+        <p class="steps__net" id="stepsNet">걸음 수를 적으면 섭취 − 활동 소모도 같이 볼 수 있어요.</p>
       </div>
 
       <div class="note">
@@ -1087,7 +1206,7 @@
       </div>
       <div class="note" style="margin-top:11px">
         <span>📈</span>
-        <div>칼로리는 <b>적어 둔 값 기준</b>의 대략치예요. 숫자보다 <b>무엇을 언제 먹었는지</b>가 더 중요해요.</div>
+        <div>칼로리는 <b>적어 둔 값 기준</b>의 대략치예요. 걸음 수는 직접 적은 값이고, 소모 칼로리는 <b>1,000보 ≈ 35 kcal</b>로 계산한 추정치예요.</div>
       </div>
       <div class="card">
         <div class="card__head"><p class="card__title">🧾 이번 주 한눈에</p></div>
@@ -1392,6 +1511,50 @@
     return r;
   }
 
+  /* ── 걸음 수 (식단 기록과 분리된 저장소) ── */
+  var STEP_KCAL      = 0.035;                    /* 1,000보 ≈ 35 kcal */
+  var STEPS_KEY      = 'daily-meal-steps-v1';    /* 날짜별 걸음 수만 따로 보관 */
+  var STEPS_SEED_KEY = 'daily-meal-steps-seed-v1';
+  var STEPS_SEED = {
+    '2026-11-29': 12604,
+    '2026-11-30': 13859,
+    '2026-12-01': 15182,
+    '2026-12-02': 8944,
+    '2026-12-03': 4825
+  };
+  var steps = (function(){
+    var raw = null;
+    try{ raw = JSON.parse(localStorage.getItem(STEPS_KEY) || '{}'); }catch(e){ raw = null; }
+    if(!raw || typeof raw !== 'object' || Array.isArray(raw)) raw = {};
+    return raw;
+  })();
+  function saveSteps(){
+    try{ localStorage.setItem(STEPS_KEY, JSON.stringify(steps)); }catch(e){}
+  }
+  function seedSteps(){
+    var done = null;
+    try{ done = localStorage.getItem(STEPS_SEED_KEY); }catch(e){}
+    if(done === 'done') return;
+    var changed = false;
+    Object.keys(STEPS_SEED).forEach(function(d){
+      /* 이미 적어 둔 날짜는 절대 건드리지 않는다 */
+      if(!(d in steps)){ steps[d] = STEPS_SEED[d]; changed = true; }
+    });
+    if(changed) saveSteps();
+    try{ localStorage.setItem(STEPS_SEED_KEY, 'done'); }catch(e){}
+  }
+  function stepsOf(date){
+    var n = parseInt(steps[date], 10);
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+  function setSteps(date, n){
+    if(n > 0) steps[date] = Math.min(200000, n);
+    else delete steps[date];
+    saveSteps();
+  }
+  function burnKcal(n){ return Math.round(n * STEP_KCAL); }
+  function fmtNum(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
   /* ── 최근 4일 초기 기록 ───────────────── */
   var SEED = [
     { date:'2026-11-29', meals:{
@@ -1563,7 +1726,34 @@
     }).join('');
 
     $('#mealList').innerHTML = html;
+    renderSteps();
     renderWindowBadge();
+  }
+
+  /* ── 걸음 수 카드 렌더 ────────────────── */
+  function renderSteps(){
+    var date = state.sel;
+    var stp = stepsOf(date), burn = burnKcal(stp);
+    var st = dayStats(date);
+    var input = $('#stepsInput');
+    if(document.activeElement !== input) input.value = stp ? fmtNum(stp) : '';
+    $('#stepsMeta').textContent = fmtDate(date) + ' · 1,000보 ≈ 35 kcal 추정';
+
+    var burnBox = $('#stepsBurn');
+    burnBox.innerHTML = stp ? '– ' + fmtNum(burn) + '<small> kcal</small>' : '–';
+    burnBox.classList.toggle('is-empty', !stp);
+
+    var net = $('#stepsNet');
+    if(!stp){
+      net.innerHTML = '걸음 수를 적으면 섭취 − 활동 소모도 같이 볼 수 있어요.';
+    }else if(!st.total){
+      net.innerHTML = '활동 소모 약 <b>' + fmtNum(burn) + ' kcal</b> · 이 날 식사 기록은 아직 없어요.';
+    }else{
+      var d = st.total - burn;
+      net.innerHTML = '섭취 <b>' + fmtNum(st.total) + '</b> − 활동 <b>' + fmtNum(burn) +
+        '</b> = <b class="' + (d < 0 ? 'is-neg' : 'is-pos') + '">' + (d < 0 ? '−' : '') + fmtNum(Math.abs(d)) +
+        ' kcal</b> <span class="steps__ref">참고</span>';
+    }
   }
 
   /* ── 식사 창 상태 ─────────────────────── */
@@ -1627,21 +1817,23 @@
   /* ── 최근 기록 탭 ─────────────────────── */
   function renderLog(){
     var today = todayStr();
-    var rows = '', kcalWeek = 0, mealWeek = 0, days = 0;
+    var rows = '', kcalWeek = 0, mealWeek = 0, days = 0, stepWeek = 0, stepDays = 0;
     for(var i=0;i<7;i++){
       var date = shiftDate(today, -i);
       var st = dayStats(date);
       var r = state.routines[date] || {};
       var s = fmtShort(date);
+      var stp = stepsOf(date), burn = burnKcal(stp);
       var names = [];
       MEALS.forEach(function(m){
         dayOf(date)[m.k].forEach(function(it){ names.push(it.name); });
       });
       if(st.total) kcalWeek += st.total;
       if(st.count) days++;
+      if(stp){ stepWeek += stp; stepDays++; }
       mealWeek += st.per.breakfast.n + st.per.lunch.n + st.per.dinner.n;
 
-      var hasState = st.count > 0 || r.window || r.water || r.move;
+      var hasState = st.count > 0 || stp > 0 || r.window || r.water || r.move;
       var tags = !hasState ? '' : '' +
         '<span class="tag'+(r.window?' tag--on':'')+'">🕐 식사 창</span>' +
         '<span class="tag'+(r.water?' tag--on':'')+'">💧 물</span>' +
@@ -1654,6 +1846,9 @@
             '<span class="logrow__menu'+(names.length?'':' is-empty')+'">' +
               (names.length ? esc(names.slice(0,3).join(' · ')) + (names.length>3 ? ' 외 '+(names.length-3) : '') : '기록 없음') +
             '</span>' +
+            '<span class="logrow__steps'+(stp?'':' is-empty')+'">' +
+              (stp ? '👟 '+fmtNum(stp)+'보 · <b>-'+fmtNum(burn)+' kcal</b>' : '👟 걸음 수 없음') +
+            '</span>' +
             '<span class="logrow__tags">'+tags+'</span>' +
           '</span>' +
           '<span class="logrow__kcal">'+(st.total||'–')+(st.total?'':'')+'<em>kcal</em></span>' +
@@ -1662,10 +1857,13 @@
     $('#logList').innerHTML = rows;
 
     var avg = days ? Math.round(kcalWeek/days) : 0;
+    var stepAvg = stepDays ? Math.round(stepWeek/stepDays) : 0;
     $('#weekSum').innerHTML = '' +
       '<li>기록한 날 <b>'+days+'일</b> · 끼니 기록 <b>'+mealWeek+'개</b></li>' +
       '<li>기록한 날 평균 <b>'+avg+' kcal</b> (적어 둔 값 기준)</li>' +
-      '<li>식사 창을 지킨 날 <b>'+countWindow()+'일</b></li>';
+      '<li>식사 창을 지킨 날 <b>'+countWindow()+'일</b></li>' +
+      '<li>걸음 <b>'+fmtNum(stepWeek)+'보</b> · 적은 날 평균 <b>'+fmtNum(stepAvg)+'보</b></li>' +
+      '<li>걸음으로 소모한 칼로리 약 <b>'+fmtNum(Math.round(stepWeek*STEP_KCAL))+' kcal</b></li>';
   }
   function countWindow(){
     var n = 0;
@@ -1839,6 +2037,21 @@
     window.scrollTo({ top:0, behavior:'smooth' });
   });
 
+  // 걸음 수 입력
+  $('#stepsInput').addEventListener('input', function(e){
+    var digits = String(e.target.value).replace(/[^0-9]/g,'').slice(0,6);
+    if(e.target.value !== digits) e.target.value = digits;
+    setSteps(state.sel, digits ? parseInt(digits,10) : 0);
+    renderSteps();
+  });
+  $('#stepsInput').addEventListener('blur', function(){
+    var stp = stepsOf(state.sel);
+    this.value = stp ? fmtNum(stp) : '';
+  });
+  $('#stepsInput').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.target.blur(); }
+  });
+
   // 시트
   $$('[data-close]').forEach(function(el){
     el.addEventListener('click', closeSheet);
@@ -1861,6 +2074,7 @@
 
   /* ── 시작 ─────────────────────────────── */
   seedIfNeeded();
+  seedSteps();
   if(state.sel > todayStr()) state.sel = todayStr();
   renderAll();
 })();
