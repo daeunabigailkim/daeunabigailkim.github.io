@@ -595,9 +595,9 @@
     position:fixed;left:50%;z-index:70;
     bottom:calc(10px + env(safe-area-inset-bottom,0px));
     transform:translate(-50%,130%);
-    display:flex;align-items:center;gap:8px;
+    display:flex;flex-direction:column;align-items:stretch;gap:7px;
     width:min(94vw,452px);
-    padding:8px 9px 8px 13px;
+    padding:9px 10px 10px 13px;
     border-radius:16px;
     background:rgba(255,255,255,.97);
     border:1px solid rgba(236,229,255,.9);
@@ -606,6 +606,7 @@
     transition:transform .28s var(--ease),opacity .2s;
   }
   .player.is-open{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+  .player__main{display:flex;align-items:center;gap:8px}
   .player__info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
   .player__label{
     display:block;
@@ -634,13 +635,32 @@
     font-size:12px;
   }
   .player__btn--stop{color:#8b86a3;background:#f7f5fc;border-color:#efeaf9}
-  .player__rate{
-    width:auto;min-width:46px;padding:0 7px;
-    font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums;
-    letter-spacing:-.03em;
+  /* 미니 플레이어 속도 바꾸기 줄 (0.5x · 0.6x · 0.8x · 1.0x) */
+  .player__rates{display:flex;align-items:center;gap:5px}
+  .player__rates b{
+    flex:none;padding-right:1px;
+    font-size:9.5px;font-weight:800;color:#9a92b5;letter-spacing:-.02em;
   }
-  body.has-player .app{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
-  body.has-player .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  .prate{
+    flex:1;min-width:0;height:31px;
+    border-radius:9px;
+    font-size:11.5px;font-weight:800;
+    font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+    color:#6b47d6;background:#f7f4ff;
+    border:1px solid #ebe2fb;
+    transition:background .18s,color .18s,border-color .18s,box-shadow .18s,transform .16s var(--ease);
+  }
+  .prate:active{transform:scale(.95)}
+  .prate.is-on{
+    color:#fff;
+    background:linear-gradient(135deg,#7b52d9,#9a6fee);
+    border-color:transparent;
+    box-shadow:0 3px 10px rgba(107,71,214,.26);
+  }
+  .prate[data-prate="0.5"]{color:#0b7a58;background:#eefaf4;border-color:#d8f0e4}
+  .prate[data-prate="0.5"].is-on{color:#fff}
+  body.has-player .app{padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))}
+  body.has-player .toast{bottom:calc(126px + env(safe-area-inset-bottom,0px))}
 
   /* ── 데스크톱 ─────────────────────────── */
   @media (min-width:600px){
@@ -707,7 +727,7 @@
           <button class="rate__btn is-on" type="button" data-rate="1" aria-pressed="true"><b>1.0x</b><small>보통</small></button>
         </div>
       </div>
-      <p class="practice__hint">문장 속 <b>단어를 콕</b> 누르면 그 단어만, <b>🔁</b>는 한 문장을 계속, <b>🎯</b>는 시작·끝 단어를 골라 그 구간만 반복해요. <b>🐢</b>는 0.5x로 끊어 읽어 줘요.</p>
+      <p class="practice__hint">문장 속 <b>단어를 콕</b> 누르면 그 단어만, <b>🔁</b>는 한 문장을 계속, <b>🎯</b>는 시작·끝 단어를 골라 그 구간만 반복해요. <b>🐢</b>는 0.5x로 끊어 읽고, 아래 재생 바에서 속도를 올려 가며 따라 해요.</p>
     </section>
 
     <!-- ══ 통계 ══ -->
@@ -739,7 +759,7 @@
       <b id="footDate">2026-12-01 (화)</b> 기준 · IELTS 2 + 비즈니스 1씩 매일 오후 2시에 새 세트가 맨 위에 추가돼요.<br>
       🔊는 기기의 영국식(en-GB) <b>여성 음성</b>으로 읽고, 음성이 없으면 <b>Oxford ↗</b>에서 BrE 파란 스피커를 눌러 주세요.<br>
       문장 속 <b>단어를 탭</b>하면 그 단어만, <b>🔁</b>는 문장 반복, <b>🎯</b>는 구간 반복이에요.<br>
-      <b>🐢</b>를 누르면 0.5x 아주 느린 속도로, 쉼표·접속사에서 잠깐 쉬며 끊어 읽어요. 미니 플레이어의 <b>속도 칩</b>을 눌러 바로 바꿀 수 있어요.<br>
+      <b>🐢</b>를 누르면 0.5x 아주 느린 속도로, 쉼표·접속사에서 잠깐 쉬며 끊어 읽어요. 하단 재생 바의 <b>속도 줄</b>에서 듣면서 바로 0.6x·0.8x·1.0x로 올릴 수 있어요.<br>
       암기 체크는 <b>이 브라우저에만</b> 저장되고 다른 기기와는 동기화되지 않아요.
     </p>
   </main>
@@ -747,13 +767,21 @@
 
 <!-- ══ 미니 플레이어 (문장 재생 중에만 나타남) ══ -->
 <div class="player" id="player" aria-live="polite">
-  <div class="player__info">
-    <span class="player__label" id="playerLabel">재생 중</span>
-    <span class="player__text" id="playerText"></span>
+  <div class="player__main">
+    <div class="player__info">
+      <span class="player__label" id="playerLabel">재생 중</span>
+      <span class="player__text" id="playerText"></span>
+    </div>
+    <button class="player__btn player__btn--primary" type="button" id="playerToggle" aria-label="일시정지">⏸</button>
+    <button class="player__btn player__btn--stop" type="button" id="playerStop" aria-label="정지">⏹</button>
   </div>
-  <button class="player__btn player__rate" type="button" id="playerRate" aria-label="재생 속도 바꾸기">1.0x</button>
-  <button class="player__btn player__btn--primary" type="button" id="playerToggle" aria-label="일시정지">⏸</button>
-  <button class="player__btn player__btn--stop" type="button" id="playerStop" aria-label="정지">⏹</button>
+  <div class="player__rates" id="playerRates" role="group" aria-label="재생 속도 바꾸기">
+    <b aria-hidden="true">속도</b>
+    <button class="prate" type="button" data-prate="0.5" aria-pressed="false" aria-label="0.5배 아주 느리게">0.5x</button>
+    <button class="prate" type="button" data-prate="0.6" aria-pressed="false" aria-label="0.6배 느리게">0.6x</button>
+    <button class="prate" type="button" data-prate="0.8" aria-pressed="false" aria-label="0.8배 천천히">0.8x</button>
+    <button class="prate" type="button" data-prate="1" aria-pressed="true" aria-label="1배 보통">1.0x</button>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1447,7 +1475,6 @@ window.VOCAB_SETS = [
   /* ── 재생 속도 (0.5x · 0.6x · 0.8x · 1.0x) ── */
   var RATE_KEY = "vocab-rate-v1";
   var RATES = [0.5, 0.6, 0.8, 1];
-  var RATE_CYCLE = [1, 0.8, 0.6, 0.5];   /* 플레이어 속도 칩: 1.0 → 0.8 → 0.6 → 0.5 → 1.0 */
   var SLOW_RATE = 0.5;                    /* 🐢 쉐도잉 속도 */
   var rate = 1;
   try {
@@ -1462,6 +1489,11 @@ window.VOCAB_SETS = [
       var on = parseFloat(b.getAttribute("data-rate")) === rate;
       b.classList.toggle("is-on", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".prate"), function (b) {
+      var on2 = parseFloat(b.getAttribute("data-prate")) === rate;
+      b.classList.toggle("is-on", on2);
+      b.setAttribute("aria-pressed", on2 ? "true" : "false");
     });
   }
 
@@ -1486,7 +1518,7 @@ window.VOCAB_SETS = [
   var playerEl      = document.getElementById("player");
   var playerLabelEl = document.getElementById("playerLabel");
   var playerTextEl  = document.getElementById("playerText");
-  var playerRateEl  = document.getElementById("playerRate");
+  var playerRatesEl = document.getElementById("playerRates");
   var playerToggleEl = document.getElementById("playerToggle");
   var playerStopEl  = document.getElementById("playerStop");
 
@@ -1496,8 +1528,6 @@ window.VOCAB_SETS = [
     if (!currentJob.chunked && rate !== 1) lbl += " · " + rateText(rate);
     playerLabelEl.textContent = playing.paused ? lbl + " · 일시정지" : lbl;
     playerTextEl.textContent = currentJob.display || currentJob.text;
-    playerRateEl.textContent = rateText(rate);
-    playerRateEl.hidden = !!currentJob.chunked;
     playerToggleEl.textContent = playing.paused ? "▶" : "⏸";
     playerToggleEl.setAttribute("aria-label", playing.paused ? "이어 듣기" : "일시정지");
   }
@@ -1846,12 +1876,13 @@ window.VOCAB_SETS = [
     if (!canSpeak()) return;
     resetAllRanges(ex);
     hideToast();
+    /* 🐢는 0.5x로 시작하고, 미니 플레이어 속도로 점점 올릴 수 있어요 */
+    setRate(SLOW_RATE, true);
     startJob({
       text: en,
       display: "🐢 " + en,
-      label: "🐢 쉐도잉 · 아주 느리게",
+      label: "🐢 쉐도잉 · 끊어 읽기",
       chunked: true,
-      rate: SLOW_RATE,
       segments: buildChunks(en),
       segGap: 650,
       chip: btn,
@@ -1966,13 +1997,14 @@ window.VOCAB_SETS = [
     if (playing.paused) resumeCurrent(); else pauseCurrent();
   });
 
-  /* ── 미니 플레이어 속도 칩 (1.0 → 0.8 → 0.6 → 0.5) ── */
-  playerRateEl.addEventListener("click", function () {
-    var i = RATE_CYCLE.indexOf(rate);
-    var next = RATE_CYCLE[(i + 1) % RATE_CYCLE.length];
-    if (i === -1) next = RATE_CYCLE[0];
-    setRate(next);
-  });
+  /* ── 미니 플레이어 속도 줄 (0.5x · 0.6x · 0.8x · 1.0x) ── */
+  if (playerRatesEl) {
+    playerRatesEl.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-prate]") : null;
+      if (!b) return;
+      setRate(parseFloat(b.getAttribute("data-prate")));
+    });
+  }
 
   playerStopEl.addEventListener("click", function () {
     if (!currentJob) return;
