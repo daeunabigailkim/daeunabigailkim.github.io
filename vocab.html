@@ -498,11 +498,11 @@
     font-size:11.5px;font-weight:800;color:#5f3bc9;letter-spacing:-.02em;
     white-space:nowrap;
   }
-  .rate{display:flex;gap:5px;flex:1;justify-content:flex-end;min-width:0}
+  .rate{display:flex;gap:4px;flex:1;justify-content:flex-end;min-width:0}
   .rate__btn{
     flex:1;min-width:0;max-width:100px;
     display:flex;flex-direction:column;align-items:center;gap:1px;
-    padding:5px 3px 6px;
+    padding:5px 2px 6px;
     border-radius:11px;
     background:#f7f4ff;
     border:1px solid #ece3fd;
@@ -512,7 +512,7 @@
   }
   .rate__btn:active{transform:scale(.96)}
   .rate__btn b{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
-  .rate__btn small{font-size:8.5px;font-weight:700;color:#9a92b5;letter-spacing:-.01em;line-height:1.2}
+  .rate__btn small{font-size:8px;font-weight:700;color:#9a92b5;letter-spacing:-.03em;line-height:1.2}
   .rate__btn.is-on{
     color:#fff;
     background:linear-gradient(135deg,#7b52d9,#9a6fee);
@@ -520,6 +520,8 @@
     box-shadow:0 4px 12px rgba(107,71,214,.26);
   }
   .rate__btn.is-on small{color:rgba(255,255,255,.86)}
+  .rate__btn[data-rate="0.5"] small{color:#0b7a58}
+  .rate__btn[data-rate="0.5"].is-on small{color:rgba(255,255,255,.92)}
   .practice__hint{
     margin-top:9px;
     font-size:10.3px;line-height:1.55;
@@ -550,6 +552,8 @@
   .tapw.is-range{background:#f4ecff;color:#5a34c4}
   .tapw.is-range.is-range-edge{background:linear-gradient(135deg,#8c62e4,#a98bf0);color:#fff;box-shadow:0 1px 4px rgba(107,71,214,.28)}
   .tapw.is-range-on{background:linear-gradient(135deg,#7b52d9,#a476f0);color:#fff}
+  /* 🐢 쉐도잉 — 지금 읽어 주는 토막 표시 */
+  .tapw.is-chunk{background:linear-gradient(135deg,#e3d7fd,#cdb9f9);color:#3d1f8f;box-shadow:0 1px 3px rgba(107,71,214,.2)}
 
   /* ── 예문 컨트롤 (반복·구간) ───────────── */
   .ex__ctrl{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:5px;padding-left:29px}
@@ -576,6 +580,14 @@
     background:linear-gradient(135deg,#d9457a,#ef7aa5);
     border-color:transparent;
     box-shadow:0 3px 10px rgba(217,69,122,.24);
+  }
+  /* 🐢 느리게(쉐도잉) 칩 */
+  .echip--slow{color:#0b7a58;background:#eefaf4;border-color:#d8f0e4}
+  .echip--slow.is-on{
+    color:#fff;
+    background:linear-gradient(135deg,#12a075,#3ec89b);
+    border-color:transparent;
+    box-shadow:0 3px 10px rgba(18,160,117,.26);
   }
 
   /* ── 미니 플레이어 (일시정지·정지) ────── */
@@ -622,6 +634,11 @@
     font-size:12px;
   }
   .player__btn--stop{color:#8b86a3;background:#f7f5fc;border-color:#efeaf9}
+  .player__rate{
+    width:auto;min-width:46px;padding:0 7px;
+    font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums;
+    letter-spacing:-.03em;
+  }
   body.has-player .app{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
   body.has-player .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 
@@ -684,12 +701,13 @@
       <div class="practice__row">
         <span class="practice__label" id="practiceLabel">🎧 재생 속도</span>
         <div class="rate" role="group" aria-label="재생 속도 선택">
+          <button class="rate__btn" type="button" data-rate="0.5" aria-pressed="false"><b>0.5x</b><small>아주느림</small></button>
           <button class="rate__btn" type="button" data-rate="0.6" aria-pressed="false"><b>0.6x</b><small>느리게</small></button>
           <button class="rate__btn" type="button" data-rate="0.8" aria-pressed="false"><b>0.8x</b><small>천천히</small></button>
           <button class="rate__btn is-on" type="button" data-rate="1" aria-pressed="true"><b>1.0x</b><small>보통</small></button>
         </div>
       </div>
-      <p class="practice__hint">문장 속 <b>단어를 콕</b> 누르면 그 단어만, <b>🔁</b>는 한 문장을 계속, <b>🎯</b>는 시작·끝 단어를 골라 그 구간만 반복해요.</p>
+      <p class="practice__hint">문장 속 <b>단어를 콕</b> 누르면 그 단어만, <b>🔁</b>는 한 문장을 계속, <b>🎯</b>는 시작·끝 단어를 골라 그 구간만 반복해요. <b>🐢</b>는 0.5x로 끊어 읽어 줘요.</p>
     </section>
 
     <!-- ══ 통계 ══ -->
@@ -721,6 +739,7 @@
       <b id="footDate">2026-12-01 (화)</b> 기준 · IELTS 2 + 비즈니스 1씩 매일 오후 2시에 새 세트가 맨 위에 추가돼요.<br>
       🔊는 기기의 영국식(en-GB) <b>여성 음성</b>으로 읽고, 음성이 없으면 <b>Oxford ↗</b>에서 BrE 파란 스피커를 눌러 주세요.<br>
       문장 속 <b>단어를 탭</b>하면 그 단어만, <b>🔁</b>는 문장 반복, <b>🎯</b>는 구간 반복이에요.<br>
+      <b>🐢</b>를 누르면 0.5x 아주 느린 속도로, 쉼표·접속사에서 잠깐 쉬며 끊어 읽어요. 미니 플레이어의 <b>속도 칩</b>을 눌러 바로 바꿀 수 있어요.<br>
       암기 체크는 <b>이 브라우저에만</b> 저장되고 다른 기기와는 동기화되지 않아요.
     </p>
   </main>
@@ -732,6 +751,7 @@
     <span class="player__label" id="playerLabel">재생 중</span>
     <span class="player__text" id="playerText"></span>
   </div>
+  <button class="player__btn player__rate" type="button" id="playerRate" aria-label="재생 속도 바꾸기">1.0x</button>
   <button class="player__btn player__btn--primary" type="button" id="playerToggle" aria-label="일시정지">⏸</button>
   <button class="player__btn player__btn--stop" type="button" id="playerStop" aria-label="정지">⏹</button>
 </div>
@@ -1242,6 +1262,7 @@ window.VOCAB_SETS = [
         h.push('        <p class="ex__text">' + sentenceHTML(en) + "</p>");
         h.push("      </div>");
         h.push('      <div class="ex__ctrl">');
+        h.push('        <button class="echip echip--slow" type="button" data-slow aria-pressed="false" title="0.5x로 끊어 읽어요 (쉐도잉)"><i class="echip__ic" aria-hidden="true">🐢</i><span>느리게</span></button>');
         h.push('        <button class="echip" type="button" data-loop aria-pressed="false"><i class="echip__ic" aria-hidden="true">🔁</i><span>문장 반복</span></button>');
         h.push('        <button class="echip" type="button" data-range aria-pressed="false"><i class="echip__ic" aria-hidden="true">🎯</i><span>구간 반복</span></button>');
         h.push("      </div>");
@@ -1423,12 +1444,15 @@ window.VOCAB_SETS = [
     else synth.onvoiceschanged = pickBritishVoice;
   }
 
-  /* ── 재생 속도 (0.6x · 0.8x · 1.0x) ─────── */
+  /* ── 재생 속도 (0.5x · 0.6x · 0.8x · 1.0x) ── */
   var RATE_KEY = "vocab-rate-v1";
+  var RATES = [0.5, 0.6, 0.8, 1];
+  var RATE_CYCLE = [1, 0.8, 0.6, 0.5];   /* 플레이어 속도 칩: 1.0 → 0.8 → 0.6 → 0.5 → 1.0 */
+  var SLOW_RATE = 0.5;                    /* 🐢 쉐도잉 속도 */
   var rate = 1;
   try {
     var savedRate = parseFloat(localStorage.getItem(RATE_KEY));
-    if (savedRate === 0.6 || savedRate === 0.8 || savedRate === 1) rate = savedRate;
+    if (RATES.indexOf(savedRate) !== -1) rate = savedRate;
   } catch (e) {}
 
   function rateText(r) { return (r === 1 ? "1.0" : String(r)) + "x"; }
@@ -1442,14 +1466,14 @@ window.VOCAB_SETS = [
   }
 
   function setRate(r, quiet) {
-    if (r !== 0.6 && r !== 0.8 && r !== 1) return;
+    if (RATES.indexOf(r) === -1) return;
     var changed = r !== rate;
     rate = r;
     try { localStorage.setItem(RATE_KEY, String(r)); } catch (e) {}
     applyRateUI();
     if (changed && currentJob) {
       refreshPlayer();
-      if (!playing.paused) speakNow(currentJob);   /* 바꾼 속도로 처음부터 다시 */
+      if (!playing.paused) speakNow(currentJob, true);   /* 바꾼 속도로 처음부터 다시 */
     }
     if (changed && !quiet) toast("재생 속도 " + rateText(r));
   }
@@ -1462,15 +1486,18 @@ window.VOCAB_SETS = [
   var playerEl      = document.getElementById("player");
   var playerLabelEl = document.getElementById("playerLabel");
   var playerTextEl  = document.getElementById("playerText");
+  var playerRateEl  = document.getElementById("playerRate");
   var playerToggleEl = document.getElementById("playerToggle");
   var playerStopEl  = document.getElementById("playerStop");
 
   function refreshPlayer() {
     if (!currentJob) { closePlayer(); return; }
     var lbl = currentJob.label || "재생 중";
-    if (rate !== 1) lbl += " · " + rateText(rate);
+    if (!currentJob.chunked && rate !== 1) lbl += " · " + rateText(rate);
     playerLabelEl.textContent = playing.paused ? lbl + " · 일시정지" : lbl;
     playerTextEl.textContent = currentJob.display || currentJob.text;
+    playerRateEl.textContent = rateText(rate);
+    playerRateEl.hidden = !!currentJob.chunked;
     playerToggleEl.textContent = playing.paused ? "▶" : "⏸";
     playerToggleEl.setAttribute("aria-label", playing.paused ? "이어 듣기" : "일시정지");
   }
@@ -1496,10 +1523,32 @@ window.VOCAB_SETS = [
     });
   }
 
+  /* 🐢 쉐도잉 — 지금 읽는 토막만 색으로 짚어 줍니다 */
+  function clearChunkMarks(ex) {
+    var root = ex || document;
+    Array.prototype.forEach.call(root.querySelectorAll(".tapw.is-chunk"), function (el) {
+      el.classList.remove("is-chunk");
+    });
+  }
+
+  function markChunk(job, idx) {
+    var seg = job.segments && job.segments[idx];
+    if (!seg || !job.ex) return;
+    clearChunkMarks(job.ex);
+    Array.prototype.forEach.call(job.ex.querySelectorAll(".tapw"), function (el) {
+      var i = parseInt(el.getAttribute("data-wi"), 10);
+      if (!isNaN(i) && i >= seg.from && i <= seg.to) el.classList.add("is-chunk");
+    });
+    if (job.chunked) {
+      playerLabelEl.textContent = "🐢 쉐도잉 " + (idx + 1) + "/" + job.segments.length + (playing.paused ? " · 일시정지" : "");
+    }
+  }
+
   function releaseJob(job) {
     if (!job) return;
     clearTimeout(job.timer);
     markJob(job, false);
+    clearChunkMarks();
     if (job.chip) {
       job.chip.classList.remove("is-on", "is-armed");
       job.chip.setAttribute("aria-pressed", "false");
@@ -1530,21 +1579,77 @@ window.VOCAB_SETS = [
     return false;
   }
 
-  function makeUtterance(text) {
+  function makeUtterance(text, r) {
     var u = new window.SpeechSynthesisUtterance(text);
     u.lang = "en-GB";
-    u.rate = rate;
+    u.rate = (typeof r === "number" && r > 0) ? r : rate;
     u.pitch = 1;
     if (gbVoice) { u.voice = gbVoice; if (gbVoice.lang) u.lang = gbVoice.lang; }
     return u;
   }
 
-  function speakNow(job) {
+  /* 문장을 쉬어 읽을 토막으로 나눕니다 (🐢 쉐도잉용).
+     쉼표·마침표 같은 구두점 뒤와, 접속사·관계사 앞에서 끊어 따라 말하기 쉽게 합니다. */
+  var CLAUSE_STARTERS = ["and", "but", "so", "because", "although", "though", "while", "whereas", "unless", "if", "when", "whenever", "which", "who", "whom", "whose", "that", "or", "nor", "yet", "then", "since", "until", "before", "after", "even", "rather", "instead"];
+  /* 구두점도 접속사도 없는 긴 문장은 전치사 앞에서 한 번 더 쉬어요 */
+  var LINK_WORDS = ["without", "with", "from", "about", "through", "between", "during", "against", "over", "into", "after", "around", "across", "under", "of", "in", "on", "at", "for", "by", "as"];
+
+  function buildChunks(en) {
+    var words = [];
+    tokenizeSentence(en).forEach(function (t) {
+      if (t.type !== "word") return;
+      words.push({
+        wi: words.length,
+        text: (t.lead || "") + t.text + (t.tail || ""),
+        clean: String(t.clean || t.text || "").toLowerCase(),
+        punct: /[,.;:!?—–]\s*$/.test(t.tail || "")
+      });
+    });
+
+    var out = [];
+    var cur = null;
+    function cut() {
+      if (cur && cur.words.length) out.push(cur);
+      cur = null;
+    }
+
+    words.forEach(function (w) {
+      if (cur) {
+        var isClause = CLAUSE_STARTERS.indexOf(w.clean) !== -1;
+        var isLink = LINK_WORDS.indexOf(w.clean) !== -1;
+        var len = cur.words.join(" ").length;
+        /* 짧은 토막이 자잘하게 끊기지 않도록 4단어·18자 이상일 때만 접속사 앞에서 쉬어요 */
+        if (isClause && cur.words.length >= 4 && len >= 18) cut();
+        else if (isLink && cur.words.length >= 9) cut();
+      }
+      if (!cur) cur = { from: w.wi, to: w.wi, words: [] };
+      cur.words.push(w.text);
+      cur.to = w.wi;
+      if (w.punct) cut();
+    });
+    cut();
+
+    return out.map(function (c) {
+      return { from: c.from, to: c.to, text: c.words.join(" ") };
+    });
+  }
+
+  function speakNow(job, fromStart) {
     if (!job || job !== currentJob || !synth) return;
+    if (fromStart && job.segments) job.segIdx = 0;
+
+    var idx = 0;
+    var text = job.text;
+    if (job.segments && job.segments.length) {
+      idx = Math.min(job.segIdx || 0, job.segments.length - 1);
+      if (idx < 0) idx = 0;
+      text = job.segments[idx].text;
+    }
+
     try { synth.cancel(); } catch (e) {}
     var u;
     try {
-      u = makeUtterance(job.text);
+      u = makeUtterance(text, job.rate);
     } catch (e) {
       toast("음성을 재생하지 못했어요. Oxford ↗를 눌러 보세요.");
       finishJob(job);
@@ -1555,16 +1660,31 @@ window.VOCAB_SETS = [
     u.onstart = function () {
       if (job !== currentJob) return;
       markJob(job, true);
+      if (job.segments && job.segments.length) markChunk(job, idx);
     };
 
     u.onend = function () {
       if (job !== currentJob) return;
+      if (playing.paused) { markJob(job, false); return; }
+      /* 🐢 다음 토막이 남아 있으면 0.6초 쉬고 이어서 읽어요 */
+      if (job.segments && job.segments.length && idx < job.segments.length - 1) {
+        job.segIdx = idx + 1;
+        job.timer = setTimeout(function () {
+          if (job === currentJob && !playing.paused) speakNow(job);
+        }, job.segGap);
+        return;
+      }
       markJob(job, false);
-      if (playing.paused) return;
       if (job.repeat) {
+        job.segIdx = 0;
         job.timer = setTimeout(function () {
           if (job === currentJob && !playing.paused) speakNow(job);
         }, job.gap);
+      } else if (job.chunked) {
+        /* 마지막 토막을 따라 말할 여유를 조금 두고 닫아요 */
+        job.timer = setTimeout(function () {
+          if (job === currentJob) finishJob(job);
+        }, 1200);
       } else {
         finishJob(job);
       }
@@ -1605,8 +1725,16 @@ window.VOCAB_SETS = [
       markClass: cfg.markClass || "is-hit",
       chip: cfg.chip || null,
       onEnd: cfg.onEnd || null,
+      /* 🐢 쉐도잉 — 토막별 재생 */
+      chunked: !!cfg.chunked,
+      rate: typeof cfg.rate === "number" ? cfg.rate : null,
+      segments: cfg.segments || null,
+      segIdx: 0,
+      segGap: typeof cfg.segGap === "number" ? cfg.segGap : 650,
+      ex: cfg.ex || null,
       timer: null
     };
+    if (job.chunked && !(job.segments && job.segments.length)) job.chunked = false;
     if (!job.text.trim()) return;
     currentJob = job;
     playing.paused = false;
@@ -1615,8 +1743,8 @@ window.VOCAB_SETS = [
       job.chip.classList.remove("is-armed");
       job.chip.setAttribute("aria-pressed", "true");
     }
-    /* 짧은 단어 하나는 바가 깜박이지 않게, 반복·긴 문장만 바를 띄웁니다. */
-    if (cfg.player !== false && (job.repeat || job.text.length > 18)) openPlayer();
+    /* 짧은 단어 하나는 바가 깜박이지 않게, 반복·긴 문장·🐢만 바를 띄웁니다. */
+    if (cfg.player !== false && (job.chunked || job.repeat || job.text.length > 18)) openPlayer();
     speakNow(job);
   }
 
@@ -1670,24 +1798,6 @@ window.VOCAB_SETS = [
     startJob({ text: en, display: en, label: "문장 재생", btn: btn });
   }
 
-  function toggleLoop(btn) {
-    var ex = exOf(btn);
-    if (!ex) return;
-    if (currentJob && currentJob.chip === btn) { stopAll(); return; }
-    if (!canSpeak()) return;
-    var en = ex.getAttribute("data-en") || "";
-    if (!en) return;
-    resetAllRanges(ex);
-    startJob({
-      text: en,
-      display: "🔁 " + en,
-      repeat: true,
-      gap: 700,
-      label: "문장 반복 중",
-      chip: btn
-    });
-  }
-
   function clearRangeMarks(ex) {
     Array.prototype.forEach.call(ex.querySelectorAll(".tapw.is-range, .tapw.is-range-edge, .tapw.is-range-on"), function (el) {
       el.classList.remove("is-range", "is-range-edge", "is-range-on");
@@ -1706,6 +1816,47 @@ window.VOCAB_SETS = [
     chip.classList.toggle("is-armed", state === "armed" || state === "pick1");
     if (!state) chip.classList.remove("is-on");
     chip.setAttribute("aria-pressed", state ? "true" : "false");
+  }
+
+  function toggleLoop(btn) {
+    var ex = exOf(btn);
+    if (!ex) return;
+    if (currentJob && currentJob.chip === btn) { stopAll(); return; }
+    if (!canSpeak()) return;
+    var en = ex.getAttribute("data-en") || "";
+    if (!en) return;
+    resetAllRanges(ex);
+    startJob({
+      text: en,
+      display: "🔁 " + en,
+      repeat: true,
+      gap: 700,
+      label: "문장 반복 중",
+      chip: btn
+    });
+  }
+
+  /* ── 🐢 쉐도잉 (0.5x · 끊어 읽기) ───────── */
+  function toggleSlow(btn) {
+    var ex = exOf(btn);
+    if (!ex) return;
+    if (currentJob && currentJob.chip === btn) { stopAll(); return; }
+    var en = ex.getAttribute("data-en") || "";
+    if (!en) return;
+    if (!canSpeak()) return;
+    resetAllRanges(ex);
+    hideToast();
+    startJob({
+      text: en,
+      display: "🐢 " + en,
+      label: "🐢 쉐도잉 · 아주 느리게",
+      chunked: true,
+      rate: SLOW_RATE,
+      segments: buildChunks(en),
+      segGap: 650,
+      chip: btn,
+      ex: ex
+    });
   }
 
   function resetRange(ex) {
@@ -1815,6 +1966,14 @@ window.VOCAB_SETS = [
     if (playing.paused) resumeCurrent(); else pauseCurrent();
   });
 
+  /* ── 미니 플레이어 속도 칩 (1.0 → 0.8 → 0.6 → 0.5) ── */
+  playerRateEl.addEventListener("click", function () {
+    var i = RATE_CYCLE.indexOf(rate);
+    var next = RATE_CYCLE[(i + 1) % RATE_CYCLE.length];
+    if (i === -1) next = RATE_CYCLE[0];
+    setRate(next);
+  });
+
   playerStopEl.addEventListener("click", function () {
     if (!currentJob) return;
     stopAll();
@@ -1834,6 +1993,9 @@ window.VOCAB_SETS = [
       else speakWord(wEl);
       return;
     }
+
+    var slowEl = t.closest("[data-slow]");
+    if (slowEl) { toggleSlow(slowEl); return; }
 
     var playEl = t.closest("[data-play]");
     if (playEl) {
