@@ -1275,6 +1275,18 @@
     { id: "s7-1201-bus-2",      date: "2026-12-01", amount: 44900,  memo: "모바일티머니버스 (후불교통 정산)", cat: "life" }
   ];
 
+  /* 12/2~12/3 확정 카드 내역 4건 — 2026-12-04 카드앱 스크린샷 (합계 87,170원)
+     (12/2 모바일티머니 3건은 위 v7 배치에 이미 있어 여기엔 넣지 않습니다) */
+  var SEED_KEY_DEC2    = "daeun-budget-seed-v9";
+  var SEED_ITEMS_DEC2 = [
+    /* ── 12/3 (목) ── */
+    { id: "s9-1203-seveleven", date: "2026-12-03", amount: 4000,   memo: "세븐일레븐 방배점",                 cat: "cafe" },
+    { id: "s9-1203-olive",     date: "2026-12-03", amount: 18020,  memo: "올리브영 내방역점",                cat: "shop" },
+    { id: "s9-1203-coupang",   date: "2026-12-03", amount: 13150,  memo: "쿠팡",                            cat: "shop" },
+    /* ── 12/2 (수) ── */
+    { id: "s9-1202-golmok",    date: "2026-12-02", amount: 52000,  memo: "골목오리집",                      cat: "food" }
+  ];
+
   /* 12/1~12/2 회사 선지출(식대) 2건 — 카드 내역에 없는 따로 청구할 건이라
      회사 선지출 목록에만 배치로 추가합니다 (합계 22,000원) */
   var SEED_KEY_COOP2  = "daeun-budget-seed-v8";
@@ -1486,6 +1498,7 @@
       { key: SEED_KEY,      items: SEED_ITEMS },
       { key: SEED_KEY_PREV, items: SEED_ITEMS_PREV },
       { key: SEED_KEY_DEC,  items: SEED_ITEMS_DEC },
+      { key: SEED_KEY_DEC2, items: SEED_ITEMS_DEC2 },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
