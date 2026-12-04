@@ -1359,7 +1359,9 @@
 
   /* 11/16~12/2 NH올원 LGU+카드(5363 · 일시불) 확정 이용내역 8건 — 2026-12-04 스크린샷 (합계 194,858원)
      · 11/30 DB손해보험 159,090원은 고정비 'DB손해보험 (2)'(159,090원)와 같은 결제라 변동 지출에 넣지 않았습니다.
-     · 11/9 LG U+ 통신요금 104,100원은 이전 주기(10/12~11/11)라 이번 주기 변동 지출에서 제외했습니다. */
+     · 11/9 LG U+ 통신요금 104,100원은 이전 주기(10/12~11/11)라 이번 주기 변동 지출에서 제외했습니다.
+     · 12/2 필로우 25,500원은 결제 뒤 같은 금액을 돌려받아(정산) 변동 지출 합계·카테고리·하루 한도에서 빼고
+       '정산 받은 결제'로만 남깁니다 — 골목오리집 52,000원과 같은 처리. */
   var SEED_KEY_NH         = "daeun-budget-seed-v12";
   var SEED_CARD_NH        = "NH올원 LGU+카드(5363)";
   var SEED_ITEMS_NH       = [
@@ -1376,7 +1378,7 @@
     { id: "s12-1127-hpfood",   date: "2026-11-27", amount: 12800,  memo: "주식회사 에이치피푸드",             cat: "food" },
     { id: "s12-1127-yuwol",    date: "2026-11-27", amount: 2000,   memo: "(주)유월의보리",                    cat: "cafe" },
     /* ── 12/2 (수) ── */
-    { id: "s12-1202-pillow",   date: "2026-12-02", amount: 25500,  memo: "필로우 (Pillow)",                   cat: "cafe" }
+    { id: "s12-1202-pillow",   date: "2026-12-02", amount: 25500,  memo: "필로우 (Pillow · 정산 받음)",        cat: "cafe", settled: true }
   ];
 
   /* 11/24~11/30 신한계좌 출금 4건 — 2026-12-04 은행앱 스크린샷 (합계 120,769원)
@@ -1422,6 +1424,11 @@
   /* 이미 v9 배치가 깔린 브라우저에서 골목오리집 결제를 '정산 받음'으로 한 번만 바꿔 줍니다 */
   var SETTLE_PATCH_KEY = "daeun-budget-settle-patch-v1";
   var SETTLE_PATCH_IDS = ["s9-1202-golmok"];
+
+  /* 이미 v12 배치(필로우)가 깔린 브라우저에서도 필로우 결제를 '정산 받음'으로 한 번만 바꿔 줍니다 */
+  var SETTLE_PATCH2_KEY = "daeun-budget-settle-patch-v2";
+  var SETTLE_PATCH2_IDS = ["s12-1202-pillow"];
+  var SETTLE_PATCH2_MEMO = { "s12-1202-pillow": { from: "필로우 (Pillow)", to: "필로우 (Pillow · 정산 받음)" } };
 
   /* 고정비 초기 항목 — 같은 이름의 고정비가 이미 있으면 손대지 않습니다 */
   var SEED_FIXED_ITEMS = [
@@ -1645,6 +1652,20 @@
         if (SETTLE_PATCH_IDS.indexOf(e.id) !== -1 && !e.settled) { e.settled = true; changed = true; }
       });
       try { localStorage.setItem(SETTLE_PATCH_KEY, "1"); } catch (e) {}
+    })();
+
+    /* 이미 깔린 필로우 결제도 '정산 받음'으로 한 번만 표시 (v12 배치 적용된 브라우저용) */
+    (function settlePatch2() {
+      var already = false;
+      try { already = localStorage.getItem(SETTLE_PATCH2_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      state.expenses.forEach(function (e) {
+        if (SETTLE_PATCH2_IDS.indexOf(e.id) === -1) return;
+        if (!e.settled) { e.settled = true; changed = true; }
+        var pm = SETTLE_PATCH2_MEMO[e.id];
+        if (pm && String(e.memo || "").trim() === pm.from) { e.memo = pm.to; changed = true; }
+      });
+      try { localStorage.setItem(SETTLE_PATCH2_KEY, "1"); } catch (e) {}
     })();
 
     /* 고정비 병합 — 같은 이름(또는 같은 id)의 고정비가 이미 있으면 건너뜁니다 */
@@ -2285,11 +2306,11 @@
     if (!el) return;
     if (!c.settled.length) { el.hidden = true; el.innerHTML = ""; return; }
     el.hidden = false;
-    el.innerHTML = "<span>↩️</span><div>" +
+    el.innerHTML = "<span>↩️</span><div><b>정산 받은 결제</b> · " +
       c.settled.map(function (e) {
         return esc(e.memo) + " <b>" + won(e.amount) + "원</b> (" + dayLabel(e.date) + ")";
       }).join(" · ") +
-      " — 결제한 뒤 같은 금액을 돌려받아서 지출 합계에서 뺐어요.</div>";
+      " — 결제한 뒤 같은 금액을 돌려받아 지출 합계·카테고리·하루 권장 한도에서 뺐어요.</div>";
   }
 
   /* ── 전체 렌더 ───────────────────────── */
