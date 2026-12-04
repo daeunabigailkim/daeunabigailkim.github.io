@@ -1033,6 +1033,7 @@
         </div>
         <span class="panel__count" id="varCount">0건</span>
       </div>
+      <div class="note note--violet" id="settleNote" hidden></div>
       <div class="card" id="varList"></div>
     </section>
 
@@ -1276,7 +1277,9 @@
   ];
 
   /* 12/2~12/3 확정 카드 내역 4건 — 2026-12-04 카드앱 스크린샷 (합계 87,170원)
-     (12/2 모바일티머니 3건은 위 v7 배치에 이미 있어 여기엔 넣지 않습니다) */
+     (12/2 모바일티머니 3건은 위 v7 배치에 이미 있어 여기엔 넣지 않습니다)
+     골목오리집 52,000원은 12/2 21:42에 같은 금액을 돌려받아(은행앱 +52,000)
+     변동 지출 합계에서는 빼고 '정산 받은 결제'로만 남깁니다. */
   var SEED_KEY_DEC2    = "daeun-budget-seed-v9";
   var SEED_ITEMS_DEC2 = [
     /* ── 12/3 (목) ── */
@@ -1284,7 +1287,15 @@
     { id: "s9-1203-olive",     date: "2026-12-03", amount: 18020,  memo: "올리브영 내방역점",                cat: "shop" },
     { id: "s9-1203-coupang",   date: "2026-12-03", amount: 13150,  memo: "쿠팡",                            cat: "shop" },
     /* ── 12/2 (수) ── */
-    { id: "s9-1202-golmok",    date: "2026-12-02", amount: 52000,  memo: "골목오리집",                      cat: "food" }
+    { id: "s9-1202-golmok",    date: "2026-12-02", amount: 52000,  memo: "골목오리집 (단체 결제 · 정산 받음)", cat: "food", settled: true }
+  ];
+
+  /* 12/2~12/3 계좌(현금) 출금 2건 — 2026-12-04 은행앱 스크린샷 (합계 24,609원)
+     카드 내역에 없는 계좌 이체라 변동 지출에 함께 넣습니다 (고정비와 겹치지 않는 것 확인) */
+  var SEED_KEY_BANK    = "daeun-budget-seed-v10";
+  var SEED_ITEMS_BANK  = [
+    { id: "s10-1203-ms",   date: "2026-12-03", amount: 11800,  memo: "마이크로소프트 (카카오페이 자동이체)", cat: "sub" },
+    { id: "s10-1202-loan", date: "2026-12-02", amount: 12809,  memo: "대출이자 (계좌 출금)",               cat: "sub" }
   ];
 
   /* 12/1~12/2 회사 선지출(식대) 2건 — 카드 내역에 없는 따로 청구할 건이라
@@ -1313,6 +1324,10 @@
   /* 고정비로 옮긴 지출 — 변동 지출에 남아 있으면 한 번만 자동 제안(이중 계산 방지) */
   var PRUNE_KEY = "daeun-budget-prune-v1";
   var PRUNE_EXPENSE_IDS = ["s5-1116-meritz", "s5-1116-worldvision", "s5-1125-relief"];
+
+  /* 이미 v9 배치가 깔린 브라우저에서 골목오리집 결제를 '정산 받음'으로 한 번만 바꿔 줍니다 */
+  var SETTLE_PATCH_KEY = "daeun-budget-settle-patch-v1";
+  var SETTLE_PATCH_IDS = ["s9-1202-golmok"];
 
   /* 고정비 초기 항목 — 같은 이름의 고정비가 이미 있으면 손대지 않습니다 */
   var SEED_FIXED_ITEMS = [
@@ -1471,6 +1486,7 @@
           memo: String(e.memo || "").slice(0, 60),
           cat: CATMAP[e.cat] ? e.cat : "shop",
           company: !!e.company,
+          settled: !!e.settled,
           claimed: !!e.claimed,
           check: !!e.check,
           ts: Number(e.ts) || 0
@@ -1499,6 +1515,7 @@
       { key: SEED_KEY_PREV, items: SEED_ITEMS_PREV },
       { key: SEED_KEY_DEC,  items: SEED_ITEMS_DEC },
       { key: SEED_KEY_DEC2, items: SEED_ITEMS_DEC2 },
+      { key: SEED_KEY_BANK, items: SEED_ITEMS_BANK },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
@@ -1513,12 +1530,23 @@
         if (dup) { dup.id = s.id; changed = true; return; }
         state.expenses.push({
           id: s.id, date: s.date, amount: s.amount, memo: s.memo, cat: CATMAP[s.cat] ? s.cat : "shop",
-          company: !!s.company, claimed: false, check: false, ts: 0
+          company: !!s.company, settled: !!s.settled, claimed: false, check: false, ts: 0
         });
         changed = true;
       });
       try { localStorage.setItem(b.key, "1"); } catch (e) {}
     });
+
+    /* 이미 깔린 골목오리집 결제를 '정산 받음'으로 한 번만 표시 (v9 배치 적용된 브라우저용) */
+    (function settlePatch() {
+      var already = false;
+      try { already = localStorage.getItem(SETTLE_PATCH_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      state.expenses.forEach(function (e) {
+        if (SETTLE_PATCH_IDS.indexOf(e.id) !== -1 && !e.settled) { e.settled = true; changed = true; }
+      });
+      try { localStorage.setItem(SETTLE_PATCH_KEY, "1"); } catch (e) {}
+    })();
 
     /* 고정비 병합 — 같은 이름(또는 같은 id)의 고정비가 이미 있으면 건너뜁니다 */
     (function seedFixed() {
@@ -1584,9 +1612,12 @@
     var fixed = state.fixed.reduce(function (s, f) { return s + fixedAmountOf(f, viewCycle); }, 0);
     var cStart = cycleStartDate(viewCycle);
     var cEnd = cycleEndDate(viewCycle);
-    var list = state.expenses.filter(function (e) {
+    var listAll = state.expenses.filter(function (e) {
       return !e.company && e.date >= cStart && e.date <= cEnd;
     });
+    /* 결제하고 돈을 돌려받은(정산) 건은 합계·카테고리에서 빼고 따로 알립니다 */
+    var settled = listAll.filter(function (e) { return e.settled; });
+    var list = listAll.filter(function (e) { return !e.settled; });
     var variable = list.reduce(function (s, e) { return s + e.amount; }, 0);
 
     /* 회사 선지출은 개인 지출과 분리해 전체 기간으로 집계 */
@@ -1619,7 +1650,8 @@
       income: income, fixed: fixed, variable: variable, left: left,
       dim: totalDays, remain: remain, elapsed: elapsed, perDay: perDay, dailyAvg: dailyAvg, dday: dday,
       start: cStart, end: cEnd,
-      list: list, spent: fixed + variable,
+      list: list, settled: settled, settledSum: settled.reduce(function (s, e) { return s + e.amount; }, 0),
+      spent: fixed + variable,
       coop: {
         all: coopAll, pending: coopPending, checkItems: coopCheck, done: coopDone,
         pendingSum: coopPendingSum, checkSum: coopCheckSum, doneSum: coopDoneSum,
@@ -2147,6 +2179,19 @@
     $("#coopList").innerHTML = html;
   }
 
+  /* ── 렌더: 정산 받은 결제 ─────────────── */
+  function renderSettle(c) {
+    var el = $("#settleNote");
+    if (!el) return;
+    if (!c.settled.length) { el.hidden = true; el.innerHTML = ""; return; }
+    el.hidden = false;
+    el.innerHTML = "<span>↩️</span><div>" +
+      c.settled.map(function (e) {
+        return esc(e.memo) + " <b>" + won(e.amount) + "원</b> (" + dayLabel(e.date) + ")";
+      }).join(" · ") +
+      " — 결제한 뒤 같은 금액을 돌려받아서 지출 합계에서 뺐어요.</div>";
+  }
+
   /* ── 전체 렌더 ───────────────────────── */
   function render() {
     var c = calc();
@@ -2156,6 +2201,7 @@
     renderCats(c);
     renderRecent(c);
     renderVarList(c);
+    renderSettle(c);
     renderFixed(c);
     renderTips(c);
   }
