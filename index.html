@@ -137,6 +137,7 @@
     border:1px solid rgba(255,255,255,.3);
     transition:background .2s;
   }
+  .hero__link > span{display:inline-block;width:1.5em;overflow:hidden;text-align:center}
   .hero__link:active{background:rgba(255,255,255,.32)}
   .hero__menu{
     flex:none;
@@ -771,10 +772,10 @@
         <p class="hero__weather"><span>🌧️</span> 아현동 <b>6℃</b> · 내방역 <b>6℃</b> · 최고 11℃ / 최저 5℃ · 비 100%<br>초미세먼지 아현동 · 내방역 <b>보통 32</b>㎍/㎥ <em>09:00 관측</em><br><span style="color:#fff;font-weight:800">11시부터 밤까지 비 · 14~15시 폭우 94%</span><br>내일(12/6 일)도 비 94% · 산책은 11시 전에</p>
       </div>
       <div class="hero__actions">
-        <a class="hero__link" href="./vocab.html">🇬🇧 단어장</a>
-        <a class="hero__link" href="./budget.html">💸 가계부</a>
-        <a class="hero__link" href="./diet.html">🥗 식단</a>
-        <a class="hero__link" href="./dogs.html">🐾 애옹심</a>
+        <a class="hero__link" href="./vocab.html"><span aria-hidden="true">🇬🇧</span>단어장</a>
+        <a class="hero__link" href="./budget.html"><span aria-hidden="true">💸</span>가계부</a>
+        <a class="hero__link" href="./diet.html"><span aria-hidden="true">🥗</span>식단</a>
+        <a class="hero__link" href="./dogs.html"><span aria-hidden="true">🐾</span>애옹심</a>
         <button class="hero__menu" id="menuBtn" aria-label="현황판 안내 열기">
           <span aria-hidden="true"></span>
         </button>
