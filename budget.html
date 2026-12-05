@@ -941,6 +941,46 @@
   .loansum__row+.loansum__row{margin-top:5px}
   .loansum__row b{font-size:13px;font-weight:800;color:#2f2748;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
 
+  /* ══ 현금·통장 ═══════════════════════════ */
+  .cashg{padding:14px 15px 13px}
+  .cashg__top{display:block;width:100%;text-align:left;padding:0;background:none}
+  .cashg__top:active .cashg__num{opacity:.75}
+  .cashg__label{display:block;font-size:10.5px;font-weight:800;color:#0f8a63;letter-spacing:-.01em}
+  .cashg__num{display:block;margin-top:3px;font-size:30px;font-weight:800;letter-spacing:-.05em;color:#0f9c6c;font-variant-numeric:tabular-nums;line-height:1.15;transition:opacity .15s}
+  .cashg__num small{font-size:13px;font-weight:700;color:#5cae8c;margin-left:2px}
+  .cashg__meta{display:block;margin-top:2px;font-size:10.2px;color:var(--muted-2);letter-spacing:-.01em}
+  .cashg__rows{margin-top:12px;padding-top:4px;border-top:1px dashed #eef4f0}
+  .cashg__row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-size:12px;color:#6f688c;letter-spacing:-.02em}
+  .cashg__row b{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;color:#2f2748;white-space:nowrap}
+  .cashg__row b.is-debt{color:#c02b58}
+  .cashg__row b.is-plus{color:#0f8a63}
+  .cashg__row b.is-minus{color:#d63c63}
+  .cashg__bar{display:flex;height:9px;border-radius:999px;overflow:hidden;background:#f2eef9;margin-top:10px}
+  .cashg__bar i{display:block;height:100%;transition:width .5s var(--ease)}
+  .cashg__legend{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:9.6px;font-weight:700;color:#9b94b2;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .cashg__legend b{font-weight:800;color:#5f5878}
+  .cashg__tip{margin-top:11px;padding:9px 11px;border-radius:12px;background:linear-gradient(105deg,#eefaf3,#f7fffb);border:1px solid #dcf2e6;font-size:10.6px;color:#2f7a5c;line-height:1.55;letter-spacing:-.015em}
+  .cashg__tip b{font-weight:800;color:#0f8a63}
+  .cashg__tip.is-warn{background:linear-gradient(105deg,#fff6e9,#fffcf6);border-color:#f7e3c2;color:#8a5a11}
+  .cashg__tip.is-warn b{color:#8a4b06}
+
+  .cashacc{padding:13px 15px;border-top:1px solid var(--line)}
+  .cashacc:first-child{border-top:0}
+  .cashacc__top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .cashacc__body{flex:1;min-width:0}
+  .cashacc__name{display:block;font-size:12.8px;font-weight:800;color:#2f2748;letter-spacing:-.025em;line-height:1.4}
+  .cashacc__meta{display:block;margin-top:3px;font-size:10.2px;color:var(--muted);letter-spacing:-.01em;line-height:1.5}
+  .cashacc__amt{flex:none;text-align:right;padding:0;background:none}
+  .cashacc__amt b{display:block;font-size:16.5px;font-weight:800;color:#0f9c6c;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cashacc__amt small{display:block;margin-top:2px;font-size:9.2px;font-weight:800;color:#a9a3bd}
+  .cashacc__amt:active b{color:#0b7a54}
+  .cashacc__acts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;margin-top:8px}
+  .cashacc__acts .loan__btn{padding:6px 9px;font-size:10.2px}
+  .cashacc__edit{display:flex;gap:6px;margin-top:9px}
+  .cashacc__edit .input{flex:1;min-width:0}
+  .cashsum{padding:13px 15px;border-top:1px solid var(--line);background:#fbfefb;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;font-weight:700;color:#6f688c;letter-spacing:-.02em}
+  .cashsum b{font-size:14px;font-weight:800;color:#0f8a63;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+
   /* ══ 위시리스트 ═════════════════════════ */
   .wishhero{margin:14px 15px 0;padding:14px 15px;border-radius:16px;background:linear-gradient(122deg,#f4efff,#fdf7ff 70%,#fff2f7);border:1px solid #eadffd;text-align:center}
   .wishhero__label{font-size:10.5px;font-weight:800;color:#7a4fdc;letter-spacing:-.01em}
@@ -1101,6 +1141,18 @@
       </div>
     </section>
 
+    <!-- ══ 내 돈 한눈에 (현금 vs 대출) ══ -->
+    <section class="panel anim" data-tabs="summary" aria-labelledby="pcashg">
+      <div class="panel__head">
+        <div>
+          <h2 class="panel__title" id="pcashg"><span>💰</span>내 돈 한눈에 (현금 vs 대출)</h2>
+          <p class="panel__sub" id="cashGlanceSub">통장 잔액과 대출 잔액을 같이 봐요</p>
+        </div>
+        <button class="panel__link" type="button" data-goto="loans">관리 ›</button>
+      </div>
+      <div class="card" id="cashGlance"></div>
+    </section>
+
     <section class="panel anim" data-tabs="summary" aria-labelledby="p2">
       <div class="panel__head">
         <div>
@@ -1199,6 +1251,24 @@
         <div>기본 목표는 <b>합계 850,000원</b>(반려견 50,000원 기준)으로 넣어 뒀어요. 12/12 새 주기 한도가 정해지면 같이 맞추면 돼요.</div>
       </div>
       <div class="card" id="goalList"></div>
+    </section>
+
+    <!-- ══ 보유 현금·통장 관리 ══ -->
+    <section class="panel anim" data-tabs="loans" id="cashSection" aria-labelledby="pcash">
+      <div class="panel__head">
+        <div>
+          <h2 class="panel__title" id="pcash"><span>💰</span>보유 현금·통장 관리</h2>
+          <p class="panel__sub" id="cashListSub">통장별 잔액을 눌러 바로 고칠 수 있어요</p>
+        </div>
+        <span class="panel__count" id="cashCount">0개</span>
+      </div>
+      <div class="note note--violet" style="color:#0f8a63;background:linear-gradient(100deg,#eefaf3,#f8fffb);border-color:#d8f2e5">
+        <span>💡</span>
+        <div>생활비 통장과 <b style="color:#0f8a63">비상금 통장</b>을 나눠 적으면 남은 현금·순자산이 바로 계산돼요. 금액을 누르면 수정할 수 있어요.</div>
+      </div>
+      <div class="card" id="cashList"></div>
+      <button class="btn" id="cashAddBtn" type="button">＋ 통장·현금 추가</button>
+      <div class="card" id="cashAddCard" style="margin-top:11px" hidden></div>
     </section>
 
     <!-- ══ 대출 상환 트래커 ══ -->
@@ -1963,6 +2033,50 @@
   }
   var loanEditId = null;
   var loanAmountId = null;
+
+  /* ══ 보유 현금·통장 ══════════════════════════════════ */
+  var CASH_STORE = "daeun-budget-cash-v1";
+  var CASH_SEED = [
+    { id: "cash-1", name: "현재 보유 현금 (카드 상환 후 잔액)", bank: "신한/생활비", amount: 528563,
+      note: "12/6 00:23 기준 · 12/11까지 생활비 외 비상금 분리 권장" }
+  ];
+  var stateCash = [];
+  function normCash(a) {
+    return {
+      id: String(a.id || uid()),
+      name: String(a.name || "").slice(0, 40),
+      bank: String(a.bank || "").slice(0, 30),
+      amount: Math.max(0, Math.round(Number(a.amount) || 0)),
+      note: String(a.note || "").slice(0, 120)
+    };
+  }
+  (function loadCash() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(CASH_STORE) || "null"); } catch (e) { raw = null; }
+    var list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.items) ? raw.items : null);
+    if (list) {
+      stateCash = list.filter(function (a) { return a && String(a.name || "").trim(); }).map(normCash);
+    } else {
+      stateCash = CASH_SEED.map(normCash);
+      saveCash();
+    }
+  })();
+  function saveCash() {
+    try { localStorage.setItem(CASH_STORE, JSON.stringify({ items: stateCash })); } catch (e) {}
+  }
+  var cashAmountId = null;
+  var cashFormId = null;
+  function cashTotal() {
+    return stateCash.reduce(function (s, a) { return s + a.amount; }, 0);
+  }
+  function loanTotalRemain() {
+    return stateLoans.reduce(function (s, l) { return s + loanCalc(l).remaining; }, 0);
+  }
+  function findCash(id) {
+    var out = null;
+    stateCash.forEach(function (a) { if (a.id === id) out = a; });
+    return out;
+  }
 
   /* ══ 위시리스트 ═══════════════════════════════════════ */
   var WISH_STORE = "daeun-budget-wish-v1";
@@ -3137,6 +3251,140 @@
     }
     var amt = $("#loanAmtInput");
     if (amt && loanAmountId) amt.focus();
+    renderCashGlance(c);
+  }
+
+  /* ══ 렌더: 현금·통장 ═══════════════════════════════ */
+  function cycleEndShort(c) {
+    var e = (c && c.end) || cycleEndDate(viewCycle);
+    return Number(e.slice(5, 7)) + "/" + Number(e.slice(8, 10));
+  }
+
+  function renderCashGlance(c) {
+    c = c || calc();
+    var cash = cashTotal();
+    var loan = loanTotalRemain();
+    var net = cash - loan;
+    var days = c.remain;
+    var perDay = days > 0 ? Math.floor(cash / days) : 0;
+    var total = cash + loan;
+    var cashPct = total > 0 ? cash / total * 100 : 0;
+    var loanPct = total > 0 ? 100 - cashPct : 0;
+
+    var sub = $("#cashGlanceSub");
+    if (sub) sub.textContent = "통장 " + stateCash.length + "개 · 금액을 눌러 바로 고칠 수 있어요";
+
+    var meta;
+    if (!stateCash.length) meta = "통장을 추가해 보세요";
+    else meta = stateCash.length + "개 통장 · " + stateCash[0].name + (stateCash.length > 1 ? " 외 " + (stateCash.length - 1) + "개" : "");
+
+    var tip;
+    if (days > 0) {
+      tip = "<b>" + cycleEndShort(c) + "까지 " + days + "일</b> · 하루 " + won(perDay) +
+        "원 이내면 현금 유지, 비상금은 따로 분리 권장";
+    } else {
+      tip = "<b>이번 주기 종료</b> · 다음 주기 시작 전에 비상금을 분리해 두세요";
+    }
+
+    var html = '<div class="cashg">' +
+      '<button class="cashg__top" type="button" data-cash-goto="1" aria-label="보유 현금·통장 관리로 이동">' +
+        '<span class="cashg__label">보유 현금 합계</span>' +
+        '<span class="cashg__num">' + won(cash) + "<small>원</small></span>" +
+        '<span class="cashg__meta">' + meta + "</span>" +
+      "</button>" +
+      '<div class="cashg__rows">' +
+        '<div class="cashg__row"><span>🏦 총 대출 잔액</span><b class="is-debt">' + won(loan) + "원</b></div>" +
+        '<div class="cashg__row"><span>🧮 순자산 (현금 − 대출)</span><b class="' + (net < 0 ? "is-minus" : "is-plus") + '">' +
+          (net < 0 ? "-" : "+") + won(Math.abs(net)) + "원</b></div>" +
+      "</div>" +
+      '<div class="cashg__bar" aria-hidden="true">' +
+        '<i style="width:' + cashPct.toFixed(1) + '%;background:linear-gradient(90deg,#2bb583,#6fd6ac)"></i>' +
+        '<i style="width:' + loanPct.toFixed(1) + '%;background:linear-gradient(90deg,#f3a4bc,#e6547c)"></i>' +
+      "</div>" +
+      '<div class="cashg__legend">' +
+        "<span>현금 <b>" + Math.round(cashPct) + "%</b></span>" +
+        "<span>대출 <b>" + Math.round(loanPct) + "%</b></span>" +
+      "</div>" +
+      '<div class="cashg__tip' + (cash <= 0 ? " is-warn" : "") + '">' + tip + "</div></div>";
+    $("#cashGlance").innerHTML = html;
+  }
+
+  function cashFormHTML(a, isNew) {
+    return '<div class="loan__form" data-cash-form="' + (isNew ? "new" : a.id) + '">' +
+      '<div class="field"><label>통장 이름</label>' +
+        '<input class="input" data-cash-field="name" type="text" maxlength="40" value="' + esc(a.name || "") + '" placeholder="예) 생활비 통장"></div>' +
+      '<div class="form__row">' +
+        '<div class="field"><label>은행·용도</label>' +
+          '<input class="input" data-cash-field="bank" type="text" maxlength="30" value="' + esc(a.bank || "") + '" placeholder="예) 신한/생활비"></div>' +
+        '<div class="field"><label>잔액</label><div class="money">' +
+          '<input class="input" data-cash-field="amount" type="number" inputmode="numeric" min="0" step="100" value="' + (a.amount || "") + '">' +
+          "<span>원</span></div></div>" +
+      "</div>" +
+      '<div class="field"><label>메모</label>' +
+        '<input class="input" data-cash-field="note" type="text" maxlength="120" value="' + esc(a.note || "") + '" placeholder="예) 12/6 기준 · 비상금 분리 전"></div>' +
+      '<div class="loan__acts">' +
+        '<button class="loan__btn" type="button" data-cash-save="' + (isNew ? "new" : a.id) + '">' + (isNew ? "추가하기" : "저장") + "</button>" +
+        '<button class="loan__btn loan__btn--ghost" type="button" data-cash-cancel="1">취소</button>' +
+        (isNew ? "" : '<button class="loan__btn loan__btn--danger" type="button" data-cash-del="' + a.id + '">삭제</button>') +
+      "</div></div>";
+  }
+
+  function renderCashList() {
+    var cash = cashTotal();
+    $("#cashCount").textContent = stateCash.length + "개";
+    $("#cashListSub").textContent = stateCash.length
+      ? "현금 합계 " + won(cash) + "원 · 금액을 누르면 바로 고칠 수 있어요"
+      : "생활비·비상금 통장을 나눠서 적어 두면 좋아요";
+
+    if (!stateCash.length) {
+      $("#cashList").innerHTML = emptyHTML("💰", "등록된 통장이 없어요", "생활비 통장·비상금 통장을 나눠서 적어 두면 현금과 순자산이 바로 보여요");
+    } else {
+      var html = stateCash.map(function (a) {
+        var meta = [];
+        if (a.bank) meta.push(esc(a.bank));
+        if (a.note) meta.push(esc(a.note));
+        var row = '<div class="cashacc">' +
+          '<div class="cashacc__top">' +
+            '<span class="cashacc__body">' +
+              '<span class="cashacc__name">' + esc(a.name) + "</span>" +
+              '<span class="cashacc__meta">' + (meta.length ? meta.join(" · ") : "금액을 눌러 수정") + "</span>" +
+            "</span>" +
+            '<button class="cashacc__amt" type="button" data-cash-amount="' + a.id + '" aria-label="' + esc(a.name) + ' 잔액 수정">' +
+              "<b>" + won(a.amount) + "원</b><small>수정 ✎</small>" +
+            "</button>" +
+          "</div>";
+        if (cashAmountId === a.id) {
+          row += '<div class="cashacc__edit">' +
+            '<input class="input" id="cashAmtInput" type="number" inputmode="numeric" min="0" step="100" value="' + (a.amount || "") + '" aria-label="' + esc(a.name) + ' 잔액">' +
+            '<button class="loan__btn" type="button" data-cash-save-amount="' + a.id + '">저장</button>' +
+            '<button class="loan__btn loan__btn--ghost" type="button" data-cash-cancel="1">취소</button>' +
+          "</div>";
+        }
+        if (cashFormId === a.id) row += cashFormHTML(a, false);
+        else row += '<div class="cashacc__acts">' +
+          '<button class="loan__btn loan__btn--ghost" type="button" data-cash-detail="' + a.id + '">이름·메모 수정</button>' +
+          '<button class="loan__btn loan__btn--danger" type="button" data-cash-del="' + a.id + '">삭제</button>' +
+        "</div>";
+        return row + "</div>";
+      }).join("");
+      if (stateCash.length > 1) html += '<div class="cashsum"><span>현금 합계</span><b>' + won(cash) + "원</b></div>";
+      $("#cashList").innerHTML = html;    }
+
+    if (cashFormId === "new") {
+      $("#cashAddCard").hidden = false;
+      $("#cashAddCard").innerHTML = cashFormHTML({ name: "", bank: "", amount: 0, note: "" }, true);
+      $("#cashAddBtn").hidden = true;
+    } else {
+      $("#cashAddCard").hidden = true;
+      $("#cashAddBtn").hidden = false;
+    }
+    var amt = $("#cashAmtInput");
+    if (amt && cashAmountId) { amt.focus(); amt.select && amt.select(); }
+  }
+
+  function renderCash(c) {
+    renderCashGlance(c);
+    renderCashList();
   }
 
   /* ══ 렌더: 위시리스트 ═════════════════════════════════ */
@@ -3321,6 +3569,7 @@
     renderDay(c);
     renderReport(c);
     renderLoans(c);
+    renderCashList();
     renderWish();
   }
 
@@ -3863,6 +4112,111 @@
     loanEditId = "new";
     loanAmountId = null;
     renderLoans(calc());
+  });
+
+  /* ══ 보유 현금·통장 ═══════════════════════════════ */
+  function cashFormValues(scope) {
+    var get = function (f) {
+      var el = $('[data-cash-field="' + f + '"]', scope);
+      return el ? String(el.value || "") : "";
+    };
+    return {
+      name: get("name").trim().slice(0, 40),
+      bank: get("bank").trim().slice(0, 30),
+      amount: num(get("amount")),
+      note: get("note").trim().slice(0, 120)
+    };
+  }
+  function handleCashClick(e) {
+    var amtBtn = e.target.closest("[data-cash-amount]");
+    if (amtBtn) {
+      cashAmountId = cashAmountId === amtBtn.getAttribute("data-cash-amount") ? null : amtBtn.getAttribute("data-cash-amount");
+      cashFormId = null;
+      renderCashList();
+      return;
+    }
+    var saveAmt = e.target.closest("[data-cash-save-amount]");
+    if (saveAmt) {
+      var a = findCash(saveAmt.getAttribute("data-cash-save-amount"));
+      var inp = $("#cashAmtInput");
+      var raw = inp ? String(inp.value || "").trim() : "";
+      if (!a) return;
+      if (!raw) { toast("잔액을 숫자로 넣어 주세요"); return; }
+      hideCashForm();
+      a.amount = Math.max(0, Math.round(num(raw)));
+      saveCash();
+      renderCash();
+      toast(a.name + " 잔액 " + won(a.amount) + "원으로 저장했어요");
+      return;
+    }
+    var det = e.target.closest("[data-cash-detail]");
+    if (det) {
+      cashFormId = det.getAttribute("data-cash-detail");
+      cashAmountId = null;
+      renderCashList();
+      return;
+    }
+    var sv = e.target.closest("[data-cash-save]");
+    if (sv) {
+      var idv = sv.getAttribute("data-cash-save");
+      var scope = $('[data-cash-form="' + idv + '"]');
+      if (!scope) return;
+      var vals = cashFormValues(scope);
+      if (!vals.name) { toast("통장 이름을 넣어 주세요"); return; }
+      if (idv === "new") {
+        stateCash.push(normCash(vals));
+      } else {
+        var cur = findCash(idv);
+        if (!cur) return;
+        cur.name = vals.name;
+        cur.bank = vals.bank;
+        cur.amount = vals.amount;
+        cur.note = vals.note;
+      }
+      hideCashForm();
+      saveCash();
+      renderCash();
+      toast(idv === "new" ? "통장을 추가했어요" : "통장 정보를 저장했어요");
+      return;
+    }
+    var del = e.target.closest("[data-cash-del]");
+    if (del) {
+      var gone = findCash(del.getAttribute("data-cash-del"));
+      if (!gone) return;
+      stateCash = stateCash.filter(function (x) { return x.id !== gone.id; });
+      hideCashForm();
+      saveCash();
+      renderCash();
+      toast(gone.name + "을(를) 지웠어요", function () {
+        stateCash.push(gone);
+        saveCash();
+        renderCash();
+      });
+      return;
+    }
+    if (e.target.closest("[data-cash-cancel]")) {
+      hideCashForm();
+      renderCashList();
+    }
+  }
+  function hideCashForm() {
+    cashFormId = null;
+    cashAmountId = null;
+  }
+  $("#cashList").addEventListener("click", handleCashClick);
+  $("#cashAddCard").addEventListener("click", handleCashClick);
+  $("#cashAddBtn").addEventListener("click", function () {
+    cashFormId = "new";
+    cashAmountId = null;
+    renderCashList();
+  });
+  $("#cashGlance").addEventListener("click", function (e) {
+    if (!e.target.closest("[data-cash-goto]")) return;
+    setTab("loans");
+    setTimeout(function () {
+      var el = $("#cashSection");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 120);
   });
 
   /* ══ 위시리스트 ═══════════════════════════════════════ */
