@@ -1986,11 +1986,13 @@
 
   /* ══ 대출 ═════════════════════════════════════════════ */
   var LOAN_STORE = "daeun-budget-loans-v1";
+  /* v2 — 현대카드 장기카드대출(카드론) 16,000,000원은 실제로 받은 적이 없다고 확인(카드앱의 가능 한도를 잘못 읽음).
+     시드에서도 빼고, 이미 저장된 브라우저에서도 그 항목만 한 번 지웁니다. */
+  var LOAN_PATCH_KEY = "daeun-budget-loans-patch-v2";
+  var LOAN_PATCH_REMOVE = { id: "loan-hyundai-cardloan", name: "현대카드 장기카드대출(카드론)", principal: 16000000 };
   var LOAN_SEED = [
     { id: "loan-shinhan-saehuimang", name: "신한 쏠편한 새희망홀씨", principal: 6000000, rate: 6.52, months: 60, monthly: 130000, paidCount: 0, extraPaid: 0, start: "2026-12-05",
-      memo: "2026-12-05 실행 · 원금균등분할 60개월 · 거치 없음 · 월 약 130,000원" },
-    { id: "loan-hyundai-cardloan", name: "현대카드 장기카드대출(카드론)", principal: 16000000, rate: 0, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
-      memo: "12/5 카드앱 캡처 확인분 · 이율·회차는 카드앱에서 확인해서 수정해 주세요" }
+      memo: "2026-12-05 실행 · 원금균등분할 60개월 · 거치 없음 · 월 약 130,000원" }
   ];
   var stateLoans = [];
   function normLoan(l) {
@@ -2016,6 +2018,21 @@
       stateLoans = LOAN_SEED.map(normLoan);
       saveLoans();
     }
+    /* 실제로 받지 않은 현대카드 카드론(1,600만원) 항목을 한 번만 지웁니다.
+       다른 대출 항목과 다은님이 직접 추가한 항목은 그대로 둡니다. */
+    (function removeHyundaiCardLoan() {
+      var already = false;
+      try { already = localStorage.getItem(LOAN_PATCH_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var before = stateLoans.length;
+      stateLoans = stateLoans.filter(function (l) {
+        if (l.id === LOAN_PATCH_REMOVE.id) return false;
+        var sameName = String(l.name || "").replace(/\s+/g, "") === LOAN_PATCH_REMOVE.name.replace(/\s+/g, "");
+        return !(sameName && l.principal === LOAN_PATCH_REMOVE.principal);
+      });
+      if (stateLoans.length !== before) saveLoans();
+      try { localStorage.setItem(LOAN_PATCH_KEY, "1"); } catch (e) {}
+    })();
   })();
   function saveLoans() {
     try { localStorage.setItem(LOAN_STORE, JSON.stringify({ items: stateLoans })); } catch (e) {}
