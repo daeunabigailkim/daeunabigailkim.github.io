@@ -1853,6 +1853,7 @@
     { id: "nh",      name: "NH올원 LGU+카드(5363)", short: "NH올원 LGU+", emoji: "💜", color: "#8f6ae6", tint: "#f1ecfe" },
     { id: "shinhan", name: "신한카드(833*)",       short: "신한카드",     emoji: "💙", color: "#3f9ada", tint: "#e9f4fd" },
     { id: "account", name: "계좌·현금",            short: "계좌·현금",    emoji: "🏧", color: "#45bd93", tint: "#e7f7f0" },
+    { id: "koreanair", name: "대한항공 030 카드",   short: "대한항공 030", emoji: "✈️", color: "#6f9ad6", tint: "#e9f2fd" },
     { id: "etc",     name: "기타 카드",            short: "기타",        emoji: "💳", color: "#b0a6c8", tint: "#f4f2fa" }
   ];
   var CARDMAP = {};
@@ -1865,8 +1866,9 @@
      나머지는 '미지정'으로 두고 탭에서 직접 골라 붙일 수 있게 합니다. */
   function inferredCardId(e) {
     if (e.company) return "none";
+    if (/대한항공/.test(String(e.memo || ""))) return "koreanair";
     if (e.date >= "2026-11-12" && e.date <= "2026-11-26") return "hyundai";
-    if (e.id.indexOf("s7-") === 0) return e.id === "s7-1201-philosophy" ? "etc" : "hyundai";
+    if (e.id.indexOf("s7-") === 0) return e.id === "s7-1201-philosophy" ? "koreanair" : "hyundai";
     if (e.id.indexOf("s9-") === 0) return "hyundai";
     if (e.id.indexOf("s10-") === 0) return "account";
     return "none";
@@ -1877,7 +1879,7 @@
     if (/네이버\s*현대/.test(c)) return "hyundai";
     if (/신한계좌|계좌|현금/.test(c)) return "account";
     if (/신한카드/.test(c)) return "shinhan";
-    if (/대한항공/.test(c)) return "etc";
+    if (/대한항공/.test(c)) return "koreanair";
     if (c) return "etc";
     return inferredCardId(e);
   }
@@ -1886,6 +1888,7 @@
     if (id === "nh") return "NH올원 LGU+카드(5363)";
     if (id === "shinhan") return "신한카드(833*)";
     if (id === "account") return "계좌·현금";
+    if (id === "koreanair") return "대한항공 030";
     if (id === "etc") return "기타 카드";
     return "";
   }
@@ -2785,7 +2788,7 @@
           '<span class="cbar__meta">이번 주기 ' + t.n + "건" + (t.settled ? " · 정산 " + won(t.settled) + "원 포함" : "") + "</span>" +
         "</div>" +
         '<div class="cbar__amt"><b>' + won(t.sum) + "원</b><small>" +
-          (rule ? rule.label + " " + won(rule.amount) + "원 기준" : (pct ? pct + "%" : "사용액")) + "</small></div>" +
+          (rule ? rule.label + " " + won(rule.amount) : (pct ? pct + "%" : "사용액")) + "</small></div>" +
       "</div>" + cardStatusHTML(id, t) +
     "</div>";
   }
@@ -2793,13 +2796,13 @@
   function renderCards(c) {
     var t = cardTotals();
     var totalN = 0, totalSum = 0;
-    ["hyundai", "nh", "shinhan", "account", "etc", "none"].forEach(function (id) { totalN += t[id].n; totalSum += t[id].sum; });
+    ["hyundai", "nh", "shinhan", "account", "koreanair", "etc", "none"].forEach(function (id) { totalN += t[id].n; totalSum += t[id].sum; });
     $("#cardsCount").textContent = totalN + "건";
     $("#cardsSub").textContent = cycleShort(viewCycle) + " · 정산 받은 결제도 카드 사용액에는 포함";
 
     var html = "";
-    ["nh", "hyundai", "shinhan", "account", "etc"].forEach(function (id) {
-      if (id === "etc" && !t.etc.n) return;
+    ["nh", "hyundai", "shinhan", "account", "koreanair", "etc"].forEach(function (id) {
+      if ((id === "etc" || id === "koreanair") && !t[id].n) return;
       html += cbarHTML(id, t[id]);
     });
 
@@ -2817,7 +2820,7 @@
             '<span class="unassign__amt">' + won(e.amount) + "원</span>" +
             '<select class="unassign__sel" data-assign-card="' + e.id + '" aria-label="' + esc(e.memo || "지출") + ' 결제수단 선택">' +
               '<option value="">미지정</option>' +
-              ["hyundai", "nh", "shinhan", "account"].map(function (gid) {
+              ["hyundai", "nh", "shinhan", "account", "koreanair"].map(function (gid) {
                 return '<option value="' + gid + '">' + CARDMAP[gid].short + "</option>";
               }).join("") +
             "</select></div>";
@@ -2834,7 +2837,7 @@
   function renderCardMini(c) {
     var t = cardTotals();
     var totalN = 0;
-    ["hyundai", "nh", "shinhan", "account", "etc"].forEach(function (id) { totalN += t[id].n; });
+    ["hyundai", "nh", "shinhan", "account", "koreanair", "etc"].forEach(function (id) { totalN += t[id].n; });
     $("#cardMiniSub").textContent = cycleShort(viewCycle) + " · " + totalN + "건";
 
     var html = "";
@@ -2855,7 +2858,7 @@
         '<div class="cbar__top">' +
           '<i class="cbar__icon" style="background:' + g.tint + ";color:" + g.color + '">' + g.emoji + "</i>" +
           '<div class="cbar__body"><span class="cbar__name">' + g.short + "</span>" +
-            '<span class="cbar__meta">' + rule.label + " " + won(rule.amount) + "원 기준</span></div>" +
+            '<span class="cbar__meta">' + rule.label + " " + won(rule.amount) + "원</span></div>" +
           '<div class="cbar__amt"><b>' + won(tt.sum) + "원</b><small>" + pct + "%</small></div>" +
         "</div>" +
         '<div class="cbar__bar"><i style="width:' + Math.min(100, pct).toFixed(1) + "%;background:" + color + '"></i></div>' +
