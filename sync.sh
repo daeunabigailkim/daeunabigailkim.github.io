@@ -6,7 +6,7 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORKSPACE_DIR="$(cd "$REPO_DIR/../.." && pwd)"
 SRC_DIR="$WORKSPACE_DIR/dashboard"
-FILES=(index.html budget.html vocab.html diet.html)
+FILES=(index.html budget.html vocab.html diet.html dogs.html)
 
 for f in "${FILES[@]}"; do
   if [ ! -f "$SRC_DIR/$f" ]; then
@@ -24,10 +24,11 @@ if [ -z "$(git status --porcelain -- "${FILES[@]}")" ]; then
 fi
 
 git add "${FILES[@]}"
-git commit -m "생활 현황판·가계부·영국영어 단어장·식단 기록장 업데이트 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+git commit -m "생활 현황판·가계부·영국영어 단어장·식단 기록장·반려견 케어 노트 업데이트 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
 git push origin main
 echo "푸시 완료 — 1~2분 뒤 https://daeunabigailkim.github.io/ 에 반영됩니다."
 echo "  ✨ 현황판 : https://daeunabigailkim.github.io/index.html"
 echo "  💸 가계부 : https://daeunabigailkim.github.io/budget.html"
 echo "  🇬🇧 단어장 : https://daeunabigailkim.github.io/vocab.html"
 echo "  🥗 식단   : https://daeunabigailkim.github.io/diet.html"
+echo "  🐾 애옹심 : https://daeunabigailkim.github.io/dogs.html"
