@@ -1405,6 +1405,15 @@
     { id: "s14-1205-sujebi",   date: "2026-12-05", amount: 10000, memo: "명동얼큰수제비",     cat: "food" }
   ];
 
+  /* 12/5 저녁 배달 1건 — 네이버 현대카드 (8,500원)
+     12/5 날짜로 이미 들어 있는 내역(카페엠·명동썬약국·명동얼큰수제비)과 겹치지 않아 새 배치 v15로 추가합니다. */
+  var SEED_KEY_NHCARD1205B    = "daeun-budget-seed-v15";
+  var SEED_CARD_NHCARD1205B   = "네이버 현대카드";
+  var SEED_ITEMS_NHCARD1205B  = [
+    /* ── 12/5 (토) ── */
+    { id: "s15-1205-omurice",  date: "2026-12-05", amount: 8500,  memo: "옴므파스타 마포신촌점 (소세지 오므라이스)", cat: "food" }
+  ];
+
   /* 12/1~12/2 회사 선지출(식대) 2건 — 카드 내역에 없는 따로 청구할 건이라
      회사 선지출 목록에만 배치로 추가합니다 (합계 22,000원) */
   var SEED_KEY_COOP2  = "daeun-budget-seed-v8";
@@ -1633,6 +1642,7 @@
       { key: SEED_KEY_NH,   items: SEED_ITEMS_NH, card: SEED_CARD_NH },
       { key: SEED_KEY_ACCT, items: SEED_ITEMS_ACCT, card: SEED_CARD_ACCT },
       { key: SEED_KEY_NHCARD1205, items: SEED_ITEMS_NHCARD1205, card: SEED_CARD_NHCARD1205 },
+      { key: SEED_KEY_NHCARD1205B, items: SEED_ITEMS_NHCARD1205B, card: SEED_CARD_NHCARD1205B },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
