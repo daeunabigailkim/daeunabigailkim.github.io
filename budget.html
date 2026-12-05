@@ -2036,9 +2036,14 @@
 
   /* ══ 보유 현금·통장 ══════════════════════════════════ */
   var CASH_STORE = "daeun-budget-cash-v1";
+  /* v2 — 2026-12-05 카페 알바비 78,500원을 별도 항목으로 더합니다
+     (이미 cash-1만 저장된 브라우저에도 한 번만 병합, 기존 항목 금액은 절대 덮어쓰지 않음) */
+  var CASH_PATCH_KEY = "daeun-budget-cash-patch-v2";
   var CASH_SEED = [
     { id: "cash-1", name: "현재 보유 현금 (카드 상환 후 잔액)", bank: "신한/생활비", amount: 528563,
-      note: "12/6 00:23 기준 · 12/11까지 생활비 외 비상금 분리 권장" }
+      note: "12/6 00:23 기준 · 12/11까지 생활비 외 비상금 분리 권장" },
+    { id: "cash-2", name: "12/5 카페 알바비 (6시간)", bank: "부수입 입금", amount: 78500,
+      note: "2026-12-05 시급 13,500원 · 카페 알바 정산" }
   ];
   var stateCash = [];
   function normCash(a) {
@@ -2060,6 +2065,23 @@
       stateCash = CASH_SEED.map(normCash);
       saveCash();
     }
+    /* 알바비(cash-2) 병합 — 이미 이전 화면을 열어 cash-1만 저장돼 있어도 한 번만 더합니다.
+       같은 id/이름의 항목이 이미 있으면 건너뛰고, 기존 금액은 그대로 둡니다. */
+    (function mergeCashPatch() {
+      var already = false;
+      try { already = localStorage.getItem(CASH_PATCH_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var target = null;
+      CASH_SEED.forEach(function (a) { if (a.id === "cash-2") target = a; });
+      if (!target) return;
+      var norm = function (s) { return String(s || "").replace(/\s+/g, ""); };
+      var has = stateCash.some(function (a) { return a.id === target.id || norm(a.name) === norm(target.name); });
+      if (!has) {
+        stateCash.push(normCash(target));
+        saveCash();
+      }
+      try { localStorage.setItem(CASH_PATCH_KEY, "1"); } catch (e) {}
+    })();
   })();
   function saveCash() {
     try { localStorage.setItem(CASH_STORE, JSON.stringify({ items: stateCash })); } catch (e) {}
