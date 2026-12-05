@@ -1394,6 +1394,17 @@
     { id: "s13-1130-loan2",   date: "2026-11-30", amount: 15986, memo: "대출이자 (J311170041220)",         cat: "sub" }
   ];
 
+  /* 12/5 네이버 현대카드(일시불) 확정 이용내역 3건 — 2026-12-05 카드앱 스크린샷 (합계 17,500원)
+     12/5 날짜로 이미 들어 있는 내역이 없어 중복 없이 새 배치 v14로 추가합니다. */
+  var SEED_KEY_NHCARD1205    = "daeun-budget-seed-v14";
+  var SEED_CARD_NHCARD1205   = "네이버 현대카드";
+  var SEED_ITEMS_NHCARD1205  = [
+    /* ── 12/5 (토) ── */
+    { id: "s14-1205-cafeam",   date: "2026-12-05", amount: 5500,  memo: "카페엠",             cat: "cafe" },
+    { id: "s14-1205-sunpharm", date: "2026-12-05", amount: 2000,  memo: "명동썬약국",         cat: "health" },
+    { id: "s14-1205-sujebi",   date: "2026-12-05", amount: 10000, memo: "명동얼큰수제비",     cat: "food" }
+  ];
+
   /* 12/1~12/2 회사 선지출(식대) 2건 — 카드 내역에 없는 따로 청구할 건이라
      회사 선지출 목록에만 배치로 추가합니다 (합계 22,000원) */
   var SEED_KEY_COOP2  = "daeun-budget-seed-v8";
@@ -1621,6 +1632,7 @@
       { key: SEED_KEY_SHINHAN, items: SEED_ITEMS_SHINHAN, card: SEED_CARD_SHINHAN },
       { key: SEED_KEY_NH,   items: SEED_ITEMS_NH, card: SEED_CARD_NH },
       { key: SEED_KEY_ACCT, items: SEED_ITEMS_ACCT, card: SEED_CARD_ACCT },
+      { key: SEED_KEY_NHCARD1205, items: SEED_ITEMS_NHCARD1205, card: SEED_CARD_NHCARD1205 },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
