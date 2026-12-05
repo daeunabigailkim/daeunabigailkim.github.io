@@ -1989,10 +1989,20 @@
   /* v2 — 현대카드 장기카드대출(카드론) 16,000,000원은 실제로 받은 적이 없다고 확인(카드앱의 가능 한도를 잘못 읽음).
      시드에서도 빼고, 이미 저장된 브라우저에서도 그 항목만 한 번 지웁니다. */
   var LOAN_PATCH_KEY = "daeun-budget-loans-patch-v2";
+  /* v3 — 실제 보유 대출 5건(합계 18,630,491원). 잘못 들어간 카드론을 지우고, 빠진 4건을 한 번만 더합니다. */
+  var LOAN_PATCH3_KEY = "daeun-budget-loans-patch-v3";
   var LOAN_PATCH_REMOVE = { id: "loan-hyundai-cardloan", name: "현대카드 장기카드대출(카드론)", principal: 16000000 };
   var LOAN_SEED = [
     { id: "loan-shinhan-saehuimang", name: "신한 쏠편한 새희망홀씨", principal: 6000000, rate: 6.52, months: 60, monthly: 130000, paidCount: 0, extraPaid: 0, start: "2026-12-05",
-      memo: "2026-12-05 실행 · 원금균등분할 60개월 · 거치 없음 · 월 약 130,000원" }
+      memo: "2026-12-05 실행 · 원금균등분할 60개월 · 거치 없음 · 월 약 130,000원" },
+    { id: "loan-shinhan-existing", name: "신한은행 기존 대출", principal: 4000000, rate: 0, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
+      memo: "이율·상환 방식은 수정에서 입력해 주세요" },
+    { id: "loan-nh", name: "농협 대출", principal: 3000000, rate: 0, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
+      memo: "이율·상환 방식은 수정에서 입력해 주세요" },
+    { id: "loan-kakaobank-minus", name: "카카오뱅크 마이너스통장", principal: 2872566, rate: 0, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
+      memo: "마이너스통장 · 한도·이율은 수정에서 입력해 주세요" },
+    { id: "loan-kbank-minus", name: "케이뱅크 마이너스통장", principal: 2757925, rate: 0, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
+      memo: "마이너스통장 · 한도·이율은 수정에서 입력해 주세요" }
   ];
   var stateLoans = [];
   function normLoan(l) {
@@ -2032,6 +2042,32 @@
       });
       if (stateLoans.length !== before) saveLoans();
       try { localStorage.setItem(LOAN_PATCH_KEY, "1"); } catch (e) {}
+    })();
+    /* 실제 보유 대출 5건으로 정리 — 잘못 들어간 카드론을 지우고, 빠진 4건을 한 번만 더합니다.
+       같은 id·이름·금액의 대출이 이미 있으면 건너뛰고, 다은님이 직접 고친 값은 건드리지 않습니다. */
+    (function syncLoanList() {
+      var already = false;
+      try { already = localStorage.getItem(LOAN_PATCH3_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var changed = false;
+      var before = stateLoans.length;
+      stateLoans = stateLoans.filter(function (l) {
+        if (l.id === LOAN_PATCH_REMOVE.id) return false;
+        var sameName = String(l.name || "").replace(/\s+/g, "") === LOAN_PATCH_REMOVE.name.replace(/\s+/g, "");
+        return !(sameName && l.principal === LOAN_PATCH_REMOVE.principal);
+      });
+      if (stateLoans.length !== before) changed = true;
+      var norm = function (s) { return String(s || "").replace(/\s+/g, ""); };
+      LOAN_SEED.forEach(function (s) {
+        var dup = stateLoans.some(function (l) {
+          return l.id === s.id || norm(l.name) === norm(s.name) || l.principal === s.principal;
+        });
+        if (dup) return;
+        stateLoans.push(normLoan(s));
+        changed = true;
+      });
+      if (changed) saveLoans();
+      try { localStorage.setItem(LOAN_PATCH3_KEY, "1"); } catch (e) {}
     })();
   })();
   function saveLoans() {
