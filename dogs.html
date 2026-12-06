@@ -339,6 +339,28 @@
     letter-spacing:-.01em;
   }
   .diet__v{flex:1;min-width:0;font-weight:700;color:var(--ink-2);line-height:1.45;word-break:keep-all}
+  .diet__kcal{
+    display:inline-block;margin-left:2px;padding:1px 5px;
+    border-radius:7px;font-style:normal;font-size:9.5px;font-weight:800;
+    color:#8f4f10;background:#fff3e2;border:1px solid #f6e2c6;
+    letter-spacing:-.01em;white-space:nowrap;
+  }
+  .diet__sum{
+    margin-top:9px;padding:9px 11px;
+    border-radius:12px;
+    background:linear-gradient(120deg,#fff7ec,#fffdfa);
+    border:1px solid #f8e7d1;
+  }
+  .diet__sumtop{font-size:10px;font-weight:700;color:var(--muted-2);letter-spacing:-.015em}
+  .diet__sumtop b{
+    margin-right:2px;
+    font-size:14px;font-weight:800;color:var(--ink);
+    letter-spacing:-.03em;font-variant-numeric:tabular-nums;
+  }
+  .diet__sumsub{margin-top:2px;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:-.015em}
+  .diet__sumsub b{font-weight:800;color:#8f4f10}
+  .diet__alt{margin-top:3px;font-size:9.5px;font-weight:700;color:var(--muted-2);letter-spacing:-.01em;line-height:1.5;word-break:keep-all}
+  .diet__foot{margin-top:7px;font-size:9px;font-weight:600;color:var(--muted-2);letter-spacing:-.01em;line-height:1.5;word-break:keep-all}
 
   .whist{margin-top:10px}
   .whist__row{
@@ -479,6 +501,8 @@
   .check--wide{grid-column:1/-1}
   .check.is-on{background:#f1faf4;border-color:#c8e9d6;color:#1d6d4c}
   .check.is-on .check__box{background:var(--ok);border-color:var(--ok);color:#fff}
+  .check__amt{font-style:normal;font-weight:800;color:var(--amber-800);font-variant-numeric:tabular-nums}
+  .check.is-on .check__amt{color:#1d6d4c}
   .check small{display:block;font-size:9px;font-weight:700;color:var(--muted-2);letter-spacing:-.01em;margin-top:1px}
   .check.is-on small{color:#5a9b7b}
 
@@ -909,20 +933,37 @@
     {
       id:'aeong', name:'김애옹', emoji:'🐶',
       birth:'2021-03-27', breed:'믹스견', reg:'410097800312376',
-      weight:7.2,
+      weight:6.8, neutered:true,
       badge:{t:'위장 약함', icon:'⚠️', cls:''},
+      kcal:{target:413, food:373, formula:'RER 295 × 1.4 · 중성화 완료 감량·유지',
+            alt:'활동량 많거나 유지(×1.6)로 볼 때는 472 kcal · 저녁 93g'},
+      meals:{morning:'100g', evening:'75g'},
+      dietLine:'그라나타펫 칠면조·토끼 100g · 닥터힐메딕스 D/L 75g · 간식 1~2개',
       diet:[
-        {k:'오전', v:'그라나타펫 습식 100g'},
-        {k:'저녁', v:'닥터힐메딕스 위장관 사료 37g'}
+        {k:'아침', v:'그라나타펫 리블링 말자이트 칠면조 & 토끼 습식 100g', kcal:'약 122 kcal',
+         s:'그라나타펫 칠면조·토끼 100g'},
+        {k:'저녁', v:'닥터힐메딕스 [D/L] 인테스티널 로우펫 75g', kcal:'약 251 kcal',
+         s:'닥터힐메딕스 D/L 75g'},
+        {k:'간식', v:'식스펫 바삭 순닭가슴살 1~2개', kcal:'약 40 kcal',
+         s:'식스펫 순닭가슴살 1~2개'}
       ]
     },
     {
       id:'ongsim', name:'김옹심', emoji:'🐕',
       birth:'2025-03-27', breed:'믹스견', reg:'410100012918024',
-      weight:14.2,
+      weight:14.2, neutered:true,
       badge:{t:'해산물 알러지', icon:'🦐', cls:'badge--rose'},
+      kcal:{target:819, food:779, formula:'RER 512 × 1.6 · 중성화 완료 유지',
+            alt:'성장기 상한(×2.0)으로 볼 때는 1,024 kcal · 하루 269g(아침·저녁 135g)'},
+      meals:{morning:'107g', evening:'107g'},
+      dietLine:'요세라 하이포알러제닉 107g × 2끼 · 간식 1~2개',
       diet:[
-        {k:'하루', v:'요세라 하이포알러제닉 100g + 그라나타펫 가든믹스 35g'}
+        {k:'아침', v:'요세라 스페셜 하이포알러제닉 어덜트 107g', note:'365.7 kcal/100g',
+         s:'요세라 하이포알러제닉 107g'},
+        {k:'저녁', v:'요세라 스페셜 하이포알러제닉 어덜트 107g', note:'365.7 kcal/100g',
+         s:'요세라 하이포알러제닉 107g'},
+        {k:'간식', v:'식스펫 바삭 순닭가슴살 1~2개', kcal:'약 40 kcal',
+         s:'식스펫 순닭가슴살 1~2개'}
       ]
     }
   ];
@@ -1108,30 +1149,45 @@
 
   /* ── 시드 ─────────────────────────────── */
   function seed(){
-    var done = false;
-    try{ done = localStorage.getItem(KEY_SEED) === 'v1'; }catch(e){}
-    if(done) return;
+    var ver = '';
+    try{ ver = localStorage.getItem(KEY_SEED) || ''; }catch(e){}
+    if(ver === 'v2') return;
 
-    var t = todayStr();
-    DOGS.forEach(function(dog){
-      if(!W[dog.id] || !W[dog.id].length){
-        W[dog.id] = [{id:uid(), date:t, kg:dog.weight, memo:'처음 적어 둔 몸무게'}];
+    if(!ver){
+      /* 새 기기: 기본 기록을 처음부터 넣어요 */
+      var t = todayStr();
+      DOGS.forEach(function(dog){
+        if(!W[dog.id] || !W[dog.id].length){
+          W[dog.id] = [{id:uid(), date:t, kg:dog.weight, memo:'처음 적어 둔 몸무게'}];
+        }
+      });
+      if(!C.items.length){
+        C.items = DEFAULT_CARE.map(function(it){
+          return {id:uid(), dog:it.dog, title:it.title,
+                  every:{n:it.every.n, unit:it.every.unit},
+                  last:it.last || '', memo:it.memo || ''};
+        });
       }
-    });
-    if(!C.items.length){
-      C.items = DEFAULT_CARE.map(function(it){
-        return {id:uid(), dog:it.dog, title:it.title,
-                every:{n:it.every.n, unit:it.every.unit},
-                last:it.last || '', memo:it.memo || ''};
-      });
+      if(!S.items.length){
+        S.items = DEFAULT_STOCK.map(function(it){
+          return {id:uid(), name:it.name, emoji:it.emoji, qty:it.qty, memo:it.memo, low:!!it.low};
+        });
+      }
+      saveAll();
+    }else{
+      /* v1 → v2: 이미 쓰던 기기. 케어·용품·체크 기록은 건드리지 않고,
+         애옹의 몸무게 기록에 계산 기준 6.8kg 줄만 빠져 있으면 더해요. */
+      ensureBasisWeight('aeong', 6.8);
     }
-    if(!S.items.length){
-      S.items = DEFAULT_STOCK.map(function(it){
-        return {id:uid(), name:it.name, emoji:it.emoji, qty:it.qty, memo:it.memo, low:!!it.low};
-      });
-    }
-    saveAll();
-    try{ localStorage.setItem(KEY_SEED, 'v1'); }catch(e){}
+    try{ localStorage.setItem(KEY_SEED, 'v2'); }catch(e){}
+  }
+
+  function ensureBasisWeight(dogId, kg){
+    var arr = W[dogId] || (W[dogId] = []);
+    var has = arr.some(function(x){ return Math.abs((parseFloat(x.kg) || 0) - kg) < 0.05; });
+    if(has) return;
+    arr.push({id:uid(), date:todayStr(), kg:kg, memo:'급여량 계산 기준'});
+    save(KEY_W, W);
   }
 
   /* ── 무게 ─────────────────────────────── */
@@ -1247,6 +1303,8 @@
               '<span class="row__v">' + fmtDateDot(dog.birth) + ' <b>(' + a.long + ')</b></span></div>' +
             '<div class="row"><span class="row__k">품종</span>' +
               '<span class="row__v">' + esc(dog.breed) + '</span></div>' +
+            (dog.neutered ? '<div class="row"><span class="row__k">중성화</span>' +
+              '<span class="row__v">완료</span></div>' : '') +
           '</div>' +
 
           '<div class="weight">' +
@@ -1261,11 +1319,20 @@
           '</div>' +
 
           '<div class="diet">' +
-            '<p class="diet__title">하루 식단</p>' +
+            '<p class="diet__title">하루 식단 · ' + fmtKg(dog.weight) + 'kg 기준</p>' +
             dog.diet.map(function(x){
               return '<div class="diet__line"><span class="diet__k">' + esc(x.k) + '</span>' +
-                     '<span class="diet__v">' + esc(x.v) + '</span></div>';
+                     '<span class="diet__v">' + esc(x.v) +
+                       (x.kcal ? ' <em class="diet__kcal">' + esc(x.kcal) + '</em>' : '') +
+                       (x.note ? ' <em class="diet__kcal">' + esc(x.note) + '</em>' : '') +
+                     '</span></div>';
             }).join('') +
+            (dog.kcal ? '<div class="diet__sum">' +
+              '<p class="diet__sumtop"><b>' + fmtNum(dog.kcal.target) + '</b> kcal <span>하루 권장 · ' + esc(dog.kcal.formula) + '</span></p>' +
+              '<p class="diet__sumsub">간식 약 40 kcal 빼면 <b>사료 ' + fmtNum(dog.kcal.food) + ' kcal</b></p>' +
+              (dog.kcal.alt ? '<p class="diet__alt">' + esc(dog.kcal.alt) + '</p>' : '') +
+            '</div>' : '') +
+            '<p class="diet__foot">간식 1개 무게에 따라 하루 합계가 조금 달라질 수 있어요.</p>' +
           '</div>';
 
       if(ws.length){
@@ -1328,15 +1395,18 @@
             '<p class="daycard__name">' + esc(dog.name) +
               ' <span class="badge ' + dog.badge.cls + '" style="font-size:9px;padding:2px 6px">' + dog.badge.icon + ' ' + esc(dog.badge.t) + '</span>' +
             '</p>' +
-            '<p class="daycard__diet">' + esc(dog.diet.map(function(x){ return x.v; }).join(' / ')) + '</p>' +
+            '<p class="daycard__diet">' + esc(dog.dietLine || dog.diet.map(function(x){ return x.s || x.v; }).join(' · ')) +
+              (dog.kcal ? ' · 하루 ' + fmtNum(dog.kcal.target) + 'kcal' : '') + '</p>' +
           '</div>' +
           '<span class="daycard__count' + (n === 5 ? ' is-full' : '') + '" data-dog="' + dog.id + '">' + n + '/5</span>' +
         '</div>' +
         '<div class="checks">' +
           CHECK_DEFS.map(function(c){
+            var amt = (dog.meals && dog.meals[c.k]) ? dog.meals[c.k] : '';
             return '<button class="check' + (c.k === 'walk' ? ' check--wide' : '') + (st[c.k] ? ' is-on' : '') + '" data-act="toggle" data-dog="' + dog.id + '" data-k="' + c.k + '" aria-pressed="' + (st[c.k] ? 'true' : 'false') + '">' +
               '<span class="check__box" aria-hidden="true">✓</span>' +
-              '<span>' + c.icon + ' ' + c.label + '</span>' +
+              '<span>' + c.icon + ' ' + c.label +
+                (amt ? ' <em class="check__amt">' + esc(amt) + '</em>' : '') + '</span>' +
             '</button>';
           }).join('') +
         '</div>' +
