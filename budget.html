@@ -925,6 +925,11 @@
   .loan__stat{flex:1;padding:8px 9px;border-radius:11px;background:#faf8fe;text-align:center}
   .loan__stat span{display:block;font-size:9.2px;font-weight:700;color:var(--muted-2);letter-spacing:-.01em}
   .loan__stat b{display:block;margin-top:2px;font-size:11.5px;font-weight:800;color:#332b4d;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+  .loan__stats--4 .loan__stat{padding:8px 4px}
+  .loan__stats--4 .loan__stat b{font-size:11px}
+  .loan__stat--int{background:#fdf0f4}
+  .loan__stat--int b{color:#c02b58 !important}
+  .loansum__hint{margin-top:7px;font-size:9.4px;font-weight:600;color:var(--muted-2);letter-spacing:-.02em;line-height:1.45}
   .loan__acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
   .loan__btn{padding:8px 10px;border-radius:10px;background:#f5f0ff;color:#5c36c7;font-size:10.8px;font-weight:800;letter-spacing:-.02em;transition:background .16s,transform .14s}
   .loan__btn:active{transform:scale(.96);background:#ece2ff}
@@ -1838,6 +1843,15 @@
     { id: "s15-1205-omurice",  date: "2026-12-05", amount: 8500,  memo: "옴므파스타 마포신촌점 (소세지 오므라이스)", cat: "food" }
   ];
 
+  /* 12/6 애사비 소다 1건 — 네이버 현대카드 (10,000원)
+     12/6 날짜로 이미 들어 있는 내역이 없어 새 배치 v16으로 추가합니다. */
+  var SEED_KEY_NHCARD1206   = "daeun-budget-seed-v16";
+  var SEED_CARD_NHCARD1206  = "네이버 현대카드";
+  var SEED_ITEMS_NHCARD1206 = [
+    /* ── 12/6 (일) ── */
+    { id: "s16-1206-applecidar", date: "2026-12-06", amount: 10000, memo: "애사비 소다", cat: "cafe" }
+  ];
+
   /* 12/1~12/2 회사 선지출(식대) 2건 — 카드 내역에 없는 따로 청구할 건이라
      회사 선지출 목록에만 배치로 추가합니다 (합계 22,000원) */
   var SEED_KEY_COOP2  = "daeun-budget-seed-v8";
@@ -1992,17 +2006,27 @@
   /* v3 — 실제 보유 대출 5건(합계 18,630,491원). 잘못 들어간 카드론을 지우고, 빠진 4건을 한 번만 더합니다. */
   var LOAN_PATCH3_KEY = "daeun-budget-loans-patch-v3";
   var LOAN_PATCH_REMOVE = { id: "loan-hyundai-cardloan", name: "현대카드 장기카드대출(카드론)", principal: 16000000 };
+  /* v4 — 2026-12-06 다은님이 알려준 실제 대출 5건의 금리·상환방식·상환 순위를 시드에 반영합니다.
+     시드와 별개로, 이미 저장된 브라우저에도 아래 일회성 패치로 금리·순위·상환방식을 채웁니다. */
+  var LOAN_RATE_PATCH_KEY = "daeun-budget-loans-rate-patch-v1";
+  var LOAN_RATE_PATCH = {
+    "loan-kakaobank-minus":    { rate: 8.655, priority: 1, way: "마이너스통장" },
+    "loan-kbank-minus":        { rate: 7.5,   priority: 2, way: "마이너스통장", balanceFrom: 2757925, balanceTo: 2737911 },
+    "loan-shinhan-saehuimang": { rate: 6.52,  priority: 3, way: "60개월 원금균등분할" },
+    "loan-shinhan-existing":   { rate: 5.21,  priority: 4, way: "기존 신용대출" },
+    "loan-nh":                 { rate: 4.72,  priority: 5, way: "기존 대출" }
+  };
   var LOAN_SEED = [
-    { id: "loan-shinhan-saehuimang", name: "신한 쏠편한 새희망홀씨", principal: 6000000, rate: 6.52, months: 60, monthly: 130000, paidCount: 0, extraPaid: 0, start: "2026-12-05",
-      memo: "2026-12-05 실행 · 원금균등분할 60개월 · 거치 없음 · 월 약 130,000원" },
-    { id: "loan-shinhan-existing", name: "신한은행 기존 대출", principal: 4000000, rate: 0, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
-      memo: "이율·상환 방식은 수정에서 입력해 주세요" },
-    { id: "loan-nh", name: "농협 대출", principal: 3000000, rate: 0, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
-      memo: "이율·상환 방식은 수정에서 입력해 주세요" },
-    { id: "loan-kakaobank-minus", name: "카카오뱅크 마이너스통장", principal: 2872566, rate: 0, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
-      memo: "마이너스통장 · 한도·이율은 수정에서 입력해 주세요" },
-    { id: "loan-kbank-minus", name: "케이뱅크 마이너스통장", principal: 2757925, rate: 0, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
-      memo: "마이너스통장 · 한도·이율은 수정에서 입력해 주세요" }
+    { id: "loan-kakaobank-minus", name: "카카오뱅크 마이너스통장", principal: 2872566, rate: 8.655, priority: 1, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
+      memo: "마이너스통장 · 1순위 상환" },
+    { id: "loan-kbank-minus", name: "케이뱅크 마이너스통장", principal: 2737911, rate: 7.5, priority: 2, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
+      memo: "마이너스통장 · 2순위 상환" },
+    { id: "loan-shinhan-saehuimang", name: "신한 쏠편한 새희망홀씨", principal: 6000000, rate: 6.52, priority: 3, months: 60, monthly: 130000, paidCount: 0, extraPaid: 0, start: "2026-12-05",
+      memo: "60개월 원금균등분할 · 3순위 상환 · 월 약 130,000원" },
+    { id: "loan-shinhan-existing", name: "신한은행 기존 대출", principal: 4000000, rate: 5.21, priority: 4, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
+      memo: "기존 신용대출 · 4순위 상환" },
+    { id: "loan-nh", name: "농협 대출", principal: 3000000, rate: 4.72, priority: 5, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
+      memo: "기존 대출 · 5순위 상환" }
   ];
   var stateLoans = [];
   function normLoan(l) {
@@ -2011,6 +2035,7 @@
       name: String(l.name || "").slice(0, 40),
       principal: Math.max(0, Math.round(Number(l.principal) || 0)),
       rate: Math.max(0, Number(l.rate) || 0),
+      priority: Math.max(0, Math.round(Number(l.priority) || 0)),
       months: Math.max(0, Math.round(Number(l.months) || 0)),
       monthly: Math.max(0, Math.round(Number(l.monthly) || 0)),
       paidCount: Math.max(0, Math.round(Number(l.paidCount) || 0)),
@@ -2069,6 +2094,40 @@
       if (changed) saveLoans();
       try { localStorage.setItem(LOAN_PATCH3_KEY, "1"); } catch (e) {}
     })();
+    /* 실제 대출 5건의 금리·상환 순위·상환방식 채우기 — 한 번만 실행합니다.
+       · 금리가 비어 있는(0) 항목만 채우고, 이미 다른 값이 들어 있으면 그대로 둡니다.
+       · 상환 순위는 비어 있을 때만, 메모는 기본 안내 문구일 때만 바꿉니다.
+       · 다은님이 직접 고친 금리·메모·지출·현금·위시리스트는 건드리지 않습니다. */
+    (function fillLoanRates() {
+      var already = false;
+      try { already = localStorage.getItem(LOAN_RATE_PATCH_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var norm = function (s) { return String(s || "").replace(/\s+/g, ""); };
+      var byName = {};
+      LOAN_SEED.forEach(function (s) { byName[norm(s.name)] = s.id; });
+      var changed = false;
+      stateLoans.forEach(function (l) {
+        var id = LOAN_RATE_PATCH[l.id] ? l.id : byName[norm(l.name)];
+        var p = id ? LOAN_RATE_PATCH[id] : null;
+        if (!p) return;
+        if (!(l.rate > 0) ) { l.rate = p.rate; changed = true; }
+        if (!(l.priority > 0)) { l.priority = p.priority; changed = true; }
+        /* 잔액 정정 — 예전 시드 금액 그대로이고 상환 기록이 없을 때만 바꿉니다 */
+        if (p.balanceFrom && l.principal === p.balanceFrom && !(l.paidCount > 0) && !(l.extraPaid > 0)) {
+          l.principal = p.balanceTo; changed = true;
+        }
+        var memo = String(l.memo || "").trim();
+        if (!memo || /입력해 주세요/.test(memo)) {
+          l.memo = p.way + " · " + p.priority + "순위 상환";
+          changed = true;
+        } else if (!/순위/.test(memo)) {
+          l.memo = (memo + " · " + p.priority + "순위 상환").slice(0, 120);
+          changed = true;
+        }
+      });
+      if (changed) saveLoans();
+      try { localStorage.setItem(LOAN_RATE_PATCH_KEY, "1"); } catch (e) {}
+    })();
   })();
   function saveLoans() {
     try { localStorage.setItem(LOAN_STORE, JSON.stringify({ items: stateLoans })); } catch (e) {}
@@ -2084,6 +2143,14 @@
       monthsLeft: l.months > 0 ? Math.max(0, l.months - (l.paidCount || 0)) : null
     };
   }
+  /* 월 예상 이자 — 남은 잔액 × 연이율 ÷ 12 (원금균등분할은 매달 원금이 줄어 실제 이자는 조금씩 작아집니다) */
+  function loanMonthlyInterest(l) {
+    var k = loanCalc(l);
+    return k.remaining > 0 && l.rate > 0 ? Math.round(k.remaining * l.rate / 100 / 12) : 0;
+  }
+  function loanTotalInterest() {
+    return stateLoans.reduce(function (s, l) { return s + loanMonthlyInterest(l); }, 0);
+  }
   var loanEditId = null;
   var loanAmountId = null;
 
@@ -2092,11 +2159,15 @@
   /* v2 — 2026-12-05 카페 알바비 78,500원을 별도 항목으로 더합니다
      (이미 cash-1만 저장된 브라우저에도 한 번만 병합, 기존 항목 금액은 절대 덮어쓰지 않음) */
   var CASH_PATCH_KEY = "daeun-budget-cash-patch-v2";
+  /* v3 — 2026-12-06 초1 피아노 시범수업 수업비 20,000원을 부수입 항목으로 한 번만 더합니다 */
+  var CASH_PATCH3_KEY = "daeun-budget-cash-patch-v3";
   var CASH_SEED = [
     { id: "cash-1", name: "현재 보유 현금 (카드 상환 후 잔액)", bank: "신한/생활비", amount: 528563,
       note: "12/6 00:23 기준 · 12/11까지 생활비 외 비상금 분리 권장" },
     { id: "cash-2", name: "12/5 카페 알바비 (6시간)", bank: "부수입 입금", amount: 78500,
-      note: "2026-12-05 시급 13,500원 · 카페 알바 정산" }
+      note: "2026-12-05 시급 13,500원 · 카페 알바 정산" },
+    { id: "cash-3", name: "12/6 초1 피아노 시범수업", bank: "부수입 입금", amount: 20000,
+      note: "2026-12-06 수업비 입금" }
   ];
   var stateCash = [];
   function normCash(a) {
@@ -2134,6 +2205,22 @@
         saveCash();
       }
       try { localStorage.setItem(CASH_PATCH_KEY, "1"); } catch (e) {}
+    })();
+    /* 피아노 시범수업 수업비(cash-3) 병합 — 한 번만 더하고, 기존 항목 금액은 그대로 둡니다. */
+    (function mergeCashPatch3() {
+      var already = false;
+      try { already = localStorage.getItem(CASH_PATCH3_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var target = null;
+      CASH_SEED.forEach(function (a) { if (a.id === "cash-3") target = a; });
+      if (!target) return;
+      var norm = function (s) { return String(s || "").replace(/\s+/g, ""); };
+      var has = stateCash.some(function (a) { return a.id === target.id || norm(a.name) === norm(target.name); });
+      if (!has) {
+        stateCash.push(normCash(target));
+        saveCash();
+      }
+      try { localStorage.setItem(CASH_PATCH3_KEY, "1"); } catch (e) {}
     })();
   })();
   function saveCash() {
@@ -2327,6 +2414,7 @@
       { key: SEED_KEY_ACCT, items: SEED_ITEMS_ACCT, card: SEED_CARD_ACCT },
       { key: SEED_KEY_NHCARD1205, items: SEED_ITEMS_NHCARD1205, card: SEED_CARD_NHCARD1205 },
       { key: SEED_KEY_NHCARD1205B, items: SEED_ITEMS_NHCARD1205B, card: SEED_CARD_NHCARD1205B },
+      { key: SEED_KEY_NHCARD1206, items: SEED_ITEMS_NHCARD1206, card: SEED_CARD_NHCARD1206 },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
@@ -3265,6 +3353,7 @@
     var k = loanCalc(l);
     var rateTxt = l.rate > 0 ? "연 " + l.rate + "%" : "이율 미확인";
     var monthlyTxt = l.monthly > 0 ? "월 약 " + won(l.monthly) + "원" : (k.perMonth ? "월 원금 " + won(k.perMonth) + "원" : "월 상환액 미확인");
+    var intTxt = l.rate > 0 ? won(loanMonthlyInterest(l)) + "원" : "미확인";
     var sub = l.memo || "";
     if (l.months > 0) sub = (sub ? sub + " · " : "") + l.paidCount + "/" + l.months + "회 상환";
     var done = k.remaining <= 0;
@@ -3277,9 +3366,10 @@
       "</div>" +
       '<div class="loan__bal">' + (done ? "다 갚았어요 🎉" : "남은 원금") + '<b>' + won(k.remaining) + '<small>원</small></b></div>' +
       '<div class="loan__gauge' + (done ? " is-done" : "") + '"><i style="width:' + Math.min(100, k.pct).toFixed(1) + '%"></i></div>' +
-      '<div class="loan__stats">' +
+      '<div class="loan__stats loan__stats--4">' +
         '<div class="loan__stat"><span>상환률</span><b>' + Math.round(k.pct) + "%</b></div>" +
         '<div class="loan__stat"><span>갚은 원금</span><b>' + won(k.repaid) + "</b></div>" +
+        '<div class="loan__stat loan__stat--int"><span>월 예상 이자</span><b>' + intTxt + "</b></div>" +
         '<div class="loan__stat"><span>' + (k.monthsLeft === null ? "월 상환" : "남은 회차") + "</span><b>" +
           (k.monthsLeft === null ? (l.monthly > 0 ? won(l.monthly) + "원" : "미확인") : k.monthsLeft + "회") + "</b></div>" +
       "</div>" +
@@ -3305,15 +3395,23 @@
       var k = loanCalc(l);
       remain += k.remaining; principal += l.principal; repaid += k.repaid;
     });
+    /* 상환 순위가 있는 대출을 위로 — 순위가 없으면 뒤에 그대로 둡니다 */
+    var shown = stateLoans.slice().sort(function (a, b) {
+      var pa = a.priority > 0 ? a.priority : 99;
+      var pb = b.priority > 0 ? b.priority : 99;
+      return pa - pb;
+    });
+    var monthInt = loanTotalInterest();
     $("#loansCount").textContent = stateLoans.length + "건";
-    $("#loansSub").textContent = "남은 원금 " + won(remain) + "원 · 전체 상환률 " +
-      (principal > 0 ? Math.round(repaid / principal * 100) : 0) + "%";
+    $("#loansSub").textContent = "남은 원금 " + won(remain) + "원 · 월 예상 이자 " + won(monthInt) + "원";
 
-    var html = stateLoans.map(loanRowHTML).join("");
+    var html = shown.map(loanRowHTML).join("");
     html += '<div class="loansum">' +
       '<div class="loansum__row"><span>대출 잔액 합계</span><b style="color:#c02b58">' + won(remain) + "원</b></div>" +
+      '<div class="loansum__row"><span>월 예상 이자 합계</span><b style="color:#c02b58">' + won(monthInt) + "원</b></div>" +
       '<div class="loansum__row"><span>갚은 원금</span><b>' + won(repaid) + "원</b></div>" +
-      '<div class="loansum__row"><span>원금 합계</span><b>' + won(principal) + "원</b></div></div>";
+      '<div class="loansum__row"><span>원금 합계</span><b>' + won(principal) + "원</b></div>" +
+      '<div class="loansum__hint">월 예상 이자 = 남은 잔액 × 연이율 ÷ 12 · 원금균등분할은 갚을수록 이자가 줄어요</div></div>';
     $("#loanList").innerHTML = html;
 
     if (loanEditId === "new") {
