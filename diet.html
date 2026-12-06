@@ -1514,13 +1514,16 @@
   /* ── 걸음 수 (식단 기록과 분리된 저장소) ── */
   var STEP_KCAL      = 0.035;                    /* 1,000보 ≈ 35 kcal */
   var STEPS_KEY      = 'daily-meal-steps-v1';    /* 날짜별 걸음 수만 따로 보관 */
-  var STEPS_SEED_KEY = 'daily-meal-steps-seed-v1';
+  var STEPS_SEED_KEY = 'daily-meal-steps-seed-v2';
   var STEPS_SEED = {
     '2026-11-29': 12604,
     '2026-11-30': 13859,
     '2026-12-01': 15182,
     '2026-12-02': 8944,
-    '2026-12-03': 4825
+    '2026-12-03': 16738,
+    '2026-12-04': 15505,
+    '2026-12-05': 12440,
+    '2026-12-06': 16269
   };
   var steps = (function(){
     var raw = null;
@@ -1540,6 +1543,8 @@
       /* 이미 적어 둔 날짜는 절대 건드리지 않는다 */
       if(!(d in steps)){ steps[d] = STEPS_SEED[d]; changed = true; }
     });
+    /* 12/03에 예전 시드값(4,825)이 그대로 남아 있으면 최신 값으로 맞춘다 */
+    if(Number(steps['2026-12-03']) === 4825){ steps['2026-12-03'] = STEPS_SEED['2026-12-03']; changed = true; }
     if(changed) saveSteps();
     try{ localStorage.setItem(STEPS_SEED_KEY, 'done'); }catch(e){}
   }
