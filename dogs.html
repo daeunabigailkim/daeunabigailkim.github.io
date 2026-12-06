@@ -935,15 +935,15 @@
       birth:'2021-03-27', breed:'믹스견', reg:'410097800312376',
       weight:6.8, neutered:true,
       badge:{t:'위장 약함', icon:'⚠️', cls:''},
-      kcal:{target:413, food:373, formula:'RER 295 × 1.4 · 중성화 완료 감량·유지',
-            alt:'활동량 많거나 유지(×1.6)로 볼 때는 472 kcal · 저녁 93g'},
-      meals:{morning:'100g', evening:'75g'},
-      dietLine:'그라나타펫 칠면조·토끼 100g · 닥터힐메딕스 D/L 75g · 간식 1~2개',
+      kcal:{target:330, food:290, formula:'점진 증량 중 · 표준 감량 목표 413 kcal',
+            alt:'표준 목표까지는 저녁 75g · 사료 373 kcal'},
+      meals:{morning:'100g', evening:'50g'},
+      dietLine:'그라나타펫 칠면조·토끼 100g · 닥터힐메딕스 D/L 50g · 간식 1~2개',
       diet:[
         {k:'아침', v:'그라나타펫 리블링 말자이트 칠면조 & 토끼 습식 100g', kcal:'약 122 kcal',
          s:'그라나타펫 칠면조·토끼 100g'},
-        {k:'저녁', v:'닥터힐메딕스 [D/L] 인테스티널 로우펫 75g', kcal:'약 251 kcal',
-         s:'닥터힐메딕스 D/L 75g'},
+        {k:'저녁', v:'닥터힐메딕스 [D/L] 인테스티널 로우펫 50g', kcal:'약 168 kcal',
+         s:'닥터힐메딕스 D/L 50g'},
         {k:'간식', v:'식스펫 바삭 순닭가슴살 1~2개', kcal:'약 40 kcal',
          s:'식스펫 순닭가슴살 1~2개'}
       ]
@@ -1328,7 +1328,7 @@
                      '</span></div>';
             }).join('') +
             (dog.kcal ? '<div class="diet__sum">' +
-              '<p class="diet__sumtop"><b>' + fmtNum(dog.kcal.target) + '</b> kcal <span>하루 권장 · ' + esc(dog.kcal.formula) + '</span></p>' +
+              '<p class="diet__sumtop"><b>' + fmtNum(dog.kcal.target) + '</b> kcal <span>하루 합계 · ' + esc(dog.kcal.formula) + '</span></p>' +
               '<p class="diet__sumsub">간식 약 40 kcal 빼면 <b>사료 ' + fmtNum(dog.kcal.food) + ' kcal</b></p>' +
               (dog.kcal.alt ? '<p class="diet__alt">' + esc(dog.kcal.alt) + '</p>' : '') +
             '</div>' : '') +
