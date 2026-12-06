@@ -1853,6 +1853,17 @@
     { id: "s16-1206-lunch",      date: "2026-12-06", amount: 15100, memo: "점심 식사",   cat: "food" }
   ];
 
+  /* 12/6 저녁 안심돈카스 — 네이버 현대카드 14,000원 결제 (회사 청구 11,000원 + 본인 부담 3,000원)
+     · 변동 지출에는 본인 부담 3,000원만, 회사 선지출(미청구) 목록에는 11,000원을 넣습니다.
+     · 12/6 날짜에 이미 있는 내역(애사비 소다·점심 식사)과 겹치지 않아 새 배치 v17로 추가합니다. */
+  var SEED_KEY_NHCARD1206B    = "daeun-budget-seed-v17";
+  var SEED_CARD_NHCARD1206B   = "네이버 현대카드";
+  var SEED_ITEMS_NHCARD1206B  = [
+    /* ── 12/6 (일) ── */
+    { id: "s17-1206-donkatsu",      date: "2026-12-06", amount: 3000,  memo: "안심돈카스 (본인 부담)", cat: "food" },
+    { id: "s17-1206-coop-donkatsu", date: "2026-12-06", amount: 11000, memo: "안심돈카스 (회사 선지출)", cat: "food", company: true }
+  ];
+
   /* 12/1~12/2 회사 선지출(식대) 2건 — 카드 내역에 없는 따로 청구할 건이라
      회사 선지출 목록에만 배치로 추가합니다 (합계 22,000원) */
   var SEED_KEY_COOP2  = "daeun-budget-seed-v8";
@@ -2416,6 +2427,7 @@
       { key: SEED_KEY_NHCARD1205, items: SEED_ITEMS_NHCARD1205, card: SEED_CARD_NHCARD1205 },
       { key: SEED_KEY_NHCARD1205B, items: SEED_ITEMS_NHCARD1205B, card: SEED_CARD_NHCARD1205B },
       { key: SEED_KEY_NHCARD1206, items: SEED_ITEMS_NHCARD1206, card: SEED_CARD_NHCARD1206 },
+      { key: SEED_KEY_NHCARD1206B, items: SEED_ITEMS_NHCARD1206B, card: SEED_CARD_NHCARD1206B },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
