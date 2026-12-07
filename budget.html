@@ -1876,6 +1876,16 @@
     { id: "s18-1207-hospital", date: "2026-12-07", amount: 5600,  memo: "병원비",                    cat: "health" }
   ];
 
+  /* 12/7 컴포트랩 에르고핏 모달골지 나시탑 2개 — 네이버 현대카드 54,940원
+     다은님이 2026-12-07에 직접 알려준 당일 결제 건입니다. (라이트블루·라이트퍼플, 글램95)
+     · 브래지어와 별개 결제라 새 배치 v20로 추가합니다. */
+  var SEED_KEY_NHCARD1207B    = "daeun-budget-seed-v20";
+  var SEED_CARD_NHCARD1207B   = "네이버 현대카드";
+  var SEED_ITEMS_NHCARD1207B  = [
+    /* ── 12/7 (월) ── */
+    { id: "s20-1207-ergofit", date: "2026-12-07", amount: 54940, memo: "컴포트랩 에르고핏 나시탑 2개 (29CM)", cat: "shop" }
+  ];
+
   /* 12/7 컴포트랩 브래지어(29CM) 부분취소 — 72,540원 결제 중 45,761원을 돌려받아 실제 결제 26,779원.
      이미 v18 배치가 깔린 브라우저에는 72,540원이 저장돼 있으므로, 그 값을 한 번만 26,779원으로 고칩니다.
      (다은님이 직접 다른 금액으로 고쳐 둔 경우에는 건드리지 않도록 72,540원일 때만 바꿉니다.) */
@@ -2449,6 +2459,7 @@
       { key: SEED_KEY_NHCARD1206, items: SEED_ITEMS_NHCARD1206, card: SEED_CARD_NHCARD1206 },
       { key: SEED_KEY_NHCARD1206B, items: SEED_ITEMS_NHCARD1206B, card: SEED_CARD_NHCARD1206B },
       { key: SEED_KEY_NHCARD1207, items: SEED_ITEMS_NHCARD1207, card: SEED_CARD_NHCARD1207 },
+      { key: SEED_KEY_NHCARD1207B, items: SEED_ITEMS_NHCARD1207B, card: SEED_CARD_NHCARD1207B },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
