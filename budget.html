@@ -1866,14 +1866,23 @@
 
   /* 12/7 브래지어·병원비 2건 — 네이버 현대카드 (72,540 + 5,600 = 78,140원)
      다은님이 2026-12-07에 직접 알려준 당일 결제 건입니다.
-     12/7 날짜로 이미 들어 있는 내역이 없어 새 배치 v18로 추가합니다. */
+     12/7 날짜로 이미 들어 있는 내역이 없어 새 배치 v18로 추가합니다.
+     · 브래지어는 72,540원 결제 뒤 45,761원이 부분취소되어 실제 결제액이 26,779원입니다 (2026-12-07 확인). */
   var SEED_KEY_NHCARD1207    = "daeun-budget-seed-v18";
   var SEED_CARD_NHCARD1207   = "네이버 현대카드";
   var SEED_ITEMS_NHCARD1207  = [
     /* ── 12/7 (월) ── */
-    { id: "s18-1207-bra",      date: "2026-12-07", amount: 72540, memo: "컴포트랩 브래지어 (29CM)", cat: "shop" },
+    { id: "s18-1207-bra",      date: "2026-12-07", amount: 26779, memo: "컴포트랩 브래지어 (29CM)", cat: "shop" },
     { id: "s18-1207-hospital", date: "2026-12-07", amount: 5600,  memo: "병원비",                    cat: "health" }
   ];
+
+  /* 12/7 컴포트랩 브래지어(29CM) 부분취소 — 72,540원 결제 중 45,761원을 돌려받아 실제 결제 26,779원.
+     이미 v18 배치가 깔린 브라우저에는 72,540원이 저장돼 있으므로, 그 값을 한 번만 26,779원으로 고칩니다.
+     (다은님이 직접 다른 금액으로 고쳐 둔 경우에는 건드리지 않도록 72,540원일 때만 바꿉니다.) */
+  var BRA_PATCH_KEY  = "daeun-budget-seed-v19";
+  var BRA_PATCH_FROM = 72540;
+  var BRA_PATCH_TO   = 26779;
+  var BRA_PATCH_ID   = "s18-1207-bra";
 
   /* 12/1~12/2 회사 선지출(식대) 2건 — 카드 내역에 없는 따로 청구할 건이라
      회사 선지출 목록에만 배치로 추가합니다 (합계 22,000원) */
@@ -2485,6 +2494,18 @@
         if (pm && String(e.memo || "").trim() === pm.from) { e.memo = pm.to; changed = true; }
       });
       try { localStorage.setItem(SETTLE_PATCH2_KEY, "1"); } catch (e) {}
+    })();
+
+    /* 이미 v18 배치(72,540원)가 깔린 브라우저에서 브래지어 결제를 실제 결제액 26,779원으로 한 번만 고칩니다 */
+    (function braPartialCancelPatch() {
+      var already = false;
+      try { already = localStorage.getItem(BRA_PATCH_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      state.expenses.forEach(function (e) {
+        if (e.id !== BRA_PATCH_ID) return;
+        if (e.amount === BRA_PATCH_FROM) { e.amount = BRA_PATCH_TO; changed = true; }
+      });
+      try { localStorage.setItem(BRA_PATCH_KEY, "1"); } catch (e) {}
     })();
 
     /* 고정비 병합 — 같은 이름(또는 같은 id)의 고정비가 이미 있으면 건너뜁니다 */
