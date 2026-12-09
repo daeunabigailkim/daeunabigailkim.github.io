@@ -1959,6 +1959,17 @@
     { id: "s22-1208-coop-coupangeats", date: "2026-12-08", amount: 11000, memo: "쿠팡이츠 (회사 선지출)",     cat: "food", card: "대한항공 030", company: true }
   ];
 
+  /* 12/9 점심 — 이석덕 생면파스타 신촌점 (알리오올리오 파스타 13,000 + 통새우 3,500
+     − 즉시할인 3,000 − 메뉴할인 2,000 = 총 결제 11,500원, 현대 대한항공카드)
+     · 회사 식대 청구분 11,000원 + 본인 부담 500원으로 나눠 넣습니다.
+     · 12/9 날짜에 이미 들어 있는 내역이 없어 새 배치 v24로 추가합니다. */
+  var SEED_KEY_1209   = "daeun-budget-seed-v24";
+  var SEED_ITEMS_1209 = [
+    /* ── 12/9 (수) ── */
+    { id: "s24-1209-pasta",      date: "2026-12-09", amount: 500,   memo: "이석덕 생면파스타 신촌점 (본인 부담)", cat: "food", card: "대한항공 030" },
+    { id: "s24-1209-coop-pasta", date: "2026-12-09", amount: 11000, memo: "이석덕 생면파스타 신촌점 (회사 선지출)", cat: "food", card: "대한항공 030", company: true }
+  ];
+
   /* 12/7 병원비 5,600원 — 금액은 그대로, 가맹점 이름만 '병원비'에서 보완합니다.
      이미 v18이 깔린 브라우저에는 '병원비'로 저장돼 있어 한 번만 바꿔 줍니다. */
   var HOSP_PATCH_KEY  = "daeun-budget-seed-v23";
@@ -2543,6 +2554,7 @@
       { key: SEED_KEY_NHCARD1207B, items: SEED_ITEMS_NHCARD1207B, card: SEED_CARD_NHCARD1207B },
       { key: SEED_KEY_NHCARD1207C, items: SEED_ITEMS_NHCARD1207C, card: SEED_CARD_NHCARD1207C },
       { key: SEED_KEY_NHCARD1208, items: SEED_ITEMS_NHCARD1208 },
+      { key: SEED_KEY_1209, items: SEED_ITEMS_1209 },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
