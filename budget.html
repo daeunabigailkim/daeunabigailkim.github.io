@@ -758,6 +758,25 @@
   .switchrow.is-on .switchrow__text b{color:#8a4b06}
 
   .coophelp{padding:4px 0}
+
+  /* ── 받을 돈(개인 대납) 카드 ─────────── */
+  .coop--mom{
+    background:linear-gradient(122deg,#f7f3ff 0%,#f4efff 48%,#fdf1f8 100%);
+    border-color:#e2d8ff;
+    box-shadow:0 6px 18px rgba(112,86,200,.12);
+  }
+  .coop[hidden]{display:none !important}
+  .coop--mom::after{background:radial-gradient(circle at 35% 35%,rgba(160,132,255,.3),rgba(160,132,255,0) 70%)}
+  .coop--mom .coop__label{color:#6a4bb0}
+  .coop--mom .coop__badge{background:linear-gradient(135deg,#8f6ae6,#b193f2);box-shadow:0 2px 7px rgba(143,106,230,.28)}
+  .coop--mom .coop__num{color:#7d6aa8}
+  .coop--mom .coop__num b{color:#5c3fa0}
+  .coop--mom .coop__meta{color:#9484bd}
+  .coop--mom .cooprow__amt{color:#5c3fa0}
+  .owedrows{margin:10px -15px -12px;border-top:1px solid #e7dcff}
+  .owedrows .cooprow{background:rgba(255,255,255,.55);padding:10px 14px}
+  .owedrows .cooprow:last-child{border-radius:0 0 17px 17px}
+  .owedrows:empty{display:none}
   .coophelp__row{display:flex;gap:9px;padding:11px 15px;border-top:1px solid var(--line);font-size:11.8px;line-height:1.6;color:#5f5878;letter-spacing:-.015em}
   .coophelp__row:first-child{border-top:0}
   .coophelp__row span{flex:none;font-size:13px;line-height:1.45}
@@ -1077,6 +1096,17 @@
       <span class="coop__num"><b id="coopTotal">0</b>원</span>
       <span class="coop__meta" id="coopMeta">탭해서 청구 완료 체크</span>
     </button>
+
+    <!-- ══ 받을 돈(엄마 대납) 카드 — 대기 내역이 있을 때만 표시 ══ -->
+    <div class="coop coop--mom" id="owedBox" hidden>
+      <div class="coop__top">
+        <span class="coop__label"><i>👩</i><span id="owedLabel">받을 돈</span></span>
+        <span class="coop__badge" id="owedBadge">1건</span>
+      </div>
+      <div class="coop__num"><b id="owedTotal">0</b>원</div>
+      <div class="coop__meta" id="owedMeta">받으면 체크하면 완료로 넘어가요</div>
+      <div class="owedrows" id="owedRows"></div>
+    </div>
 
     <!-- ══ 2x2 요약 KPI ══ -->
     <section class="kpis" aria-label="요약">
@@ -1400,6 +1430,13 @@
               </span>
               <span class="switch" aria-hidden="true"><i></i></span>
             </button>
+            <button class="switchrow" id="owedToggle" type="button" role="switch" aria-checked="false" style="margin-top:8px">
+              <span class="switchrow__text">
+                <b>👩 받을 돈 (엄마 대납)</b>
+                <small>켜면 개인 지출 합계에서 빠지고, 위 '받을 돈' 카드에 쌓여요</small>
+              </span>
+              <span class="switch" aria-hidden="true"><i></i></span>
+            </button>
           </div>
           <p class="form__err" id="expErr" hidden>금액을 확인해 주세요.</p>
           <button class="btn" id="expSubmit" type="submit">＋ 지출 기록하기</button>
@@ -1444,6 +1481,7 @@
       </div>
       <div class="card coophelp">
         <div class="coophelp__row"><span>🏢</span><div><b>회사 선지출</b>은 위 <b>회사 청구</b> 목록과 이 배너에만 쌓입니다. 변동 지출 합계와 하루 권장 한도에서는 빠져요.</div></div>
+        <div class="coophelp__row"><span>👩</span><div>엄마처럼 <b>사람에게 받을 돈</b>은 지출 기록에서 <b>👩 받을 돈</b> 토글을 켜면 위 보라색 <b>받을 돈</b> 카드에 쌓이고, 받은 뒤 체크하면 사라집니다.</div></div>
         <div class="coophelp__row"><span>🗓️</span><div>이 가계부의 한 주기는 <b>매월 12일 ~ 다음 달 11일</b>(카드 결제일 기준)이에요. 12일에 리셋되고, 12일 이전에 긁은 건은 이전 주기로 들어가요.</div></div>
         <div class="coophelp__row"><span>💳</span><div><b>내 돈이 먼저 나간 것</b>이라 현금흐름에서는 부담이지만, 돌려받을 돈이라 생활비로 계산하면 내 소비가 더 커 보입니다.</div></div>
         <div class="coophelp__row"><span>✅</span><div>재정신청 후 위 목록에서 <b>청구 완료</b>를 체크하면 미청구 합계에서 빠지고 <b>완료</b>로 표시됩니다.</div></div>
@@ -1873,7 +1911,7 @@
   var SEED_ITEMS_NHCARD1207  = [
     /* ── 12/7 (월) ── */
     { id: "s18-1207-bra",      date: "2026-12-07", amount: 26779, memo: "컴포트랩 브래지어 (29CM)", cat: "shop" },
-    { id: "s18-1207-hospital", date: "2026-12-07", amount: 5600,  memo: "병원비",                    cat: "health" }
+    { id: "s18-1207-hospital", date: "2026-12-07", amount: 5600,  memo: "서울에이스마취통증의학과의원", cat: "health" }
   ];
 
   /* 12/7 컴포트랩 에르고핏 모달골지 나시탑 2개 — 네이버 현대카드 54,940원
@@ -1895,6 +1933,38 @@
     /* ── 12/7 (월) ── */
     { id: "s21-1207-dogtag", date: "2026-12-07", amount: 26000, memo: "강아지 인식표", cat: "dog" }
   ];
+
+  /* 12/6~12/8 카드 내역 — 2026-12-09 카드앱 스크린샷
+     · 12/6 씨유중구명동점 2,200 · 미하무 14,000 (네이버 현대카드) — 12/6 기록에 없어 추가
+     · 12/7 핏펫 40,267 → 엄마한테 받을 돈(대납)이라 개인 변동 지출에서는 빼고 '받을 돈' 카드에 쌓습니다
+       (병원비 5,600원은 v18에 이미 있어 금액은 그대로 두고 가맹점 이름만 보완 — 아래 병원 메모 패치)
+     · 12/8 북촌순두부앤쭈꾸미 24,000 = 회사 선지출 22,000 + 본인 2,000
+       신세계까사 26,910 = 회사 선지출 / 버거킹방배점 3,600 = 본인
+       쿠팡이츠 14,900(대한항공 030) = 회사 선지출 11,000 + 본인 3,900
+     · 29CM 72,540원은 캡처에 '거래취소'로 보이지만 12/7 부분취소(45,761)로 이미 26,779원으로 고친 건이라
+       다은님 확인 전까지 건드리지 않습니다. */
+  var SEED_KEY_NHCARD1208   = "daeun-budget-seed-v22";
+  var SEED_ITEMS_NHCARD1208 = [
+    /* ── 12/6 (일) ── */
+    { id: "s22-1206-cu",           date: "2026-12-06", amount: 2200,  memo: "씨유중구명동점",                 cat: "life", card: "네이버 현대카드" },
+    { id: "s22-1206-mihamu",       date: "2026-12-06", amount: 14000, memo: "미하무",                         cat: "food", card: "네이버 현대카드" },
+    /* ── 12/7 (월) ── */
+    { id: "s22-1207-fitpet",       date: "2026-12-07", amount: 40267, memo: "핏펫 (엄마 대납)",               cat: "dog", card: "네이버 현대카드", owedTo: "엄마" },
+    /* ── 12/8 (화) ── */
+    { id: "s22-1208-bukchon",      date: "2026-12-08", amount: 2000,  memo: "북촌순두부앤쭈꾸미 (본인 부담)", cat: "food", card: "네이버 현대카드" },
+    { id: "s22-1208-coop-bukchon", date: "2026-12-08", amount: 22000, memo: "북촌순두부앤쭈꾸미 (회사 선지출)", cat: "food", card: "네이버 현대카드", company: true },
+    { id: "s22-1208-casa",         date: "2026-12-08", amount: 26910, memo: "신세계까사 (회사 선지출)",      cat: "shop", card: "네이버 현대카드", company: true },
+    { id: "s22-1208-burgerking",   date: "2026-12-08", amount: 3600,  memo: "버거킹방배점",                   cat: "food", card: "네이버 현대카드" },
+    { id: "s22-1208-coupangeats",  date: "2026-12-08", amount: 3900,  memo: "쿠팡이츠 (본인 부담)",           cat: "food", card: "대한항공 030" },
+    { id: "s22-1208-coop-coupangeats", date: "2026-12-08", amount: 11000, memo: "쿠팡이츠 (회사 선지출)",     cat: "food", card: "대한항공 030", company: true }
+  ];
+
+  /* 12/7 병원비 5,600원 — 금액은 그대로, 가맹점 이름만 '병원비'에서 보완합니다.
+     이미 v18이 깔린 브라우저에는 '병원비'로 저장돼 있어 한 번만 바꿔 줍니다. */
+  var HOSP_PATCH_KEY  = "daeun-budget-seed-v23";
+  var HOSP_PATCH_ID   = "s18-1207-hospital";
+  var HOSP_PATCH_FROM = "병원비";
+  var HOSP_PATCH_TO   = "서울에이스마취통증의학과의원";
 
   /* 12/7 컴포트랩 브래지어(29CM) 부분취소 — 72,540원 결제 중 45,761원을 돌려받아 실제 결제 26,779원.
      이미 v18 배치가 깔린 브라우저에는 72,540원이 저장돼 있으므로, 그 값을 한 번만 26,779원으로 고칩니다.
@@ -2432,6 +2502,7 @@
           card: String(e.card || "").slice(0, 24),
           company: !!e.company,
           settled: !!e.settled,
+          owedTo: typeof e.owedTo === "string" ? e.owedTo.slice(0, 20) : "",
           claimed: !!e.claimed,
           check: !!e.check,
           ts: Number(e.ts) || 0
@@ -2471,6 +2542,7 @@
       { key: SEED_KEY_NHCARD1207, items: SEED_ITEMS_NHCARD1207, card: SEED_CARD_NHCARD1207 },
       { key: SEED_KEY_NHCARD1207B, items: SEED_ITEMS_NHCARD1207B, card: SEED_CARD_NHCARD1207B },
       { key: SEED_KEY_NHCARD1207C, items: SEED_ITEMS_NHCARD1207C, card: SEED_CARD_NHCARD1207C },
+      { key: SEED_KEY_NHCARD1208, items: SEED_ITEMS_NHCARD1208 },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
@@ -2482,11 +2554,19 @@
         var exists = state.expenses.some(function (e) { return e.id === s.id; });
         if (exists) return;
         var dup = state.expenses.filter(function (e) { return sameItem(e, s); })[0];
-        if (dup) { dup.id = s.id; if (b.card && !dup.card) dup.card = b.card; changed = true; return; }
+        if (dup) {
+          dup.id = s.id;
+          var dupCard = s.card || b.card;
+          if (dupCard && !dup.card) dup.card = dupCard;
+          if (s.owedTo && !dup.owedTo) dup.owedTo = s.owedTo;
+          changed = true;
+          return;
+        }
         state.expenses.push({
           id: s.id, date: s.date, amount: s.amount, memo: s.memo, cat: CATMAP[s.cat] ? s.cat : "shop",
-          card: b.card || "",
-          company: !!s.company, settled: !!s.settled, claimed: false, check: false, ts: 0
+          card: s.card || b.card || "",
+          company: !!s.company, settled: !!s.settled, owedTo: s.owedTo || "",
+          claimed: false, check: false, ts: 0
         });
         changed = true;
       });
@@ -2528,6 +2608,18 @@
         if (e.amount === BRA_PATCH_FROM) { e.amount = BRA_PATCH_TO; changed = true; }
       });
       try { localStorage.setItem(BRA_PATCH_KEY, "1"); } catch (e) {}
+    })();
+
+    /* 12/7 병원비 메모만 한 번 보완 (금액 5,600원은 그대로) */
+    (function hospitalMemoPatch() {
+      var already = false;
+      try { already = localStorage.getItem(HOSP_PATCH_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      state.expenses.forEach(function (e) {
+        if (e.id !== HOSP_PATCH_ID) return;
+        if (String(e.memo || "").trim() === HOSP_PATCH_FROM) { e.memo = HOSP_PATCH_TO; changed = true; }
+      });
+      try { localStorage.setItem(HOSP_PATCH_KEY, "1"); } catch (e) {}
     })();
 
     /* 고정비 병합 — 같은 이름(또는 같은 id)의 고정비가 이미 있으면 건너뜁니다 */
@@ -2595,7 +2687,7 @@
     var cStart = cycleStartDate(viewCycle);
     var cEnd = cycleEndDate(viewCycle);
     var listAll = state.expenses.filter(function (e) {
-      return !e.company && e.date >= cStart && e.date <= cEnd;
+      return !e.company && !e.owedTo && e.date >= cStart && e.date <= cEnd;
     });
     /* 결제하고 돈을 돌려받은(정산) 건은 합계·카테고리에서 빼고 따로 알립니다 */
     var settled = listAll.filter(function (e) { return e.settled; });
@@ -2610,6 +2702,13 @@
     var coopPendingSum = coopPending.reduce(function (s, e) { return s + e.amount; }, 0);
     var coopCheckSum = coopCheck.reduce(function (s, e) { return s + e.amount; }, 0);
     var coopDoneSum = coopDone.reduce(function (s, e) { return s + e.amount; }, 0);
+
+    /* 받을 돈(개인 대납) — 회사 선지출과 같은 방식으로 개인 지출에서 빼고 따로 집계 */
+    var owedAll = state.expenses.filter(function (e) { return !!e.owedTo; });
+    var owedPending = owedAll.filter(function (e) { return !e.claimed; });
+    var owedDone = owedAll.filter(function (e) { return e.claimed; });
+    var owedPendingSum = owedPending.reduce(function (s, e) { return s + e.amount; }, 0);
+    var owedDoneSum = owedDone.reduce(function (s, e) { return s + e.amount; }, 0);
 
     var left = income - fixed - variable;
     var totalDays = dateDiffDays(cStart, cEnd) + 1;
@@ -2638,6 +2737,11 @@
         all: coopAll, pending: coopPending, checkItems: coopCheck, done: coopDone,
         pendingSum: coopPendingSum, checkSum: coopCheckSum, doneSum: coopDoneSum,
         checkCount: coopCheck.length
+      },
+      owed: {
+        all: owedAll, pending: owedPending, done: owedDone,
+        pendingSum: owedPendingSum, doneSum: owedDoneSum,
+        name: owedPending.length ? owedPending[0].owedTo : (owedAll.length ? owedAll[0].owedTo : "")
       },
       cats: CATS.map(function (c) {
         var sum = list.filter(function (e) { return e.cat === c.id; })
@@ -2740,7 +2844,8 @@
   /* ── 렌더: 흐름 ──────────────────────── */
   function renderFlow(c) {
     $("#flowSub").textContent = cycleShort(viewCycle) + " · 실수령에서 고정비와 변동 지출을 뺀 금액" +
-      (c.coop.all.length ? " (회사 선지출 제외)" : "");
+      (c.coop.all.length || c.owed.all.length ? " (" + (c.coop.all.length ? "회사 선지출" : "") +
+        (c.coop.all.length && c.owed.all.length ? "·" : "") + (c.owed.all.length ? "받을 돈" : "") + " 제외)" : "");
 
     var badge = $("#flowBadge");
     if (c.income > 0) {
@@ -3084,8 +3189,8 @@
   function cardTotals() {
     var cStart = cycleStartDate(viewCycle), cEnd = cycleEndDate(viewCycle);
     var out = {};
-    CARD_GROUPS.forEach(function (g) { out[g.id] = { group: g, sum: 0, n: 0, settled: 0, items: [] }; });
-    out.none = { group: null, sum: 0, n: 0, settled: 0, items: [] };
+    CARD_GROUPS.forEach(function (g) { out[g.id] = { group: g, sum: 0, n: 0, settled: 0, owed: 0, items: [] }; });
+    out.none = { group: null, sum: 0, n: 0, settled: 0, owed: 0, items: [] };
     state.expenses.forEach(function (e) {
       if (e.company) return;
       if (e.date < cStart || e.date > cEnd) return;
@@ -3094,6 +3199,7 @@
       out[gid].sum += e.amount;
       out[gid].n += 1;
       if (e.settled) out[gid].settled += e.amount;
+      if (e.owedTo) out[gid].owed += e.amount;
       out[gid].items.push(e);
     });
     return out;
@@ -3130,7 +3236,8 @@
         '<i class="cbar__icon" style="background:' + g.tint + ";color:" + g.color + '">' + g.emoji + "</i>" +
         '<div class="cbar__body">' +
           '<span class="cbar__name">' + g.name + "</span>" +
-          '<span class="cbar__meta">이번 주기 ' + t.n + "건" + (t.settled ? " · 정산 " + won(t.settled) + "원 포함" : "") + "</span>" +
+          '<span class="cbar__meta">이번 주기 ' + t.n + "건" + (t.settled ? " · 정산 " + won(t.settled) + "원 포함" : "") +
+            (t.owed ? " · 받을 돈 " + won(t.owed) + "원 포함" : "") + "</span>" +
         "</div>" +
         '<div class="cbar__amt"><b>' + won(t.sum) + "원</b><small>" +
           (rule ? rule.label + " " + won(rule.amount) : (pct ? pct + "%" : "사용액")) + "</small></div>" +
@@ -3331,13 +3438,16 @@
   function renderDay(c) {
     var ds = calSelected || calDefaultDate();
     var items = sortedExpenses(state.expenses.filter(function (e) { return !e.company && e.date === ds; }));
-    var sum = items.reduce(function (s, e) { return s + (e.settled ? 0 : e.amount); }, 0);
+    var sum = items.reduce(function (s, e) { return s + (e.settled || e.owedTo ? 0 : e.amount); }, 0);
     var settledSum = items.reduce(function (s, e) { return s + (e.settled ? e.amount : 0); }, 0);
+    var owedSum = items.reduce(function (s, e) { return s + (e.owedTo && !e.settled ? e.amount : 0); }, 0);
 
     $("#dayTitle").textContent = dayLabel(ds) + (ds === todayCache ? " · 오늘" : "");
     $("#dayCount").textContent = items.length + "건";
     $("#daySub").textContent = items.length
-      ? items.length + "건 · " + won(sum) + "원" + (settledSum ? " (정산 " + won(settledSum) + "원 제외)" : "")
+      ? items.length + "건 · " + won(sum) + "원" +
+        (settledSum ? " (정산 " + won(settledSum) + "원 제외)" : "") +
+        (owedSum ? " (받을 돈 " + won(owedSum) + "원 제외)" : "")
       : "이날은 지출이 없어요";
 
     if (!items.length) {
@@ -3349,13 +3459,16 @@
 
     var html = items.map(function (e) {
       var cat = CATMAP[e.cat];
-      var meta = cat.name + (e.card ? " · " + esc(e.card) : (e.settled ? " · 정산 받음" : ""));
+      var meta = cat.name + (e.card ? " · " + esc(e.card) : "") +
+        (e.owedTo ? " · " + esc(e.owedTo) + "에게 받을 돈" : "") +
+        (!e.card && e.settled ? " · 정산 받음" : "");
+      var tag = e.owedTo ? "받을" : (e.settled ? "정산" : "");
       return '<div class="rowx">' +
         '<i class="rowx__icon" style="background:' + cat.tint + '">' + cat.emoji + "</i>" +
         '<div class="rowx__body"><p class="rowx__title">' + esc(e.memo || cat.name) + '</p>' +
           '<p class="rowx__meta">' + meta + "</p></div>" +
-        '<span class="rowx__amt"' + (e.settled ? ' style="color:#0f8a63"' : "") + ">" + won(e.amount) + "원" +
-          (e.settled ? " <small style=\"font-size:9px\">정산</small>" : "") + "</span>" +
+        '<span class="rowx__amt"' + (tag ? ' style="color:' + (e.owedTo ? "#5c3fa0" : "#0f8a63") + '"' : "") + ">" + won(e.amount) + "원" +
+          (tag ? " <small style=\"font-size:9px\">" + tag + "</small>" : "") + "</span>" +
         '<button class="rowx__del" type="button" data-del-exp="' + e.id + '" aria-label="이 지출 지우기">✕</button>' +
       "</div>";
     }).join("");
@@ -3778,6 +3891,43 @@
     $("#coopList").innerHTML = html;
   }
 
+  /* ── 렌더: 받을 돈(개인 대납) ─────────── */
+  function owedRowHTML(e) {
+    var meta = dayLabel(e.date) + (e.card ? " · " + esc(e.card) : "");
+    return '<div class="cooprow' + (e.claimed ? " is-done" : "") + '">' +
+      '<label class="cooprow__tap">' +
+        '<input type="checkbox" data-claim="' + e.id + '"' + (e.claimed ? " checked" : "") +
+          ' aria-label="' + esc(displayName(e)) + ' 받음">' +
+        '<span class="cooprow__box" aria-hidden="true"></span>' +
+        '<span class="cooprow__body">' +
+          '<span class="cooprow__title">' + esc(displayName(e)) + "</span>" +
+          '<span class="cooprow__meta">' + meta + "</span>" +
+        "</span>" +
+      "</label>" +
+      '<span class="cooprow__amt">' + won(e.amount) + "원</span>" +
+      '<button class="rowx__del" type="button" data-del-exp="' + e.id + '" aria-label="이 받을 돈 지우기">✕</button>' +
+    "</div>";
+  }
+
+  function renderOwed(c) {
+    var box = $("#owedBox");
+    if (!box) return;
+    var pending = sortedExpenses(c.owed.pending);
+    if (!pending.length) {
+      box.hidden = true;
+      $("#owedRows").innerHTML = "";
+      return;
+    }
+    box.hidden = false;
+    $("#owedTotal").textContent = won(c.owed.pendingSum);
+    $("#owedBadge").textContent = pending.length + "건";
+    $("#owedLabel").textContent = (c.owed.name || "받을 돈") + " 대납 · 받을 돈";
+    $("#owedMeta").textContent = pending.map(function (e) {
+      return displayName(e) + " " + won(e.amount);
+    }).join(" · ") + " · 받으면 체크";
+    $("#owedRows").innerHTML = pending.map(owedRowHTML).join("");
+  }
+
   /* ── 렌더: 정산 받은 결제 ─────────────── */
   function renderSettle(c) {
     var el = $("#settleNote");
@@ -3796,6 +3946,7 @@
     var c = calc();
     renderHead(c);
     renderCoop(c);
+    renderOwed(c);
     renderFlow(c);
     renderCats(c);
     renderRecent(c);
@@ -3911,16 +4062,35 @@
 
   /* ── 회사 선지출 토글 ────────────────── */
   var companyOn = false;
+  var owedOn = false;
   var coopToggleBtn = $("#coopToggle");
+  var owedToggleBtn = $("#owedToggle");
+  function updateFormMode() {
+    $("#catField").hidden = companyOn;
+    $("#expSubmit").textContent = companyOn ? "＋ 회사 선지출로 기록하기"
+      : (owedOn ? "＋ 받을 돈으로 기록하기" : "＋ 지출 기록하기");
+    $("#expMemo").setAttribute("placeholder",
+      companyOn ? "예) 쿠팡·회사 사무용품을 샀어요"
+      : (owedOn ? "예) 엄마 약값 대신 결제" : "예) 점심 김치찌개"));
+  }
   function setCompany(on) {
     companyOn = on;
+    if (on && owedOn) setOwed(false);
     coopToggleBtn.classList.toggle("is-on", on);
     coopToggleBtn.setAttribute("aria-checked", on ? "true" : "false");
-    $("#catField").hidden = on;
-    $("#expSubmit").textContent = on ? "＋ 회사 선지출로 기록하기" : "＋ 지출 기록하기";
-    $("#expMemo").setAttribute("placeholder", on ? "예) 쿠팡·회사 사무용품을 샀어요" : "예) 점심 김치찌개");
+    updateFormMode();
+  }
+  function setOwed(on) {
+    owedOn = on;
+    if (on && companyOn) setCompany(false);
+    if (owedToggleBtn) {
+      owedToggleBtn.classList.toggle("is-on", on);
+      owedToggleBtn.setAttribute("aria-checked", on ? "true" : "false");
+    }
+    updateFormMode();
   }
   coopToggleBtn.addEventListener("click", function () { setCompany(!companyOn); });
+  if (owedToggleBtn) owedToggleBtn.addEventListener("click", function () { setOwed(!owedOn); });
   setCompany(false);
 
   /* ── 고정비 빠른 선택 ────────────────── */
@@ -3986,6 +4156,7 @@
       cat: pickedCat,
       card: cardStoreLabel(pickedPay),
       company: companyOn,
+      owedTo: owedOn ? "엄마" : "",
       claimed: false,
       ts: Date.now()
     };
@@ -3995,11 +4166,18 @@
     amtEl.value = "";
     memoEl.value = "";
 
+    if (item.owedTo) {
+      toast(won(amount) + "원 받을 돈으로 기록 · 대기 " + won(calc().owed.pendingSum) + "원");
+      render();
+      setTab("list");
+      return;
+    }
+
     if (item.company) {
       var pend = calc().coop;
       toast(won(amount) + "원 회사 선지출로 기록 · 청구 대기 " + won(pend.pendingSum) + "원");
       render();
-      setTab("company");
+      setTab("list");
       return;
     }
 
@@ -4141,11 +4319,11 @@
 
   /* ── 회사 선지출: 배너 이동 · 청구 완료 · 지우기 ── */
   $("#coopBanner").addEventListener("click", function () {
-    setTab("company");
+    setTab("list");
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  $("#coopList").addEventListener("change", function (e) {
+  function claimChange(e) {
     var cb = e.target.closest("[data-claim]");
     if (!cb) return;
     var id = cb.getAttribute("data-claim");
@@ -4155,12 +4333,12 @@
     item.claimed = cb.checked;
     save();
     render();
+    var what = item.company ? "청구" : "받음";
     toast(item.claimed
-      ? displayName(item) + " " + won(item.amount) + "원 청구 완료로 표시했어요"
-      : displayName(item) + " 다시 청구 대기로 돌렸어요");
-  });
-
-  $("#coopList").addEventListener("click", function (e) {
+      ? displayName(item) + " " + won(item.amount) + "원 " + what + " 완료로 표시했어요"
+      : displayName(item) + " 다시 대기로 돌렸어요");
+  }
+  function claimDelete(e) {
     var btn = e.target.closest("[data-del-exp]");
     if (!btn) return;
     var id = btn.getAttribute("data-del-exp");
@@ -4170,11 +4348,17 @@
     var removed = state.expenses.splice(idx, 1)[0];
     save();
     render();
-    toast("회사 선지출 " + won(removed.amount) + "원을 지웠어요", function () {
+    toast((removed.company ? "회사 선지출 " : (removed.owedTo ? "받을 돈 " : "")) + won(removed.amount) + "원을 지웠어요", function () {
       state.expenses.push(removed);
       save();
       render();
     });
+  }
+  ["coopList", "owedRows"].forEach(function (cid) {
+    var box = $("#" + cid);
+    if (!box) return;
+    box.addEventListener("change", claimChange);
+    box.addEventListener("click", claimDelete);
   });
 
   /* ══ 카드: 미지정 결제수단 붙이기 ═════════════════════ */
