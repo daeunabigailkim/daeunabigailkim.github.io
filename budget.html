@@ -1481,7 +1481,7 @@
       </div>
       <div class="card coophelp">
         <div class="coophelp__row"><span>🏢</span><div><b>회사 선지출</b>은 위 <b>회사 청구</b> 목록과 이 배너에만 쌓입니다. 변동 지출 합계와 하루 권장 한도에서는 빠져요.</div></div>
-        <div class="coophelp__row"><span>👩</span><div>엄마처럼 <b>사람에게 받을 돈</b>은 지출 기록에서 <b>👩 받을 돈</b> 토글을 켜면 위 보라색 <b>받을 돈</b> 카드에 쌓이고, 받은 뒤 체크하면 사라집니다.</div></div>
+        <div class="coophelp__row"><span>👩</span><div>엄마처럼 <b>사람에게 받을 돈</b>은 지출 기록에서 <b>👩 받을 돈</b> 토글을 켜면 위 보라색 <b>받을 돈</b> 카드에 쌓이고, 받은 뒤 체크하면 대기에서 빠집니다.</div></div>
         <div class="coophelp__row"><span>🗓️</span><div>이 가계부의 한 주기는 <b>매월 12일 ~ 다음 달 11일</b>(카드 결제일 기준)이에요. 12일에 리셋되고, 12일 이전에 긁은 건은 이전 주기로 들어가요.</div></div>
         <div class="coophelp__row"><span>💳</span><div><b>내 돈이 먼저 나간 것</b>이라 현금흐름에서는 부담이지만, 돌려받을 돈이라 생활비로 계산하면 내 소비가 더 커 보입니다.</div></div>
         <div class="coophelp__row"><span>✅</span><div>재정신청 후 위 목록에서 <b>청구 완료</b>를 체크하면 미청구 합계에서 빠지고 <b>완료</b>로 표시됩니다.</div></div>
@@ -3913,19 +3913,22 @@
     var box = $("#owedBox");
     if (!box) return;
     var pending = sortedExpenses(c.owed.pending);
-    if (!pending.length) {
+    var done = sortedExpenses(c.owed.done);
+    if (!c.owed.all.length) {
       box.hidden = true;
+      box.classList.remove("is-clear");
       $("#owedRows").innerHTML = "";
       return;
     }
     box.hidden = false;
+    box.classList.toggle("is-clear", pending.length === 0);
     $("#owedTotal").textContent = won(c.owed.pendingSum);
-    $("#owedBadge").textContent = pending.length + "건";
+    $("#owedBadge").textContent = pending.length ? pending.length + "건" : "받음 완료";
     $("#owedLabel").textContent = (c.owed.name || "받을 돈") + " 대납 · 받을 돈";
-    $("#owedMeta").textContent = pending.map(function (e) {
-      return displayName(e) + " " + won(e.amount);
-    }).join(" · ") + " · 받으면 체크";
-    $("#owedRows").innerHTML = pending.map(owedRowHTML).join("");
+    $("#owedMeta").textContent = pending.length
+      ? pending.map(function (e) { return displayName(e) + " " + won(e.amount); }).join(" · ") + " · 받으면 체크"
+      : (done.length + "건 " + won(c.owed.doneSum) + "원 받았어요 · 체크를 풀면 다시 대기로 돌아가요");
+    $("#owedRows").innerHTML = pending.concat(done).map(owedRowHTML).join("");
   }
 
   /* ── 렌더: 정산 받은 결제 ─────────────── */
