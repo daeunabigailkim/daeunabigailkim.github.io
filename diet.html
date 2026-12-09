@@ -1099,6 +1099,11 @@
         </div>
       </div>
 
+      <div class="note note--rose" id="dayComment" hidden style="margin-top:11px">
+        <span>📝</span>
+        <div id="dayCommentText"></div>
+      </div>
+
       <div class="steps">
         <div class="steps__head">
           <span class="steps__emoji">👟</span>
@@ -1439,7 +1444,7 @@
 
   /* ── 저장 키 ───────────────────────────── */
   var LS_KEY   = 'daily-meal-log-v1';
-  var SEED_KEY = 'daily-meal-log-seed-v15';
+  var SEED_KEY = 'daily-meal-log-seed-v16';
 
   var MEALS = [
     {k:'breakfast', label:'아침', emoji:'🌅', sub:'첫 끼'},
@@ -1489,6 +1494,7 @@
     raw.v = raw.v || 1;
     raw.entries = raw.entries || {};
     raw.routines = raw.routines || {};
+    raw.comments = raw.comments || {};
     if(!raw.sel) raw.sel = todayStr();
     return raw;
   })();
@@ -1514,7 +1520,7 @@
   /* ── 걸음 수 (식단 기록과 분리된 저장소) ── */
   var STEP_KCAL      = 0.035;                    /* 1,000보 ≈ 35 kcal */
   var STEPS_KEY      = 'daily-meal-steps-v1';    /* 날짜별 걸음 수만 따로 보관 */
-  var STEPS_SEED_KEY = 'daily-meal-steps-seed-v3';
+  var STEPS_SEED_KEY = 'daily-meal-steps-seed-v4';
   var STEPS_SEED = {
     '2026-11-29': 12604,
     '2026-11-30': 13859,
@@ -1524,7 +1530,8 @@
     '2026-12-04': 15505,
     '2026-12-05': 12440,
     '2026-12-06': 16269,
-    '2026-12-08': 12743
+    '2026-12-08': 12743,
+    '2026-12-09': 6999
   };
   var steps = (function(){
     var raw = null;
@@ -1617,8 +1624,18 @@
         lunch:[['해물 순두부 1인분',410,'단백질 약 22g · 나트륨 약 1,200mg'],['솥밥 1인분',380,'단백질 약 7g · 나트륨 약 150mg'],['부추전 2조각',90,'단백질 약 3g · 나트륨 약 400mg'],['콩나물무침',30,'단백질 약 2g · 나트륨 약 300mg']],
         snack:[['버거킹 애플파이 1개',220,'단백질 약 2g · 나트륨 약 200mg'],['귤 1개',40,'1개 약 40kcal · 단백질 약 1g · 나트륨 0mg'],['그릭요거트 120ml + 그래놀라 + 꿀',215,'단백질 약 5g · 나트륨 약 90mg']],
         dinner:[['스트라다 샌드위치',445,'치아바타 1개 · 단백질 약 17g · 나트륨 약 745mg'],['귤 2개',80,'1개 약 40kcal · 단백질 약 1g · 나트륨 0mg'],['디카페인 아메리카노 1잔',10,'블랙 · 나트륨 약 5mg']]
+      } },
+    { date:'2026-12-09', meals:{
+        lunch:[['이석덕 생면파스타 알리오올리오 (통새우 추가)',620,'이석덕 생면파스타 신촌점 · 단백질 약 22g · 나트륨 약 950mg']],
+        snack:[['조정유과 10개',550,'1개 약 55kcal 기준 · 단백질 약 1g · 나트륨 약 60mg'],['귤 2개',80,'1개 약 40kcal · 단백질 약 1g · 나트륨 0mg'],['애사비 파이버 맛 400ml',15,'단백질 0g · 나트륨 약 20mg']],
+        dinner:[['토마토 카오위 (야채·새우볼·궁채)',580,'당면·면 사리 없이 · 단백질 약 35g · 나트륨 약 2,000mg'],['파인애플 환타 4잔',345,'당류 약 82g · 단백질 0g · 나트륨 약 50mg'],['츄러스 1개',280,'단백질 약 4g · 나트륨 약 300mg']]
       } }
   ];
+
+  /* ── 날짜별 한줄 코멘트 ───────────────── */
+  var SEED_COMMENTS = {
+    '2026-12-09': '토마토 베이스·야채·궁채 선택은 좋았어요. 다만 유과 10개·환타 4잔·츄러스로 1,175 kcal — 당류·열량이 크게 넘었어요.'
+  };
 
   function normName(v){
     return String(v==null?'':v).replace(/\s+/g,'').toLowerCase();
@@ -1674,6 +1691,9 @@
         });
       });
     });
+    Object.keys(SEED_COMMENTS).forEach(function(d){
+      if(!state.comments[d]){ state.comments[d] = SEED_COMMENTS[d]; changed = true; }
+    });
     if(changed) save();
     try{ localStorage.setItem(SEED_KEY, 'done'); }catch(e){}
   }
@@ -1725,6 +1745,10 @@
 
     $('#statKcal').textContent = st.total;
     $('#statItems').textContent = st.count;
+
+    var cm = state.comments[date] || '';
+    $('#dayComment').hidden = !cm;
+    $('#dayCommentText').textContent = cm;
 
     var html = MEALS.map(function(m){
       var items = dayOf(date)[m.k];
