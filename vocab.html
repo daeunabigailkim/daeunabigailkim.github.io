@@ -549,6 +549,7 @@
   }
   .tapw:active{background:#f1ebff}
   .tapw.is-hit{background:#efeafe;color:#5f3bc9;box-shadow:inset 0 0 0 1px #ddd0fb}
+  .tapw.is-pop{background:#efeafe;color:#5f3bc9;box-shadow:inset 0 0 0 1px #ddd0fb}
   .tapw.is-range{background:#f4ecff;color:#5a34c4}
   .tapw.is-range.is-range-edge{background:linear-gradient(135deg,#8c62e4,#a98bf0);color:#fff;box-shadow:0 1px 4px rgba(107,71,214,.28)}
   .tapw.is-range-on{background:linear-gradient(135deg,#7b52d9,#a476f0);color:#fff}
@@ -662,6 +663,79 @@
   body.has-player .app{padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))}
   body.has-player .toast{bottom:calc(126px + env(safe-area-inset-bottom,0px))}
 
+  /* ── 단어 뜻 팝업 (문장 속 단어를 탭하면 발음과 함께 뜸) ── */
+  .wordpop{
+    position:fixed;left:0;top:0;z-index:90;
+    width:min(276px, calc(100vw - 20px));
+    padding:11px 12px 10px;
+    border-radius:16px;
+    background:#fff;
+    border:1px solid #e7dcfb;
+    box-shadow:0 14px 34px rgba(44,22,92,.2),0 1px 3px rgba(44,22,92,.1);
+    opacity:0;transform:translateY(4px) scale(.985);
+    transition:opacity .16s,transform .18s var(--ease);
+    pointer-events:none;
+  }
+  .wordpop[hidden]{display:none!important}
+  .wordpop.is-open{opacity:1;transform:none;pointer-events:auto}
+  .wordpop__arrow{
+    position:absolute;left:var(--ax,50%);
+    width:11px;height:11px;margin-left:-5.5px;
+    background:#fff;border:1px solid #e7dcfb;
+    transform:rotate(45deg);
+  }
+  .wordpop[data-arrow="top"] .wordpop__arrow{top:-6px;border-right:0;border-bottom:0}
+  .wordpop[data-arrow="bottom"] .wordpop__arrow{bottom:-6px;border-top:0;border-left:0}
+  .wordpop__head{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+  .wordpop__word{
+    font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
+    font-size:16.5px;font-weight:700;color:var(--ink);
+    letter-spacing:-.015em;line-height:1.25;word-break:break-word;
+  }
+  .wordpop__ipa{
+    font-size:10.5px;font-weight:600;color:var(--muted);
+    letter-spacing:.005em;font-variant-numeric:tabular-nums;
+  }
+  .wordpop__tag{
+    margin-left:auto;flex:none;
+    font-size:9px;font-weight:800;letter-spacing:-.01em;
+    color:#8c62e4;background:#f5f0ff;
+    padding:2px 6px;border-radius:6px;white-space:nowrap;
+  }
+  .wordpop__ko{
+    margin-top:5px;
+    font-size:14px;font-weight:700;color:#3b2a6f;
+    letter-spacing:-.022em;line-height:1.42;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  .wordpop__en{
+    margin-top:4px;
+    font-size:10.6px;font-weight:600;color:#8b86a3;
+    letter-spacing:-.01em;line-height:1.5;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  .wordpop.is-loading .wordpop__ko{color:#8b86a3;font-weight:600}
+  .wordpop.is-loading .wordpop__ko::after{
+    content:"";display:inline-block;width:9px;height:9px;margin-left:5px;
+    border-radius:50%;border:1.6px solid #ddd0fb;border-top-color:#7b52d9;
+    animation:wordpop-spin .7s linear infinite;vertical-align:-1px;
+  }
+  @keyframes wordpop-spin{to{transform:rotate(360deg)}}
+  .wordpop__foot{display:flex;align-items:center;gap:5px;margin-top:8px}
+  .wordpop__btn{
+    display:inline-flex;align-items:center;gap:3px;
+    padding:4.5px 8px;border-radius:9px;
+    font-size:10.3px;font-weight:800;letter-spacing:-.018em;
+    color:#5f3bc9;background:#f5f1ff;border:1px solid #e9e0fc;
+    text-decoration:none;white-space:nowrap;
+    transition:transform .16s var(--ease),background .18s;
+  }
+  .wordpop__btn:active{transform:scale(.95);background:#ede6ff}
+  .wordpop__btn--oxford{color:#2f66c9;background:#eef4ff;border-color:#dbe7ff}
+  @media (prefers-reduced-motion:reduce){
+    .wordpop{transition:none}
+  }
+
   /* ── 데스크톱 ─────────────────────────── */
   @media (min-width:600px){
     body{padding:34px 0 46px}
@@ -727,7 +801,7 @@
           <button class="rate__btn is-on" type="button" data-rate="1" aria-pressed="true"><b>1.0x</b><small>보통</small></button>
         </div>
       </div>
-      <p class="practice__hint">문장 속 <b>단어를 콕</b> 누르면 그 단어만, <b>🔁</b>는 한 문장을 계속, <b>🎯</b>는 시작·끝 단어를 골라 그 구간만 반복해요. <b>🐢</b>는 0.5x로 끊어 읽고, 아래 재생 바에서 속도를 올려 가며 따라 해요.</p>
+      <p class="practice__hint">문장 속 <b>단어를 콕</b> 누르면 <b>한국어 뜻과 영국식 발음</b>이 함께 떠요. <b>🔁</b>는 한 문장을 계속, <b>🎯</b>는 시작·끝 단어를 골라 그 구간만 반복해요. <b>🐢</b>는 0.5x로 끊어 읽고, 아래 재생 바에서 속도를 올려 가며 따라 해요.</p>
     </section>
 
     <!-- ══ 통계 ══ -->
@@ -758,7 +832,7 @@
       <span class="foot__heart">💜</span>
       <b id="footDate">2026-12-01 (화)</b> 기준 · IELTS 2 + 비즈니스 1씩 매일 오후 2시에 새 세트가 맨 위에 추가돼요.<br>
       🔊는 기기의 영국식(en-GB) <b>여성 음성</b>으로 읽고, 음성이 없으면 <b>Oxford ↗</b>에서 BrE 파란 스피커를 눌러 주세요.<br>
-      문장 속 <b>단어를 탭</b>하면 그 단어만, <b>🔁</b>는 문장 반복, <b>🎯</b>는 구간 반복이에요.<br>
+      문장 속 <b>단어를 탭</b>하면 한국어 뜻과 발음이 카드로 뜨고, <b>🔁</b>는 문장 반복, <b>🎯</b>는 구간 반복이에요.<br>
       <b>🐢</b>를 누르면 0.5x 아주 느린 속도로, 쉼표·접속사에서 잠깐 쉬며 끊어 읽어요. 하단 재생 바의 <b>속도 줄</b>에서 듣면서 바로 0.6x·0.8x·1.0x로 올릴 수 있어요.<br>
       암기 체크는 <b>이 브라우저에만</b> 저장되고 다른 기기와는 동기화되지 않아요.
     </p>
@@ -785,6 +859,22 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ══ 단어 뜻 팝업 (문장 속 단어를 탭하면 발음과 함께 뜸) ══ -->
+<div class="wordpop" id="wordpop" role="status" aria-live="polite" data-arrow="top" hidden>
+  <span class="wordpop__arrow" aria-hidden="true"></span>
+  <div class="wordpop__head">
+    <b class="wordpop__word" id="wpWord"></b>
+    <span class="wordpop__ipa" id="wpIpa"></span>
+    <span class="wordpop__tag" id="wpTag"></span>
+  </div>
+  <p class="wordpop__ko" id="wpKo"></p>
+  <p class="wordpop__en" id="wpEn" hidden></p>
+  <div class="wordpop__foot">
+    <button class="wordpop__btn" type="button" id="wpSay">🔊 다시 듣기</button>
+    <a class="wordpop__btn wordpop__btn--oxford" id="wpOxford" href="https://www.oxfordlearnersdictionaries.com/" target="_blank" rel="noopener noreferrer">Oxford ↗</a>
+  </div>
+</div>
 
 <!-- ══════════════════════════════════════════════════════════════════
      VOCAB_SETS — 단어 데이터
@@ -1567,6 +1657,152 @@ window.VOCAB_SETS = [
 ];
 </script>
 
+<!-- ══════════════════════════════════════════════════════════════════
+     WORD_MEANINGS — 문장 속 단어를 탭했을 때 바로 뜨는 한국어 뜻 사전
+     ──────────────────────────────────────────────────────────────────
+     · VOCAB_SETS의 모든 예문·숙어에 나오는 단어(원형·활용형 포함)를 담았어요.
+     · 소문자 철자를 키로 씁니다. 새 세트를 추가하면 그 예문의 새 단어도
+       여기에 한 줄씩 더해 주세요. (없는 단어는 자동 번역으로 넘어가요.)
+     ══════════════════════════════════════════════════════════════════ -->
+<script>
+window.WORD_MEANINGS = {
+    "a":"하나의, 어떤 (관사)",    "about":"~에 대해, 약",    "accent":"억양, 강세",    "accounts":"계좌들 (account의 복수)",
+    "actually":"실제로, 사실은",    "adapt":"적응하다",    "admin":"행정(의), 관리 업무 (administration의 줄임말)",    "adult":"성인, 어른",
+    "after":"~한 뒤에",    "afternoon":"오후",    "against":"~에 맞서, ~에 반대하여",    "age":"나이",
+    "agenda":"안건, 의제",    "ages":"아주 오랜 시간 (take ages = 아주 오래 걸리다)",    "agricultural":"농업의",    "align":"맞추다, 조율하다, 일치시키다",
+    "aligned":"의견이 맞춰진, 정렬된 (align의 과거분사)",    "all":"모두, 전부",    "allocate":"할당하다, 배분하다",    "allocated":"할당했다, 배정했다 (allocate의 과거형)",
+    "almost":"거의",    "alternative":"대안(의), 대체 가능한",    "always":"항상, 늘",    "an":"하나의 (관사)",
+    "and":"그리고, ~와",    "approach":"접근법, 접근(하다)",    "approval":"승인, 결재",    "are":"~인가요? (be동사 의문문)",
+    "argument":"논거, 주장",    "articulate":"또렷하게 표현하다; 조리 있는, 말솜씨 좋은",    "as":"~로서, ~처럼, ~하면서",    "aside":"옆으로, 한쪽에 (brush aside = 대수롭지 않게 넘기다)",
+    "at":"~에, ~에서",    "audience":"청중, 관객",    "authentic":"진짜의, 진정성 있는, 정통의",    "away":"멀리, 떨어져 (straight away = 곧바로)",
+    "b":"B (A에 대응하는 상대)",    "back":"뒤로, 되돌아가다 (step back = 물러나다)",    "bakery":"빵집, 제과점",    "balance":"잔액, 균형",
+    "bank":"은행",    "based":"기반을 둔, 근거한 (be based in = ~에 있다)",    "be":"~이다, ~있다",    "become":"~이 되다",
+    "bed":"침대",    "been":"~이었다, ~해 왔다 (be의 과거분사)",    "before":"~전에, ~하기 전에",    "being":"~하는 것, 존재 (be의 -ing)",
+    "benchmark":"기준(점), 척도; 비교 평가하다",    "benchmarking":"벤치마킹, 비교 평가하기 (benchmark의 -ing)",    "best":"최고의, 가장 좋은",    "between":"~사이에",
+    "bit":"조금, 약간 (a bit = 조금)",    "board":"이사회, 위원회",    "book":"책; 예약하다",    "booking":"예약, 예약하기",
+    "both":"둘 다, 양쪽 모두",    "brightened":"밝아졌다, 환해졌다 (brighten의 과거형)",    "brighton":"브라이턴 (영국 남부 해안 도시)",    "brush":"솔질하다, 털다 (brush aside = 넘기다)",
+    "brushing":"털어내기, 넘기기 (brush의 -ing)",    "budget":"예산, 예산을 짜다",    "built":"쌓아 올린, 지은 (build의 과거분사)",    "busy":"바쁜",
+    "by":"~에 의해, ~까지 (by Friday = 금요일까지)",    "caf":"카페 (café)",    "calmer":"더 차분한 (calm의 비교급)",    "can":"~할 수 있다",
+    "can't":"~할 수 없다 (cannot의 줄임)",    "cash-flow":"현금 흐름, 자금 흐름",    "catch-up":"짧게 만나 이야기하기, 따라잡기",    "change":"변화, 바뀜",
+    "chaotic":"정신없는, 혼란스러운",    "charge":"청구하다, 요금을 매기다",    "chores":"집안일, 잡일 (chore의 복수)",    "chose":"선택했다, 골랐다 (choose의 과거형)",
+    "clarify":"명확히 하다, 분명히 설명하다",    "clarifying":"명확히 설명하기 (clarify의 -ing)",    "coat":"코트, 외투",    "coherent":"일관성 있는, 조리 있는",
+    "come":"오다, ~하게 되다 (come through = 들어오다)",    "comes":"온다 (come의 3인칭 단수)",    "company":"회사",    "completely":"완전히, 전혀",
+    "complex":"복잡한",    "composes":"작곡한다, 구성한다 (compose의 3인칭 단수)",    "compromise":"타협(하다), 양보하다; (품질 등을) 해치다",    "consciously":"의식적으로, 자각하며",
+    "consolidate":"통합하다, 하나로 모으다; 입지를 다지다",    "conversations":"대화들 (conversation의 복수)",    "copy":"따라 하다, 베끼다",    "corners":"모서리들 (cut corners = 대충 하다)",
+    "could":"~할 수 있었다, ~해 주시겠어요 (can의 과거·공손형)",    "credit":"인정, 칭찬; 신용 (give oneself credit = 스스로를 인정하다)",    "cultivate":"기르다, 가꾸다",    "cup":"컵, 한 잔",
+    "cuppa":"차 한 잔 (영국식 구어, cup of tea의 줄임말)",    "current":"현재의",    "customer":"고객",    "customers":"고객들 (customer의 복수)",
+    "cut":"자르다, 줄이다 (cut corners = 대충 하다)",    "cutting":"자르는, 줄이는 (cut의 -ing)",    "data":"데이터, 자료",    "daunting":"막막한, 벅찬",
+    "days":"날들 (day의 복수)",    "deadline":"마감(일), 기한",    "decision":"결정",    "definitely":"확실히, 분명히, 반드시",
+    "delay":"지연(시키다), 미루다",    "delays":"지연들 (delay의 복수)",    "delegate":"위임하다, 맡기다",    "despite":"~에도 불구하고",
+    "detail":"세부 사항, 세부 내용",    "difference":"차이, 차이점",    "dinner":"저녁 식사",    "dips":"하락, 곤두박질 (dip의 복수)",
+    "do":"하다",    "does":"한다 (do의 3인칭 단수)",    "doesn't":"~하지 않는다 (does not의 줄임)",    "doing":"하는 것 (do의 -ing)",
+    "don't":"~하지 않는다 (do not의 줄임)",    "down":"아래로, 내려 (dress down = 편하게 입다)",    "dress":"옷을 입다 (dress up = 격식 있게 입다)",    "drives":"몰아가다, ~하게 만들다 (drive someone mad = 미치게 하다)",
+    "drop":"(이메일 등을) 보내다, 떨어뜨리다",    "during":"~동안",    "each":"각각의, 각",    "early":"일찍, 이른",
+    "easy":"쉬운",    "economy":"경제",    "effortlessly":"힘들이지 않고, 거뜬히",    "else":"다른, 그 밖에 (someone else = 다른 사람)",
+    "email":"이메일",    "embrace":"받아들이다, 포용하다, 끌어안다",    "emergency":"비상(의), 긴급(의)",    "energy":"에너지, 기력, 체력",
+    "enter":"들어가다, 진출하다",    "escalate":"(문제·요청을) 상급자에게 올리다, 커지다",    "escalates":"커진다 (escalate의 3인칭 단수)",    "especially":"특히, 각별히",
+    "even":"심지어, ~조차",    "evening":"저녁",    "event":"행사, 이벤트",    "every":"모든, 매",
+    "everyday":"일상의, 매일의",    "everyone":"모두, 모든 사람",    "everything":"모든 것, 전부",    "excuse":"변명, 핑계",
+    "existing":"기존의, 현재의",    "expenses":"지출, 비용 (expense의 복수)",    "experience":"경험, 경력",    "explaining":"설명하기 (explain의 -ing)",
+    "explains":"설명한다 (explain의 3인칭 단수)",    "explanation":"설명, 해명",    "factors":"요인들 (factor의 복수)",    "far":"멀리, 훨씬 (so far = 지금까지)",
+    "feel":"느끼다",    "feels":"느껴진다 (feel의 3인칭 단수)",    "few":"몇 개의, 약간의",    "fighting":"맞서 싸우기 (fight의 -ing)",
+    "figures":"수치, 숫자들 (figure의 복수)",    "final":"최종의, 마지막의",    "finally":"마침내, 드디어",    "finance":"재무, 재정",
+    "finding":"찾는 것, 발견 (find의 -ing)",    "finish":"끝내다, 마치다",    "first":"첫째의, 맨 먼저 (first thing = 제일 먼저)",    "focus":"집중(력), 초점",
+    "for":"~을 위해, ~동안",    "found":"찾았다, 발견했다 (find의 과거형)",    "french":"프랑스의",    "friday":"금요일",
+    "friend":"친구",    "friendships":"우정들 (friendship의 복수)",    "from":"~로부터, ~에서",    "fund":"기금, 자금",
+    "gave":"주었다 (give의 과거형)",    "genuine":"진심 어린, 진짜의",    "get":"얻다, ~하게 되다 (get completely = 완전히 ~되다)",    "give":"주다",
+    "go":"가다 (go to plan = 계획대로 되다)",    "gold":"금, 최고의 (gold standard = 최고 기준)",    "good":"좋은",    "got":"얻었다, ~해야 한다 (get의 과거형)",
+    "growing":"커지는, 늘어나는 (grow의 -ing)",    "guidelines":"지침, 가이드라인",    "had":"가졌다, ~했다 (have의 과거형)",    "hadn't":"~하지 않았다 (had not의 줄임)",
+    "happen":"일어나다, 생기다",    "has":"가진다, ~했다 (have의 3인칭 단수)",    "have":"가지다, ~했다",    "having":"가지는 것, ~을 가지고 (have의 -ing)",
+    "he":"그는",    "hear":"듣다",    "help":"돕다, 도움이 되다",    "helped":"도왔다 (help의 과거형)",
+    "helps":"돕는다 (help의 3인칭 단수)",    "her":"그녀를, 그녀의",    "high":"높은 (high street = 번화가)",    "him":"그를, 그에게",
+    "hint":"힌트, 암시, 귀띔",    "hold":"쥐다, 유지하다 (hold onto = 계속 맡다)",    "holidays":"휴일, 연휴 (holiday의 복수)",    "honest":"솔직한, 정직한",
+    "honestly":"솔직히, 정말로",    "hop":"가볍게 뛰어오르다, (차에) 올라타다 (hop on = 올라타다)",    "hoping":"바라는, 기대하는 (hope의 -ing)",    "hours":"시간들 (hour의 복수)",
+    "how":"어떻게, 얼마나",    "hq":"본부 (headquarters의 줄임)",    "i":"나는",    "i'd":"I would / I had의 줄임 (~할 텐데, ~했다)",
+    "i'll":"I will의 줄임 (~할게)",    "i'm":"I am의 줄임 (~이에요, ~중이에요)",    "i've":"I have의 줄임 (~해 왔어)",    "ideas":"아이디어들, 생각들 (idea의 복수)",
+    "if":"만약 ~라면, ~인지",    "immerse":"(활동·환경에) 푹 빠지다, 몰입하다",    "immersed":"빠져든, 몰입한 (immerse의 과거분사)",    "immersing":"빠져드는 것 (immerse의 -ing)",
+    "impact":"영향, 충격",    "imperfections":"불완전함, 작은 흠 (imperfection의 복수)",    "improve":"향상시키다, 개선하다",    "in":"~안에, ~에서",
+    "inevitable":"피할 수 없는, 불가피한",    "instruments":"악기들, 도구들 (instrument의 복수)",    "into":"~안으로 (put things into perspective = 객관적으로 보다)",    "ireland":"아일랜드",
+    "is":"~이다, ~있다",    "issue":"문제, 사안",    "it":"그것",    "it's":"It is의 줄임 (~이에요)",
+    "journaling":"일기 쓰기, 저널링",    "joys":"기쁨, 소소한 즐거움 (joy의 복수)",    "just":"그냥, 단지, 바로",    "kids":"아이들 (kid의 복수)",
+    "knack":"재주, 요령, 타고난 솜씨",    "know":"알다, 알고 있다",    "last":"마지막의, 지난 (last minute = 막판)",    "late":"늦은, 늦게 (run late = 늦다)",
+    "lately":"최근에, 요즘",    "laughter":"웃음(소리)",    "launch":"출시, 착수(하다)",    "lead":"총괄, 책임자; 이끌다",
+    "leaders":"리더들, 지도자들 (leader의 복수)",    "learn":"배우다",    "learning":"배우기, 학습 (learn의 -ing)",    "learnt":"배웠다 (learn의 영국식 과거형)",
+    "leave":"떠나다, 남겨 두다 (leave things = 일을 미루다)",    "let's":"~하자 (let us의 줄임)",    "level":"수준, 정도",    "leverage":"활용하다; 영향력, 협상력",
+    "leveraged":"활용했다 (leverage의 과거형)",    "life":"삶, 생활",    "light":"가벼운; 빛, 불빛",    "lighter":"더 가벼운 (light의 비교급)",
+    "lighting":"조명, 불빛",    "like":"좋아하다, ~처럼",    "list":"목록, 명단",    "little":"작은, 조금 (little joy = 소소한 즐거움)",
+    "living":"사는 것, 생활 (live의 -ing)",    "local":"지역의, 현지의",    "long":"긴, 오래 (long hours = 장시간)",    "look":"보다, 바라보다 (look at = 바라보다)",
+    "looked":"봤다 (look의 과거형)",    "love":"정말 좋아하다, 사랑하다",    "lovely":"사랑스러운, 예쁜, 멋진",    "mad":"미친, 화난 (drive someone mad = 미치게 하다)",
+    "made":"만들었다 (make의 과거형)",    "make":"만들다, ~하게 하다 (make sure = 확인하다)",    "makes":"만든다 (make의 3인칭 단수)",    "market":"시장",
+    "markets":"시장들 (market의 복수)",    "matters":"중요하다 (matter의 3인칭 단수)",    "me":"나를, 나에게",    "media":"미디어 (social media = SNS)",
+    "meeting":"회의, 만남",    "merging":"합치기, 통합 (merge의 -ing)",    "message":"메시지, 문자",    "minute":"분; 잠깐 (the last minute = 막판)",
+    "minutes":"분들 (minute의 복수)",    "miss":"놓치다, 그리워하다",    "mitigate":"(피해·위험을) 완화하다, 줄이다",    "mitigates":"완화한다 (mitigate의 3인칭 단수)",
+    "mitigating":"완화하는 (mitigate의 -ing)",    "month's":"이번 달의 (month의 소유격)",    "monthly":"매달의, 월간의",    "months":"달들 (month의 복수)",
+    "more":"더, 더 많은",    "morning":"아침",    "most":"가장, 대부분의",    "much":"많이, 훨씬",
+    "mundane":"일상적인, 평범한, 다소 단조로운",    "musician":"음악가",    "must":"~해야 한다, ~임이 틀림없다",    "my":"나의",
+    "myself":"나 자신",    "near":"가까이에, 근처에",    "need":"필요하다, 필요",    "negotiation":"협상, 교섭",
+    "network":"네트워크, 인맥",    "new":"새로운",    "next":"다음의, 옆의",    "night":"밤",
+    "no":"아닌, 없는, 아니요",    "not":"~아니다, ~하지 않다",    "now":"지금, 이제",    "nuance":"미묘한 차이, 뉘앙스",
+    "of":"~의, ~에 대한",    "off":"떨어져, 벗어나 (send off = 보내다, tick off = 체크해 지우다)",    "on":"~위에, ~에 대하여 (put on = 틀다)",    "once":"일단 ~하면, 한 번",
+    "one":"하나, 사람",    "one's":"~의 것 (소유격)",    "ones":"것들, 사람들 (one의 복수)",    "oneself":"자기 자신",
+    "onto":"~위로, ~에 붙잡고 (hold onto)",    "or":"또는, 아니면",    "other":"다른, 그 밖의",    "others":"다른 사람들, 다른 것들",
+    "our":"우리의",    "out":"밖으로, 끝까지 (sort out = 정리하다)",    "over":"~너머, ~하면서 (over a cuppa = 차를 마시며)",    "overcomplicating":"너무 복잡하게 만드는 (overcomplicate의 -ing)",
+    "overthink":"꼬여서 너무 많이 생각하다",    "pace":"속도, 걸음",    "packed":"빡빡한, 꽉 찬",    "pastries":"페이스트리, 빵 (pastry의 복수)",
+    "patience":"인내, 참을성",    "people":"사람들",    "perfectly":"완벽하게, 아주",    "person":"사람",
+    "perspective":"관점, 시각, 균형 감각",    "pick":"고르다, 집다 (pick up = 익히다)",    "piece":"곡, 작품; 조각",    "pitch":"(사업·아이디어를) 제안하다, 발표하다",
+    "plan":"계획, 계획하다",    "plausible":"그럴듯한, 타당해 보이는",    "plays":"연주한다, 논다 (play의 3인칭 단수)",    "pleasing":"기쁘게 하는, 비위를 맞추는 (please의 -ing)",
+    "podcast":"팟캐스트",    "position":"입지, 위치, 자리",    "practical":"현실적인, 실용적인",    "predominantly":"주로, 대개",
+    "prices":"가격들 (price의 복수)",    "priorities":"우선순위들 (priority의 복수)",    "prioritise":"우선순위를 정하다, 우선시하다",    "process":"절차, 과정",
+    "productive":"생산적인, 알찬",    "professionals":"전문직 종사자들 (professional의 복수)",    "properly":"제대로, 알맞게",    "put":"두다, 놓다 (put on = 틀다, 입다)",
+    "quality":"품질, 질",    "quarter":"분기(3개월), 4분의 1",    "quarter's":"분기의 (quarter의 소유격)",    "quick":"빠른, 잠깐의",
+    "quickly":"빨리, 재빨리",    "quite":"꽤, 상당히, 아주",    "rainy":"비 오는",    "rates":"단가, 요율 (rate의 복수)",
+    "rather":"오히려, 차라리 (~보다는)",    "reach":"도달하다, 닿다",    "reached":"도달했다, 찾았다 (reach의 과거형)",    "reading":"읽기, 독서 (read의 -ing)",
+    "ready":"준비된 (keep ready = 준비해 두다)",    "realise":"깨닫다, 알아차리다",    "really":"정말, 진짜로",    "receipts":"영수증들 (receipt의 복수)",
+    "reconcile":"(장부·수치를) 대조·정산하다, 조화시키다",    "refreshing":"신선한, 상쾌한",    "refund":"환불(금)",    "region's":"지역의 (region의 소유격)",
+    "rehearsed":"미리 연습한, 외운 (rehearse의 과거분사)",    "remaining":"남은, 남아 있는 (remain의 -ing)",    "remarkably":"놀랍게도, 유난히",    "report":"보고서, 보고(하다)",
+    "reporting":"보고 (report의 -ing)",    "request":"요청, 요청하다",    "resilient":"회복력 있는, 금세 다시 일어서는",    "reviews":"리뷰, 검토 (review의 복수)",
+    "right":"바로, 맞는 (right now = 지금 당장)",    "rise":"오르다, 상승",    "risk":"위험, 리스크",    "room":"방, 공간",
+    "rough":"대략적인, 거친",    "routine":"루틴, 일과, 정해진 순서",    "routines":"일상들, 루틴들 (routine의 복수)",    "runs":"걸리다, 달리다 (runs late = 늦다)",
+    "s":"'s (소유격·is의 줄임)",    "salary":"급여, 연봉",    "satisfaction":"만족(도)",    "saves":"아껴 준다, 절약해 준다 (save의 3인칭 단수)",
+    "schedule":"일정, 일정표",    "schedules":"일정들 (schedule의 복수)",    "self-care":"자기 돌봄, 자기 관리",    "send":"보내다",
+    "sense":"의미, 감각 (make sense = 이해가 되다)",    "sensible":"합리적인, 분별 있는",    "set":"두다, 정하다 (setting = 두는 것)",    "setting":"두는 것, 설정 (set의 -ing)",
+    "several":"여러 개의",    "she":"그녀는",    "she's":"She is / She has의 줄임 (그녀는 ~이다)",    "shift":"근무(조), 교대",
+    "shortage":"부족, 품귀",    "simply":"간단히, 그저",    "situation":"상황, 형편",    "sleep":"잠, 자다",
+    "slower":"더 느린 (slow의 비교급)",    "small":"작은, 소소한",    "snack":"간식",    "so":"그래서, 그렇게, 너무",
+    "social":"사회의, 소셜 (social media = SNS)",    "some":"어떤, 몇몇",    "someone":"누군가",    "something":"무언가, 어떤 것",
+    "sort":"정리하다 (sort out = 해결하다); 종류",    "sound":"들리다; 소리",    "sounding":"들리는, ~하게 들리는 (sound의 -ing)",    "sounds":"들린다 (sound의 3인칭 단수)",
+    "speak":"말하다, 이야기하다",    "spend":"쓰다, 소비하다, 보내다",    "spontaneous":"즉흥적인, 자발적인",    "spreadsheet":"스프레드시트, 표 계산 파일",
+    "standard":"기준, 표준",    "start":"시작하다, 시작",    "started":"시작했다 (start의 과거형)",    "statement":"명세서, 거래내역서; 진술",
+    "station":"역, 정류장",    "stay":"머물다, 유지하다",    "step":"한 발짝, 단계 (step back = 물러나다)",    "steps":"단계들, 조치들 (step의 복수)",
+    "stop":"멈추다, 그만두다",    "stopped":"멈췄다 (stop의 과거형)",    "straight":"곧바로, 똑바로 (straight away = 즉시)",    "strategy":"전략",
+    "streamline":"간소화하다, 효율화하다",    "street":"거리, 길 (high street = 번화가)",    "stress":"스트레스, 압박",    "subtle":"미묘한, 은은한, 섬세한",
+    "such":"그러한, 그런",    "summary":"요약",    "support":"고객지원, 지원(하다)",    "sure":"확실한 (make sure = 확인하다)",
+    "surprisingly":"의외로, 놀랍게도",    "sustain":"유지하다, 지속하다, 지탱하다",    "tackle":"(일·문제를) 처리하다, 맞서다",    "takes":"걸린다, 가져간다 (take의 3인칭 단수)",
+    "taking":"가져가는 것 (take의 -ing)",    "talking":"이야기하기 (talk의 -ing)",    "tasks":"업무들, 일들 (task의 복수)",    "tea":"차",
+    "team":"팀",    "teams":"팀들 (team의 복수)",    "tendency":"경향, 성향, 버릇",    "tends":"~하는 편이다 (tend의 3인칭 단수)",
+    "text":"문자, 텍스트",    "than":"~보다",    "thanks":"고마워, 감사",    "that":"저것, ~라는 것, ~한",
+    "the":"그 (정관사)",    "their":"그들의",    "there's":"There is의 줄임 (~이 있어요)",    "these":"이것들",
+    "they":"그들은",    "they're":"They are의 줄임 (그들은 ~이다)",    "thing":"것, 일",    "things":"것들, 일들",
+    "this":"이것, 이",    "through":"~을 통해, ~동안",    "thursday":"목요일",    "tick":"체크표시하다 (tick off = 체크해 지우다)",
+    "tight":"빡빡한, 빠듯한",    "time":"시간, 때",    "timeline":"일정표, 시간 계획",    "to":"~으로, ~하기 위해",
+    "today":"오늘",    "tool":"도구",    "total":"완전한, 전체의 (make total sense = 완전히 이해되다)",    "tough":"힘든, 어려운",
+    "train":"기차",    "travel":"여행하다, 이동하다",    "trench":"트렌치 (trench coat = 트렌치코트)",    "try":"해 보다, 노력하다",
+    "trying":"노력하는, 해 보는 (try의 -ing)",    "tuesday":"화요일",    "twenty":"스물, 20",    "two":"둘, 2",
+    "uk":"영국 (United Kingdom)",    "unexpected":"예상치 못한, 뜻밖의",    "until":"~까지, ~할 때까지",    "unwind":"긴장을 풀다, 편히 쉬다",
+    "up":"위로, 올라 (brighten up = 밝아지다, dress up = 격식 있게 입다)",    "urgent":"급한, 시급한",    "us":"우리를, 우리에게",    "use":"사용하다, 쓰다",
+    "usually":"보통, 대개",    "venue":"장소, 행사장",    "versatile":"다재다능한, 다용도의",    "walk":"걷다, 산책(하다)",
+    "want":"원하다, ~하고 싶다",    "warm":"따뜻한",    "was":"~이었다 (be의 과거형)",    "way":"방식, 방법, 길",
+    "we":"우리는",    "we're":"We are의 줄임 (우리는 ~이다)",    "we've":"We have의 줄임 (우리는 ~해 왔다)",    "week":"주, 한 주",
+    "weekdays":"평일들 (weekday의 복수)",    "weekend":"주말",    "weekends":"주말들 (weekend의 복수)",    "weekly":"매주의, 주간의",
+    "what":"무엇, 어떤",    "when":"~할 때, 언제",    "whenever":"~할 때마다, 언제든",    "which":"어느 것, ~하는 (관계대명사)",
+    "while":"~하는 동안, 반면에",    "who":"누구, ~하는 사람",    "whole":"전체의, 온",    "will":"~할 것이다",
+    "winter":"겨울",    "with":"~와 함께, ~을 가지고",    "without":"~없이, ~하지 않고",    "work":"일하다, 작동하다; 일",
+    "working":"일하는, 작동하는 (work의 -ing)",    "works":"효과가 있다, 맞다 (work의 3인칭 단수)",    "worth":"~할 가치가 있는 (~할 만하다)",    "would":"~할 것이다, ~하곤 했다",
+    "wrap":"마무리하다 (wrap up); 싸다",    "year":"해, 년",    "year's":"올해의, 한 해의 (year의 소유격)",    "you":"너, 당신, 여러분",
+    "you're":"You are의 줄임 (너는 ~이다)",    "young":"젊은, 어린",    "your":"너의, 당신의",    "yourself":"너 자신, 당신 자신"
+};
+</script>
+
 <script>
 (function () {
   "use strict";
@@ -1660,6 +1896,306 @@ window.VOCAB_SETS = [
   function oxfordUrl(word) {
     return "https://www.oxfordlearnersdictionaries.com/definition/english/" + encodeURIComponent(String(word || "").toLowerCase());
   }
+
+  /* ══ 한국어 뜻 사전 · 단어 뜻 팝업 ══════════ */
+  var MEANINGS = (window.WORD_MEANINGS || {});
+  var MEAN_CACHE_KEY = "vocab-mean-cache-v1";
+  var meanCache = {};
+  try { meanCache = JSON.parse(localStorage.getItem(MEAN_CACHE_KEY) || "{}") || {}; } catch (e) { meanCache = {}; }
+
+  function saveMeanCache() {
+    try { localStorage.setItem(MEAN_CACHE_KEY, JSON.stringify(meanCache)); } catch (e) {}
+  }
+
+  /* 탭한 글자를 사전 키 모양으로 다듬어요 (소문자·곱은따옴표 통일·문장부호 제거) */
+  function normWord(raw) {
+    var s = String(raw == null ? "" : raw).toLowerCase();
+    s = s.replace(/[’‘`´]/g, "'");
+    s = s.replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, "");
+    return s;
+  }
+
+  var IPA_OF = {};
+  (window.VOCAB_SETS || []).forEach(function (set) {
+    (set.words || []).forEach(function (w) {
+      if (w && w.word && w.ipa) IPA_OF[normWord(w.word)] = w.ipa;
+    });
+  });
+
+  /* 활용형이 사전에 없을 때 원형을 짐작해 찾아봐요 */
+  function baseCandidates(w) {
+    var out = [];
+    function push(x) { if (x && x.length > 1 && out.indexOf(x) === -1) out.push(x); }
+    if (/ies$/.test(w)) push(w.slice(0, -3) + "y");
+    if (/ied$/.test(w)) push(w.slice(0, -3) + "y");
+    if (/es$/.test(w)) push(w.slice(0, -2));
+    if (/s$/.test(w) && !/ss$/.test(w)) push(w.slice(0, -1));
+    if (/ed$/.test(w)) {
+      push(w.slice(0, -2));
+      push(w.slice(0, -1));
+      if (/([a-z])\1ed$/.test(w)) push(w.slice(0, -3));
+    }
+    if (/ing$/.test(w)) {
+      push(w.slice(0, -3));
+      push(w.slice(0, -3) + "e");
+      if (/([a-z])\1ing$/.test(w)) push(w.slice(0, -4));
+    }
+    if (/ly$/.test(w)) { push(w.slice(0, -2)); push(w.slice(0, -2).replace(/i$/, "y")); }
+    if (/er$/.test(w)) { push(w.slice(0, -2)); push(w.slice(0, -1)); }
+    if (/est$/.test(w)) push(w.slice(0, -3));
+    return out;
+  }
+
+  function builtinMeaning(raw) {
+    var w = normWord(raw);
+    if (!w) return null;
+    if (MEANINGS[w]) return { word: w, ko: MEANINGS[w], src: "builtin" };
+    var bare = w.replace(/'s$/, "");
+    if (bare !== w && MEANINGS[bare]) return { word: w, ko: MEANINGS[bare], src: "builtin", base: bare };
+    var cands = baseCandidates(w);
+    for (var i = 0; i < cands.length; i++) {
+      if (MEANINGS[cands[i]]) {
+        return { word: w, ko: MEANINGS[cands[i]], src: "builtin", base: cands[i] };
+      }
+    }
+    return null;
+  }
+
+  function wordIpa(hit) {
+    if (!hit) return "";
+    return IPA_OF[hit.word] || (hit.base && IPA_OF[hit.base]) || hit.ipa || "";
+  }
+
+  /* ── 팝업 DOM ─────────────────────────── */
+  var popEl = document.getElementById("wordpop");
+  var popWordEl = document.getElementById("wpWord");
+  var popIpaEl = document.getElementById("wpIpa");
+  var popTagEl = document.getElementById("wpTag");
+  var popKoEl = document.getElementById("wpKo");
+  var popEnEl = document.getElementById("wpEn");
+  var popSayEl = document.getElementById("wpSay");
+  var popOxfordEl = document.getElementById("wpOxford");
+
+  var popTarget = null;
+  var popSeq = 0;
+  var popAutoTimer = null;
+  var popEndTimer = null;
+
+  /* 팝업이 화면 밖으로 나가거나 단어를 가리지 않게 자리를 잡아요 */
+  function placeWordPop() {
+    if (!popTarget || !popEl || popEl.hidden) return;
+    var r = popTarget.getBoundingClientRect();
+    var vw = window.innerWidth || 390;
+    var vh = window.innerHeight || 640;
+    var m = 10;
+
+    popEl.style.left = "0px";
+    popEl.style.top = "0px";
+    var w = popEl.offsetWidth;
+    var h = popEl.offsetHeight;
+
+    /* 미니 플레이어가 떠 있으면 그 위까지만 씁니다 */
+    var bottomLimit = vh - m;
+    if (playerEl && playerEl.classList.contains("is-open")) {
+      var pr = playerEl.getBoundingClientRect();
+      if (pr.top > 0) bottomLimit = Math.min(bottomLimit, pr.top - 8);
+    }
+
+    var left = r.left + r.width / 2 - w / 2;
+    left = Math.max(m, Math.min(left, vw - w - m));
+
+    var top, side;
+    if (r.bottom + 8 + h <= bottomLimit) { top = r.bottom + 8; side = "top"; }
+    else if (r.top - 8 - h >= m) { top = r.top - 8 - h; side = "bottom"; }
+    else { top = Math.max(m, Math.min(r.bottom + 8, bottomLimit - h)); side = "top"; }
+
+    popEl.style.left = Math.round(left) + "px";
+    popEl.style.top = Math.round(Math.max(m, top)) + "px";
+    popEl.setAttribute("data-arrow", side);
+    var ax = r.left + r.width / 2 - left;
+    popEl.style.setProperty("--ax", Math.round(Math.max(16, Math.min(w - 16, ax))) + "px");
+  }
+
+  function paintPop(hit, word) {
+    var ipa = wordIpa(hit);
+    popWordEl.textContent = word;
+    popIpaEl.textContent = ipa;
+    popIpaEl.hidden = !ipa;
+    popKoEl.textContent = hit && hit.ko ? hit.ko : "";
+    popEnEl.hidden = true;
+    popEnEl.textContent = "";
+    popTagEl.textContent = (hit && hit.src === "builtin") ? "내장 사전" : "자동 번역";
+    popEl.classList.remove("is-loading");
+    popOxfordEl.setAttribute("href", oxfordUrl(word));
+  }
+
+  function hideWordPop() {
+    if (!popEl) return;
+    clearTimeout(popAutoTimer);
+    clearTimeout(popEndTimer);
+    popSeq++;                       /* 진행 중이던 뜻 조회 결과는 버려요 */
+    popEl.classList.remove("is-open", "is-loading");
+    if (popTarget && popTarget.classList) popTarget.classList.remove("is-pop");
+    popTarget = null;
+    popEndTimer = setTimeout(function () { popEl.hidden = true; }, 190);
+  }
+
+  function schedulePopHide() {
+    clearTimeout(popAutoTimer);
+    var s = popSeq;
+    popAutoTimer = setTimeout(function () {
+      if (s === popSeq) hideWordPop();
+    }, 10000);
+  }
+
+  function showWordPop(wEl) {
+    if (!popEl || !wEl) return;
+    var word = normWord(wEl.getAttribute("data-w") || wEl.textContent || "");
+    if (!word) return;
+
+    clearTimeout(popAutoTimer);
+    clearTimeout(popEndTimer);
+    var seq = ++popSeq;
+
+    if (popTarget && popTarget !== wEl && popTarget.classList) popTarget.classList.remove("is-pop");
+    popTarget = wEl;
+    popTarget.classList.add("is-pop");
+
+    var hit = builtinMeaning(word);
+    popEl.hidden = false;
+    if (hit) {
+      paintPop(hit, word);
+    } else {
+      popWordEl.textContent = word;
+      popIpaEl.hidden = true;
+      popTagEl.textContent = "사전에 없음";
+      popKoEl.textContent = "뜻을 찾는 중…";
+      popEnEl.hidden = true;
+      popOxfordEl.setAttribute("href", oxfordUrl(word));
+      popEl.classList.add("is-loading");
+      lookupOnline(word, seq);
+    }
+
+    placeWordPop();
+    /* 레이아웃이 잡힌 뒤 한 번 더 (글꼴·줄바꿈 반영) */
+    requestAnimationFrame(placeWordPop);
+    popEl.classList.add("is-open");
+    schedulePopHide();
+  }
+
+  /* ── 내장 사전에 없는 단어: 무료 번역·영영 사전 폴백 ── */
+  function fetchJson(url, ms) {
+    return new Promise(function (resolve, reject) {
+      if (typeof window.fetch !== "function") { reject(new Error("no fetch")); return; }
+      var ctrl = null;
+      try { if (typeof window.AbortController === "function") ctrl = new window.AbortController(); } catch (e) { ctrl = null; }
+      var done = false;
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+        reject(new Error("timeout"));
+      }, ms);
+      window.fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(function (r) {
+        return r.json();
+      }).then(function (j) {
+        if (done) return;
+        done = true; clearTimeout(timer); resolve(j);
+      }).catch(function (err) {
+        if (done) return;
+        done = true; clearTimeout(timer); reject(err);
+      });
+    });
+  }
+
+  function applyOnline(word, rec, seq) {
+    if (seq !== popSeq || !popTarget) return;
+    popEl.classList.remove("is-loading");
+    popWordEl.textContent = word;
+    popIpaEl.textContent = rec.ipa || "";
+    popIpaEl.hidden = !rec.ipa;
+    popTagEl.textContent = "자동 번역";
+    popKoEl.textContent = rec.ko || "한국어 뜻을 찾지 못했어요";
+    if (rec.en) {
+      popEnEl.hidden = false;
+      popEnEl.textContent = "EN · " + rec.en;
+    } else {
+      popEnEl.hidden = true;
+    }
+    placeWordPop();
+    requestAnimationFrame(placeWordPop);
+  }
+
+  function failOnline(word, seq) {
+    if (seq !== popSeq) return;
+    popEl.classList.remove("is-loading");
+    popKoEl.textContent = "내장 사전에 없는 단어예요. Oxford ↗에서 확인해 보세요.";
+    popTagEl.textContent = "사전에 없음";
+    placeWordPop();
+    requestAnimationFrame(placeWordPop);
+  }
+
+  function lookupOnline(word, seq) {
+    if (meanCache[word]) { applyOnline(word, meanCache[word], seq); return; }
+    var mm = fetchJson("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(word) + "&langpair=en%7Cko", 8000).catch(function () { return null; });
+    var dd = fetchJson("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word), 8000).catch(function () { return null; });
+
+    Promise.all([mm, dd]).then(function (res) {
+      var ko = "", en = "", ipa = "";
+      var tr = res[0];
+      if (tr && tr.responseData && tr.responseData.translatedText) {
+        var t = String(tr.responseData.translatedText).replace(/\s+/g, " ").trim();
+        if (t && !/MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(t) && normWord(t) !== word) ko = t;
+      }
+      var dic = res[1];
+      if (dic && dic[0]) {
+        var e = dic[0];
+        if (e.phonetic) ipa = e.phonetic;
+        if (!ipa && e.phonetics && e.phonetics.length) {
+          for (var i = 0; i < e.phonetics.length; i++) {
+            if (e.phonetics[i] && e.phonetics[i].text) { ipa = e.phonetics[i].text; break; }
+          }
+        }
+        if (e.meanings && e.meanings[0] && e.meanings[0].definitions && e.meanings[0].definitions[0]) {
+          en = String(e.meanings[0].definitions[0].definition || "");
+        }
+      }
+      if (!ko && !en) { failOnline(word, seq); return; }
+      var rec = { ko: ko, en: en, ipa: ipa };
+      meanCache[word] = rec;
+      saveMeanCache();
+      applyOnline(word, rec, seq);
+    }).catch(function () { failOnline(word, seq); });
+  }
+
+  if (popSayEl) {
+    popSayEl.addEventListener("click", function () {
+      if (!popTarget) return;
+      speakWord(popTarget);
+      schedulePopHide();
+    });
+  }
+
+  /* 바깥을 누르거나 스크롤하면 팝업을 닫아요 */
+  document.addEventListener("pointerdown", function (e) {
+    if (!popEl || popEl.hidden) return;
+    var t = e.target;
+    if (t && t.closest && (t.closest(".wordpop") || t.closest(".tapw"))) return;
+    hideWordPop();
+  }, true);
+
+  window.addEventListener("scroll", function () {
+    if (!popEl || popEl.hidden) return;
+    hideWordPop();
+  }, true);
+
+  window.addEventListener("resize", function () {
+    if (popEl && !popEl.hidden) placeWordPop();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" || e.keyCode === 27) hideWordPop();
+  });
 
   function tagClass(tag) {
     return String(tag || "").indexOf("비즈니스") !== -1 ? "badge--biz" : "badge--ielts";
@@ -1760,6 +2296,7 @@ window.VOCAB_SETS = [
   function render() {
     /* 다시 그리면 재생 중이던 요소가 사라지므로 먼저 멈춰요 */
     try { stopAll(); } catch (e) {}
+    try { hideWordPop(); } catch (e) {}
     var flat = allWords();
     var total = flat.length;
     var doneCount = flat.filter(function (x) { return !!memo[keyOf(x.set, x.w)]; }).length;
@@ -2451,7 +2988,7 @@ window.VOCAB_SETS = [
       var ex = exOf(wEl);
       var st = ex ? (ex.getAttribute("data-rstate") || "") : "";
       if (ex && st) handleRangeTap(ex, wEl);
-      else speakWord(wEl);
+      else { showWordPop(wEl); speakWord(wEl); }
       return;
     }
 
