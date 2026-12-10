@@ -1977,6 +1977,7 @@ window.WORD_MEANINGS = {
   var popOxfordEl = document.getElementById("wpOxford");
 
   var popTarget = null;
+  var popDisplay = "";
   var popSeq = 0;
   var popAutoTimer = null;
   var popEndTimer = null;
@@ -2016,9 +2017,9 @@ window.WORD_MEANINGS = {
     popEl.style.setProperty("--ax", Math.round(Math.max(16, Math.min(w - 16, ax))) + "px");
   }
 
-  function paintPop(hit, word) {
+  function paintPop(hit) {
     var ipa = wordIpa(hit);
-    popWordEl.textContent = word;
+    popWordEl.textContent = popDisplay;
     popIpaEl.textContent = ipa;
     popIpaEl.hidden = !ipa;
     popKoEl.textContent = hit && hit.ko ? hit.ko : "";
@@ -2026,7 +2027,7 @@ window.WORD_MEANINGS = {
     popEnEl.textContent = "";
     popTagEl.textContent = (hit && hit.src === "builtin") ? "내장 사전" : "자동 번역";
     popEl.classList.remove("is-loading");
-    popOxfordEl.setAttribute("href", oxfordUrl(word));
+    popOxfordEl.setAttribute("href", oxfordUrl(popDisplay));
   }
 
   function hideWordPop() {
@@ -2050,12 +2051,14 @@ window.WORD_MEANINGS = {
 
   function showWordPop(wEl) {
     if (!popEl || !wEl) return;
-    var word = normWord(wEl.getAttribute("data-w") || wEl.textContent || "");
+    var raw = String(wEl.getAttribute("data-w") || wEl.textContent || "").trim();
+    var word = normWord(raw);
     if (!word) return;
 
     clearTimeout(popAutoTimer);
     clearTimeout(popEndTimer);
     var seq = ++popSeq;
+    popDisplay = raw || word;
 
     if (popTarget && popTarget !== wEl && popTarget.classList) popTarget.classList.remove("is-pop");
     popTarget = wEl;
@@ -2064,14 +2067,14 @@ window.WORD_MEANINGS = {
     var hit = builtinMeaning(word);
     popEl.hidden = false;
     if (hit) {
-      paintPop(hit, word);
+      paintPop(hit);
     } else {
-      popWordEl.textContent = word;
+      popWordEl.textContent = popDisplay;
       popIpaEl.hidden = true;
       popTagEl.textContent = "사전에 없음";
       popKoEl.textContent = "뜻을 찾는 중…";
       popEnEl.hidden = true;
-      popOxfordEl.setAttribute("href", oxfordUrl(word));
+      popOxfordEl.setAttribute("href", oxfordUrl(popDisplay));
       popEl.classList.add("is-loading");
       lookupOnline(word, seq);
     }
@@ -2111,7 +2114,7 @@ window.WORD_MEANINGS = {
   function applyOnline(word, rec, seq) {
     if (seq !== popSeq || !popTarget) return;
     popEl.classList.remove("is-loading");
-    popWordEl.textContent = word;
+    popWordEl.textContent = popDisplay;
     popIpaEl.textContent = rec.ipa || "";
     popIpaEl.hidden = !rec.ipa;
     popTagEl.textContent = "자동 번역";
