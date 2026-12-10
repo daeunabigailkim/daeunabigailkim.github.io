@@ -1970,6 +1970,15 @@
     { id: "s24-1209-coop-pasta", date: "2026-12-09", amount: 11000, memo: "이석덕 생면파스타 신촌점 (회사 선지출)", cat: "food", card: "대한항공 030", company: true }
   ];
 
+  /* 12/10 도메인 비용 23,100원 — 회사 청구 항목 (다은님 2026-12-10 요청).
+     · 결제수단은 따로 언급이 없어 카드 미지정으로 둡니다(기존 회사 청구 항목과 같은 기본값).
+     · 이 배치로 회사 선지출 미청구 합계가 12건 226,494원 → 13건 249,594원이 됩니다. */
+  var SEED_KEY_1210   = "daeun-budget-seed-v25";
+  var SEED_ITEMS_1210 = [
+    /* ── 12/10 (목) ── */
+    { id: "s25-1210-coop-domain", date: "2026-12-10", amount: 23100, memo: "도메인 비용", cat: "sub", company: true }
+  ];
+
   /* 12/7 병원비 5,600원 — 금액은 그대로, 가맹점 이름만 '병원비'에서 보완합니다.
      이미 v18이 깔린 브라우저에는 '병원비'로 저장돼 있어 한 번만 바꿔 줍니다. */
   var HOSP_PATCH_KEY  = "daeun-budget-seed-v23";
@@ -2555,6 +2564,7 @@
       { key: SEED_KEY_NHCARD1207C, items: SEED_ITEMS_NHCARD1207C, card: SEED_CARD_NHCARD1207C },
       { key: SEED_KEY_NHCARD1208, items: SEED_ITEMS_NHCARD1208 },
       { key: SEED_KEY_1209, items: SEED_ITEMS_1209 },
+      { key: SEED_KEY_1210, items: SEED_ITEMS_1210 },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
