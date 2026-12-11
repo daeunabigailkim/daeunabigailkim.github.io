@@ -1937,6 +1937,7 @@
   /* 12/6~12/8 카드 내역 — 2026-12-09 카드앱 스크린샷
      · 12/6 씨유중구명동점 2,200 · 미하무 14,000 (네이버 현대카드) — 12/6 기록에 없어 추가
      · 12/7 핏펫 40,267 → 엄마한테 받을 돈(대납)이라 개인 변동 지출에서는 빼고 '받을 돈' 카드에 쌓습니다
+       (2026-12-11 엄마가 50,000원을 보내 정산 완료 — 새로 깔리는 브라우저에는 처음부터 받음 완료로 들어갑니다)
        (병원비 5,600원은 v18에 이미 있어 금액은 그대로 두고 가맹점 이름만 보완 — 아래 병원 메모 패치)
      · 12/8 북촌순두부앤쭈꾸미 24,000 = 회사 선지출 22,000 + 본인 2,000
        신세계까사 26,910 = 회사 선지출 / 버거킹방배점 3,600 = 본인
@@ -1949,7 +1950,7 @@
     { id: "s22-1206-cu",           date: "2026-12-06", amount: 2200,  memo: "씨유중구명동점",                 cat: "life", card: "네이버 현대카드" },
     { id: "s22-1206-mihamu",       date: "2026-12-06", amount: 14000, memo: "미하무",                         cat: "food", card: "네이버 현대카드" },
     /* ── 12/7 (월) ── */
-    { id: "s22-1207-fitpet",       date: "2026-12-07", amount: 40267, memo: "핏펫 (엄마 대납)",               cat: "dog", card: "네이버 현대카드", owedTo: "엄마" },
+    { id: "s22-1207-fitpet",       date: "2026-12-07", amount: 40267, memo: "핏펫 (엄마 대납)",               cat: "dog", card: "네이버 현대카드", owedTo: "엄마", claimed: true },
     /* ── 12/8 (화) ── */
     { id: "s22-1208-bukchon",      date: "2026-12-08", amount: 2000,  memo: "북촌순두부앤쭈꾸미 (본인 부담)", cat: "food", card: "네이버 현대카드" },
     { id: "s22-1208-coop-bukchon", date: "2026-12-08", amount: 22000, memo: "북촌순두부앤쭈꾸미 (회사 선지출)", cat: "food", card: "네이버 현대카드", company: true },
@@ -2045,6 +2046,12 @@
   var SETTLE_PATCH2_KEY = "daeun-budget-settle-patch-v2";
   var SETTLE_PATCH2_IDS = ["s12-1202-pillow"];
   var SETTLE_PATCH2_MEMO = { "s12-1202-pillow": { from: "필로우 (Pillow)", to: "필로우 (Pillow · 정산 받음)" } };
+
+  /* 2026-12-11 엄마가 핏펫 대납금 40,267원을 50,000원으로 올려 보내 정산 완료.
+     이미 v22 배치가 깔린 브라우저에는 핏펫 건을 한 번만 '받음 완료'로 바꾸고 메모도 정산 완료로 맞춥니다. */
+  var OWED_SETTLE_KEY  = "daeun-budget-owed-settle-v1";
+  var OWED_SETTLE_ID   = "s22-1207-fitpet";
+  var OWED_SETTLE_MEMO = { from: "핏펫 (엄마 대납)", to: "핏펫 (엄마 대납 · 정산 완료)" };
 
   /* 고정비 초기 항목 — 같은 이름의 고정비가 이미 있으면 손대지 않습니다 */
   var SEED_FIXED_ITEMS = [
@@ -2319,13 +2326,17 @@
   var CASH_PATCH_KEY = "daeun-budget-cash-patch-v2";
   /* v3 — 2026-12-06 초1 피아노 시범수업 수업비 20,000원을 부수입 항목으로 한 번만 더합니다 */
   var CASH_PATCH3_KEY = "daeun-budget-cash-patch-v3";
+  /* v4 — 2026-12-11 엄마 핏펫 대납 정산 입금 50,000원을 한 번만 더합니다 */
+  var CASH_PATCH4_KEY = "daeun-budget-cash-patch-v4";
   var CASH_SEED = [
     { id: "cash-1", name: "현재 보유 현금 (카드 상환 후 잔액)", bank: "신한/생활비", amount: 528563,
       note: "12/6 00:23 기준 · 12/11까지 생활비 외 비상금 분리 권장" },
     { id: "cash-2", name: "12/5 카페 알바비 (6시간)", bank: "부수입 입금", amount: 78500,
       note: "2026-12-05 시급 13,500원 · 카페 알바 정산" },
     { id: "cash-3", name: "12/6 초1 피아노 시범수업", bank: "부수입 입금", amount: 20000,
-      note: "2026-12-06 수업비 입금" }
+      note: "2026-12-06 수업비 입금" },
+    { id: "cash-4", name: "12/11 엄마 핏펫 대납 정산", bank: "정산 입금", amount: 50000,
+      note: "2026-12-11 엄마 입금 · 핏펫 40,267원 상계 후 차액 9,733원 포함" }
   ];
   var stateCash = [];
   function normCash(a) {
@@ -2379,6 +2390,22 @@
         saveCash();
       }
       try { localStorage.setItem(CASH_PATCH3_KEY, "1"); } catch (e) {}
+    })();
+    /* 엄마 대납 정산 입금(cash-4) 병합 — 한 번만 더하고, 기존 항목 금액은 그대로 둡니다. */
+    (function mergeCashPatch4() {
+      var already = false;
+      try { already = localStorage.getItem(CASH_PATCH4_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var target = null;
+      CASH_SEED.forEach(function (a) { if (a.id === "cash-4") target = a; });
+      if (!target) return;
+      var norm = function (s) { return String(s || "").replace(/\s+/g, ""); };
+      var has = stateCash.some(function (a) { return a.id === target.id || norm(a.name) === norm(target.name); });
+      if (!has) {
+        stateCash.push(normCash(target));
+        saveCash();
+      }
+      try { localStorage.setItem(CASH_PATCH4_KEY, "1"); } catch (e) {}
     })();
   })();
   function saveCash() {
@@ -2605,7 +2632,7 @@
           id: s.id, date: s.date, amount: s.amount, memo: s.memo, cat: CATMAP[s.cat] ? s.cat : "shop",
           card: s.card || b.card || "",
           company: !!s.company, settled: !!s.settled, owedTo: s.owedTo || "",
-          claimed: false, check: false, ts: 0
+          claimed: !!s.claimed, check: false, ts: 0
         });
         changed = true;
       });
@@ -2659,6 +2686,19 @@
         if (String(e.memo || "").trim() === HOSP_PATCH_FROM) { e.memo = HOSP_PATCH_TO; changed = true; }
       });
       try { localStorage.setItem(HOSP_PATCH_KEY, "1"); } catch (e) {}
+    })();
+
+    /* 12/7 핏펫 대납 건을 '받음 완료'로 한 번만 정리 (이미 체크해 둔 브라우저는 메모만 맞춤) */
+    (function owedSettlePatch() {
+      var already = false;
+      try { already = localStorage.getItem(OWED_SETTLE_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      state.expenses.forEach(function (e) {
+        if (e.id !== OWED_SETTLE_ID) return;
+        if (!e.claimed) { e.claimed = true; changed = true; }
+        if (String(e.memo || "").trim() === OWED_SETTLE_MEMO.from) { e.memo = OWED_SETTLE_MEMO.to; changed = true; }
+      });
+      try { localStorage.setItem(OWED_SETTLE_KEY, "1"); } catch (e) {}
     })();
 
     /* 이미 v25로 도메인 비용이 들어간 브라우저에 결제수단(네이버 현대카드)을 한 번만 채웁니다 */
