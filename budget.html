@@ -2013,6 +2013,16 @@
   var TREE_CARD_PATCH_ID    = "s27-1210-coop-tree";
   var TREE_CARD_PATCH_CARD  = "네이버 현대카드";
 
+  /* 12/11 아식스 젤카야노 32 블랙 250 — 당근마켓에서 택배비 포함 85,000원에 구매 (다은님 2026-12-11 확인).
+     · 결제수단은 계좌·현금으로 넣습니다. 다은님이 카드 결제라고 알려 주면 그때 카드만 고칩니다.
+     · 이 배치로 이번 주기(11/12~12/11) 변동 지출이 133건 2,617,499원 → 134건 2,702,499원,
+       남은 가용 예산이 −912,254원 → −997,254원이 됩니다. */
+  var SEED_KEY_1211   = "daeun-budget-seed-v30";
+  var SEED_ITEMS_1211 = [
+    /* ── 12/11 (금) ── */
+    { id: "s30-1211-kayano", date: "2026-12-11", amount: 85000, memo: "아식스 젤카야노 32 블랙 250 (당근·택배포함)", cat: "shop", card: "계좌·현금" }
+  ];
+
   /* 12/7 병원비 5,600원 — 금액은 그대로, 가맹점 이름만 '병원비'에서 보완합니다.
      이미 v18이 깔린 브라우저에는 '병원비'로 저장돼 있어 한 번만 바꿔 줍니다. */
   var HOSP_PATCH_KEY  = "daeun-budget-seed-v23";
@@ -2345,9 +2355,15 @@
   var CASH_PATCH3_KEY = "daeun-budget-cash-patch-v3";
   /* v4 — 2026-12-11 엄마 핏펫 대납 정산 입금 50,000원을 한 번만 더합니다 */
   var CASH_PATCH4_KEY = "daeun-budget-cash-patch-v4";
+  /* v5 — 2026-12-11 젤카야노 85,000원 결제분을 보유 현금에서 한 번만 덜어 냅니다
+     (보유 현금 합계 677,063원 → 592,063원) */
+  var CASH_PATCH5_KEY    = "daeun-budget-cash-patch-v5";
+  var CASH_PATCH5_AMOUNT = 85000;
+  var CASH_PATCH5_NOTE_FROM = "12/6 00:23 기준 · 12/11까지 생활비 외 비상금 분리 권장";
+  var CASH_PATCH5_NOTE_TO   = "12/6 00:23 기준 · 12/11 젤카야노 85,000원(택배 포함) 결제 반영 · 비상금 분리 권장";
   var CASH_SEED = [
-    { id: "cash-1", name: "현재 보유 현금 (카드 상환 후 잔액)", bank: "신한/생활비", amount: 528563,
-      note: "12/6 00:23 기준 · 12/11까지 생활비 외 비상금 분리 권장" },
+    { id: "cash-1", name: "현재 보유 현금 (카드 상환 후 잔액)", bank: "신한/생활비", amount: 443563,
+      note: "12/6 00:23 기준 · 12/11 젤카야노 85,000원(택배 포함) 결제 반영 · 비상금 분리 권장" },
     { id: "cash-2", name: "12/5 카페 알바비 (6시간)", bank: "부수입 입금", amount: 78500,
       note: "2026-12-05 시급 13,500원 · 카페 알바 정산" },
     { id: "cash-3", name: "12/6 초1 피아노 시범수업", bank: "부수입 입금", amount: 20000,
@@ -2369,6 +2385,7 @@
     var raw = null;
     try { raw = JSON.parse(localStorage.getItem(CASH_STORE) || "null"); } catch (e) { raw = null; }
     var list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.items) ? raw.items : null);
+    var loadedFromStore = !!list;   /* false면 CASH_SEED를 새로 깐 브라우저 — 아래 차감 패치는 건너뜁니다 */
     if (list) {
       stateCash = list.filter(function (a) { return a && String(a.name || "").trim(); }).map(normCash);
     } else {
@@ -2423,6 +2440,22 @@
         saveCash();
       }
       try { localStorage.setItem(CASH_PATCH4_KEY, "1"); } catch (e) {}
+    })();
+    /* 젤카야노 85,000원 차감 — 이미 현금 항목이 저장된 브라우저에서 cash-1 잔액을 한 번만 줄입니다.
+       CASH_SEED를 처음 깐 브라우저는 시드 금액이 이미 차감 후 값이라 건너뜁니다. */
+    (function mergeCashPatch5() {
+      var already = false;
+      try { already = localStorage.getItem(CASH_PATCH5_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var done = function () { try { localStorage.setItem(CASH_PATCH5_KEY, "1"); } catch (e) {} };
+      if (!loadedFromStore) { done(); return; }
+      var target = null;
+      stateCash.forEach(function (a) { if (a.id === "cash-1") target = a; });
+      if (!target || target.amount < CASH_PATCH5_AMOUNT) { done(); return; }
+      target.amount = target.amount - CASH_PATCH5_AMOUNT;
+      if (String(target.note || "").trim() === CASH_PATCH5_NOTE_FROM) target.note = CASH_PATCH5_NOTE_TO;
+      saveCash();
+      done();
     })();
   })();
   function saveCash() {
@@ -2627,6 +2660,7 @@
       { key: SEED_KEY_1210, items: SEED_ITEMS_1210 },
       { key: SEED_KEY_1210_TREE, items: SEED_ITEMS_1210_TREE },
       { key: SEED_KEY_1210B, items: SEED_ITEMS_1210B },
+      { key: SEED_KEY_1211,  items: SEED_ITEMS_1211 },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
