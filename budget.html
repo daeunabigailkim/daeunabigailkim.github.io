@@ -1986,15 +1986,32 @@
   var DOMAIN_CARD_PATCH_CARD = "네이버 현대카드";
 
   /* 12/10 크리스마스트리 30,000원 — 회사 청구 항목 (다은님 2026-12-10 요청).
-     · 결제 카드가 아직 정해지지 않아 card는 비워 두고, 회사 청구 목록에만 쌓이게 합니다.
-       (카드 이름이 오면 이 항목의 카드만 채우면 됩니다.)
+     · 2026-12-10 카드 캐처에서 결제수단이 네이버페이(네이버 현대카드)로 확인돼 카드를 채웠습니다.
      · 카테고리는 '쇼핑·기타'(shop)로 넣습니다. · 이 배치로 회사 선지출 미청구 합계가
        13건 249,594원 → 14건 279,594원이 됩니다. */
   var SEED_KEY_1210_TREE    = "daeun-budget-seed-v27";
   var SEED_ITEMS_1210_TREE  = [
     /* ── 12/10 (목) ── */
-    { id: "s27-1210-coop-tree", date: "2026-12-10", amount: 30000, memo: "크리스마스트리", cat: "shop", card: "", company: true }
+    { id: "s27-1210-coop-tree", date: "2026-12-10", amount: 30000, memo: "크리스마스트리", cat: "shop", card: "네이버 현대카드", company: true }
   ];
+
+  /* 12/10 카드 캐처 추가 내역 (2026-12-11 다은님 전달)
+     · 옵튼 5,500 · 씨유센트럴자이점 3,900 → 네이버 현대카드
+     · 유니세프_1 20,000 → 대한항공 030 (기부·나눔). 고정비 목록에 유니세프 항목은 없어 변동 지출로 넣습니다.
+     · LG전자구독료 59,000 · 26,900은 고정비 'LG 구독 (2)·(3)'에 이미 있어 중복 추가하지 않았습니다.
+     · NHNKCP 네이버클라우드 23,100은 v25 '도메인 비용'과 같은 건이라 건너뜁니다. */
+  var SEED_KEY_1210B    = "daeun-budget-seed-v28";
+  var SEED_ITEMS_1210B  = [
+    /* ── 12/10 (목) ── */
+    { id: "s28-1210-opton",      date: "2026-12-10", amount: 5500,  memo: "옵튼",           cat: "cafe",   card: "네이버 현대카드" },
+    { id: "s28-1210-cu-central", date: "2026-12-10", amount: 3900,  memo: "씨유 센트럴자이점", cat: "life",   card: "네이버 현대카드" },
+    { id: "s28-1210-unicef",     date: "2026-12-10", amount: 20000, memo: "유니세프_1",      cat: "donate", card: "대한항공 030" }
+  ];
+
+  /* 이미 v27로 크리스마스트리가 카드 없이 들어간 브라우저에 결제수단(네이버 현대카드)을 한 번만 채웁니다 */
+  var TREE_CARD_PATCH_KEY   = "daeun-budget-seed-v29";
+  var TREE_CARD_PATCH_ID    = "s27-1210-coop-tree";
+  var TREE_CARD_PATCH_CARD  = "네이버 현대카드";
 
   /* 12/7 병원비 5,600원 — 금액은 그대로, 가맹점 이름만 '병원비'에서 보완합니다.
      이미 v18이 깔린 브라우저에는 '병원비'로 저장돼 있어 한 번만 바꿔 줍니다. */
@@ -2609,6 +2626,7 @@
       { key: SEED_KEY_1209, items: SEED_ITEMS_1209 },
       { key: SEED_KEY_1210, items: SEED_ITEMS_1210 },
       { key: SEED_KEY_1210_TREE, items: SEED_ITEMS_1210_TREE },
+      { key: SEED_KEY_1210B, items: SEED_ITEMS_1210B },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
@@ -2699,6 +2717,19 @@
         if (String(e.memo || "").trim() === OWED_SETTLE_MEMO.from) { e.memo = OWED_SETTLE_MEMO.to; changed = true; }
       });
       try { localStorage.setItem(OWED_SETTLE_KEY, "1"); } catch (e) {}
+    })();
+
+    /* 이미 v27로 크리스마스트리가 카드 없이 들어간 브라우저에 결제수단만 한 번 채웁니다
+       (다은님이 직접 다른 카드로 고쳐 둔 경우에는 건드리지 않도록 비어 있을 때만) */
+    (function treeCardPatch() {
+      var already = false;
+      try { already = localStorage.getItem(TREE_CARD_PATCH_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      state.expenses.forEach(function (e) {
+        if (e.id !== TREE_CARD_PATCH_ID) return;
+        if (!e.card) { e.card = TREE_CARD_PATCH_CARD; changed = true; }
+      });
+      try { localStorage.setItem(TREE_CARD_PATCH_KEY, "1"); } catch (e) {}
     })();
 
     /* 이미 v25로 도메인 비용이 들어간 브라우저에 결제수단(네이버 현대카드)을 한 번만 채웁니다 */
