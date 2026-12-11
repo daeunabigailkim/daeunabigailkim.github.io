@@ -1707,6 +1707,11 @@
     Object.keys(SEED_COMMENTS).forEach(function(d){
       if(!state.comments[d]){ state.comments[d] = SEED_COMMENTS[d]; changed = true; }
     });
+    /* v19 이전에 이미 저장된 12/11 코멘트(1,098 kcal 기준)는 새 합계 기준으로 바꾼다 */
+    var OLD_COMMENT_1211 = '1,098 kcal로 열량은 낮게 유지했어요. 다만 단백질 30g으로 목표(75g)의 절반도 안 되고, 저녁이 바나나우유 하나뿐이라 배고픔이 큰 날이에요.';
+    if(state.comments['2026-12-11'] === OLD_COMMENT_1211){
+      state.comments['2026-12-11'] = SEED_COMMENTS['2026-12-11']; changed = true;
+    }
     if(changed) save();
     try{ localStorage.setItem(SEED_KEY, 'done'); }catch(e){}
   }
