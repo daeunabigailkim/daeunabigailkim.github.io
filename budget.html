@@ -1636,7 +1636,7 @@
   var SEED_KEY       = "daeun-budget-seed-v6";
   var SEED_KEY_PREV  = "daeun-budget-seed-v5-prev";
   /* 고정비 시드 버전 키 — 이 값을 올리면 기존 브라우저에도 "없는 항목만" 병합됩니다 */
-  var SEED_FIXED_KEY = "daeun-budget-fixed-seed-v6";
+  var SEED_FIXED_KEY = "daeun-budget-fixed-seed-v7";
 
   /* 처음 한 번만 병합하는 초기 내역 — 확정된 카드 결제 11/12 ~ 11/30
      (이미 기록이 있는 항목은 id로 건너뛰고, 없는 항목만 채워 넣습니다) */
@@ -2102,8 +2102,10 @@
     { id: "fx-db", name: "DB손해보험", amount: 11790, memo: "매달 카드 결제 · 보험료", rule: null },
     /* v5 — 다은님이 알려준 DB손해보험 추가분 (기존 11,790원과 별도 항목) */
     { id: "fx-db-2", name: "DB손해보험 (2)", amount: 159090, memo: "매달 카드 결제 · 보험료", rule: null },
-    /* v6 — 다은님이 알려준 현대해상 펫보험 (이 주기 고정비 13건 784,619원) */
-    { id: "fx-hyundai-pet", name: "현대해상 (펫보험)", amount: 82170, memo: "매달 카드 결제 · 펫보험", rule: null }
+    /* v6 — 다은님이 알려준 현대해상 펫보험 (11월 주기 고정비 13건 784,619원) */
+    { id: "fx-hyundai-pet", name: "현대해상 (펫보험)", amount: 82170, memo: "매달 카드 결제 · 펫보험", rule: null },
+    /* v7 — 다은님이 12/9에 알려준 12월 도시가스 (2026-12-12 새 주기부터 적용) */
+    { id: "fx-city-gas", name: "도시가스 (12월분)", amount: 106510, memo: "납부 마감 12/21 · 겨울 난방비", rule: null }
   ];
 
   /* v6 — 이미 시딩된 브라우저의 메리츠화재 메모를 펫보험으로 한 번만 다듬습니다
