@@ -2034,6 +2034,16 @@
     { id: "s31-1212-sinkfilter", date: "2026-12-12", amount: 17800, memo: "마더센트 주방 수전 필터 코브라형 7p", cat: "shop", card: "네이버 현대카드" }
   ];
 
+  /* 12/12 점심 — 무청감자탕 우거지 뼈해장국·계란말이 (다은님 2026-12-12 전달).
+     · 네이버 현대카드 24,000원 결제라 보유 현금(592,063원)에는 변동이 없습니다.
+     · 이 배치로 새 주기 변동 지출이 17,800원(1건) → 41,800원(2건), 남은 가용 예산이
+       1,574,135원 → 1,550,135원이 됩니다. */
+  var SEED_KEY_1212B   = "daeun-budget-seed-v32";
+  var SEED_ITEMS_1212B = [
+    /* ── 12/12 (토) ── */
+    { id: "s32-1212-gamjatang", date: "2026-12-12", amount: 24000, memo: "무청감자탕 (점심)", cat: "food", card: "네이버 현대카드" }
+  ];
+
   /* 12/7 병원비 5,600원 — 금액은 그대로, 가맹점 이름만 '병원비'에서 보완합니다.
      이미 v18이 깔린 브라우저에는 '병원비'로 저장돼 있어 한 번만 바꿔 줍니다. */
   var HOSP_PATCH_KEY  = "daeun-budget-seed-v23";
@@ -2675,6 +2685,7 @@
       { key: SEED_KEY_1210B, items: SEED_ITEMS_1210B },
       { key: SEED_KEY_1211,  items: SEED_ITEMS_1211 },
       { key: SEED_KEY_1212,  items: SEED_ITEMS_1212 },
+      { key: SEED_KEY_1212B, items: SEED_ITEMS_1212B },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
