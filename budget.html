@@ -2023,6 +2023,17 @@
     { id: "s30-1211-kayano", date: "2026-12-11", amount: 85000, memo: "아식스 젤카야노 32 블랙 250 (당근·택배포함)", cat: "shop", card: "계좌·현금" }
   ];
 
+  /* 12/12 새 주기(2026-12-12 ~ 2027-01-11) 첫 지출 — 마더센트 주방 싱크대 수전 필터 헤드(코브라 타입) + 리필 필터 7p
+     17,800원, 네이버 현대카드 결제 (다은님 2026-12-12 전달).
+     · 카드 결제라 보유 현금(592,063원)에는 변동이 없습니다.
+     · 이 배치로 새 주기 변동 지출이 0원(0건) → 17,800원(1건), 남은 가용 예산이
+       1,591,935원 → 1,574,135원이 됩니다. */
+  var SEED_KEY_1212   = "daeun-budget-seed-v31";
+  var SEED_ITEMS_1212 = [
+    /* ── 12/12 (토) ── */
+    { id: "s31-1212-sinkfilter", date: "2026-12-12", amount: 17800, memo: "마더센트 주방 수전 필터 코브라형 7p", cat: "shop", card: "네이버 현대카드" }
+  ];
+
   /* 12/7 병원비 5,600원 — 금액은 그대로, 가맹점 이름만 '병원비'에서 보완합니다.
      이미 v18이 깔린 브라우저에는 '병원비'로 저장돼 있어 한 번만 바꿔 줍니다. */
   var HOSP_PATCH_KEY  = "daeun-budget-seed-v23";
@@ -2663,6 +2674,7 @@
       { key: SEED_KEY_1210_TREE, items: SEED_ITEMS_1210_TREE },
       { key: SEED_KEY_1210B, items: SEED_ITEMS_1210B },
       { key: SEED_KEY_1211,  items: SEED_ITEMS_1211 },
+      { key: SEED_KEY_1212,  items: SEED_ITEMS_1212 },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
