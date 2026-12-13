@@ -2071,6 +2071,17 @@
     { id: "s34-1213-oasis",       date: "2026-12-13", amount: 45127, memo: "오아시스 장보기 (해물모듬·숙주·계란·부라타치즈 등)", cat: "food", card: "네이버 현대카드" }
   ];
 
+  /* 12/13 애옹이 위 건강 보조제 '위스틱' 2박스 — 네이버 포인트 사용 후 40,000원 (다은님 2026-12-13 전달).
+     · 새 주기(2026-12-12 ~ 2027-01-11) 지출이고 카테고리는 반려견(dog)입니다.
+     · 카드 결제라 보유 현금(592,063원)에는 변동이 없습니다.
+     · 이 배치로 새 주기 변동 지출이 125,917원(7건) → 165,917원(8건), 남은 가용 예산이
+       1,422,018원 → 1,382,018원(하루 46,067원 · 30일)이 됩니다. */
+  var SEED_KEY_1213C   = "daeun-budget-seed-v35";
+  var SEED_ITEMS_1213C = [
+    /* ── 12/13 (일) ── */
+    { id: "s35-1213-weestick", date: "2026-12-13", amount: 40000, memo: "애옹 위스틱 2박스 (포인트 사용)", cat: "dog", card: "네이버 현대카드" }
+  ];
+
   /* 12/7 병원비 5,600원 — 금액은 그대로, 가맹점 이름만 '병원비'에서 보완합니다.
      이미 v18이 깔린 브라우저에는 '병원비'로 저장돼 있어 한 번만 바꿔 줍니다. */
   var HOSP_PATCH_KEY  = "daeun-budget-seed-v23";
@@ -2725,6 +2736,7 @@
       { key: SEED_KEY_1212B, items: SEED_ITEMS_1212B },
       { key: SEED_KEY_1213A, items: SEED_ITEMS_1213A },
       { key: SEED_KEY_1213B, items: SEED_ITEMS_1213B },
+      { key: SEED_KEY_1213C, items: SEED_ITEMS_1213C },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
