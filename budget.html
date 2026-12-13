@@ -2044,6 +2044,32 @@
     { id: "s32-1212-gamjatang", date: "2026-12-12", amount: 24000, memo: "무청감자탕 (점심)", cat: "food", card: "네이버 현대카드" }
   ];
 
+  /* 현대카드(대한항공 030 · 네이버 현대카드) 이용내역 캡처에서 가계부에 빠져 있던 3건 (다은님 2026-12-13 전달).
+     · 모두 이전 주기(2026-11-12 ~ 2026-12-11) 소속이라 새 주기 지출·가용 예산·보유 현금은 변하지 않습니다.
+     · 이 배치로 이전 주기 변동 지출이 2,702,499원(134건) → 2,778,089원(137건)이 됩니다. */
+  var SEED_KEY_1213A   = "daeun-budget-seed-v33";
+  var SEED_ITEMS_1213A = [
+    /* ── 12/9 (수) ── */
+    { id: "s33-1209-churro101", date: "2026-12-09", amount: 3900,  memo: "츄로원오원", cat: "cafe", card: "네이버 현대카드" },
+    /* ── 12/11 (금) ── */
+    { id: "s33-1211-naverpay",  date: "2026-12-11", amount: 27690, memo: "네이버페이 (12/11 카드내역)", cat: "shop", card: "네이버 현대카드" },
+    { id: "s33-1211-ktinternet", date: "2026-12-11", amount: 44000, memo: "KT인터넷제휴납부", cat: "life", card: "대한항공 030" }
+  ];
+
+  /* 12/13 오늘 카드 이용내역 5건 — 새 주기(2026-12-12 ~ 2027-01-11) 소속 (다은님 2026-12-13 전달).
+     · 모두 카드 결제라 보유 현금(592,063원)에는 변동이 없습니다.
+     · 이 배치로 새 주기 변동 지출이 41,800원(2건) → 125,917원(7건), 남은 가용 예산이
+       1,550,135원 → 1,466,018원이 됩니다. */
+  var SEED_KEY_1213B   = "daeun-budget-seed-v34";
+  var SEED_ITEMS_1213B = [
+    /* ── 12/13 (일) ── */
+    { id: "s34-1213-coupangeats", date: "2026-12-13", amount: 14000, memo: "쿠팡이츠", cat: "food", card: "대한항공 030" },
+    { id: "s34-1213-innercoffee", date: "2026-12-13", amount: 11520, memo: "이너커피", cat: "cafe", card: "네이버 현대카드" },
+    { id: "s34-1213-bunsik",      date: "2026-12-13", amount: 7000,  memo: "분식을품다공덕점", cat: "food", card: "네이버 현대카드" },
+    { id: "s34-1213-hpfood",      date: "2026-12-13", amount: 6470,  memo: "에이치피푸드", cat: "food", card: "네이버 현대카드" },
+    { id: "s34-1213-oasis",       date: "2026-12-13", amount: 45127, memo: "오아시스 장보기 (해물모듬·숙주·계란·부라타치즈 등)", cat: "food", card: "네이버 현대카드" }
+  ];
+
   /* 12/7 병원비 5,600원 — 금액은 그대로, 가맹점 이름만 '병원비'에서 보완합니다.
      이미 v18이 깔린 브라우저에는 '병원비'로 저장돼 있어 한 번만 바꿔 줍니다. */
   var HOSP_PATCH_KEY  = "daeun-budget-seed-v23";
@@ -2686,6 +2712,8 @@
       { key: SEED_KEY_1211,  items: SEED_ITEMS_1211 },
       { key: SEED_KEY_1212,  items: SEED_ITEMS_1212 },
       { key: SEED_KEY_1212B, items: SEED_ITEMS_1212B },
+      { key: SEED_KEY_1213A, items: SEED_ITEMS_1213A },
+      { key: SEED_KEY_1213B, items: SEED_ITEMS_1213B },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
