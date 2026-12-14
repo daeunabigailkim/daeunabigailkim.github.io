@@ -303,6 +303,7 @@
     font-variant-numeric:tabular-nums;
   }
   .kpi.is-empty .kpi__num{color:#b3adc6}
+  .kpi__meta .kpi__tap{color:#8f6ae6;font-weight:800}
 
   /* ── 섹션 ─────────────────────────────── */
   .panel{margin-top:21px}
@@ -797,6 +798,43 @@
   }
   .coopsheet__go:active{background:#ece5fb}
 
+  /* ── 월 고정비 빠른 확인 시트 ─────────── */
+  .fixedsheet{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .fixedsheet__head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:11px}
+  .fixedsheet__head .sheet__title{margin-bottom:3px;display:block}
+  .fixedsheet__sub{margin:0;font-size:11.2px;color:var(--muted);letter-spacing:-.012em;line-height:1.5}
+  .fixedsheet__badge{
+    flex:none;padding:4px 9px;border-radius:999px;
+    font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+    color:#fff;background:linear-gradient(135deg,#7b52d9,#9a6fee);
+    box-shadow:0 2px 7px rgba(107,71,214,.28);font-variant-numeric:tabular-nums;
+  }
+  .fixedsheet__badge.is-empty{background:linear-gradient(135deg,#b0a6c8,#c8c0da);box-shadow:none}
+  .fixedsheet__sum{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    padding:12px 14px;border-radius:16px;
+    background:linear-gradient(122deg,#f7f2ff 0%,#f1eafd 55%,#fdeef8 100%);
+    border:1.5px solid #e3d7f9;
+  }
+  .fixedsheet__sumlabel{font-size:11.3px;font-weight:800;color:#5b3fc0;letter-spacing:-.015em}
+  .fixedsheet__sumnum{font-size:11.5px;font-weight:700;color:#7a6aa0;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .fixedsheet__sumnum b{font-size:22px;font-weight:800;color:#4a2fa8;letter-spacing:-.045em}
+  .fixedsheet__sumnote{margin:7px 2px 0;font-size:10.8px;line-height:1.55;color:var(--muted-2);letter-spacing:-.012em}
+  .fixedsheet__sumnote b{color:#6b47d6;font-weight:800;font-variant-numeric:tabular-nums}
+  .fixedsheet .coopsheet__listhead span{color:#5b3fc0}
+  .fixedsheet .coopsheet__listhead em{color:#7a6aa0}
+  .fixedsheet__card{border-radius:16px;overflow:hidden;padding:0}
+  .fixedsheet__zerohead{padding:9px 14px;border-top:1px solid var(--line);background:#fbfaff;font-size:10.8px;font-weight:800;color:#a9a3bd;letter-spacing:-.015em}
+  .rowx.is-zero .rowx__amt{color:#b4aec7;font-weight:700;font-size:11.5px}
+  .fixedsheet__foot{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px}
+  .fixedsheet__go{
+    display:block;width:100%;padding:11px 12px;border-radius:13px;
+    border:1.5px solid #e4d9ff;background:#f7f3ff;
+    font-size:12.3px;font-weight:800;color:#5b3fc0;letter-spacing:-.02em;
+    transition:transform .16s var(--ease),background .18s;
+  }
+  .fixedsheet__go:active{transform:scale(.985);background:#ece5fb}
+
   /* 회사 선지출 토글 */
   .switchrow{
     display:flex;align-items:center;gap:10px;width:100%;text-align:left;
@@ -1173,7 +1211,7 @@
         <span class="kpi__meta" id="kpiIncomeMeta">세후 기준 · 아래에서 수정할 수 있어요</span>
       </button>
 
-      <button class="kpi kpi--2" type="button" data-goto="cards">
+      <button class="kpi kpi--2" type="button" id="kpiFixedCard" aria-haspopup="dialog" aria-controls="fixedSheet">
         <span class="kpi__label"><i>🏠</i>월 고정비</span>
         <span class="kpi__num kpi__num--money" id="kpiFixed">0<small>원</small></span>
         <span class="kpi__meta" id="kpiFixedMeta">입력 대기 · 탭해서 추가</span>
@@ -1717,6 +1755,39 @@
     </div>
 
     <button class="sheet__close" data-coop-close>닫기</button>
+  </div>
+</div>
+
+<!-- ══ 월 고정비 빠른 확인 시트 (월 고정비 KPI·#fixed 로 열림) ══ -->
+<div class="sheet" id="fixedSheet" aria-hidden="true">
+  <div class="sheet__backdrop" data-fixed-close></div>
+  <div class="sheet__panel fixedsheet" role="dialog" aria-modal="true" aria-labelledby="fixedSheetTitle">
+    <div class="sheet__grip"></div>
+    <div class="fixedsheet__head">
+      <div>
+        <h2 class="sheet__title" id="fixedSheetTitle">🏠 월 고정비</h2>
+        <p class="fixedsheet__sub" id="fixedSheetSub">매달 나가는 고정비</p>
+      </div>
+      <span class="fixedsheet__badge" id="fixedSheetBadge">0건</span>
+    </div>
+
+    <div class="fixedsheet__sum" id="fixedSheetSum">
+      <span class="fixedsheet__sumlabel">이번 주기 월 고정비</span>
+      <span class="fixedsheet__sumnum"><b id="fixedSheetTotal">0</b>원</span>
+    </div>
+    <p class="fixedsheet__sumnote">고정비 = 전체 고정비 항목 합계 · 월 실수령의 <b id="fixedSheetRatio">0%</b></p>
+
+    <div class="coopsheet__listhead">
+      <span>전체 고정비</span>
+      <em id="fixedSheetListNote"></em>
+    </div>
+    <div class="card fixedsheet__card" id="fixedSheetList"></div>
+
+    <div class="fixedsheet__foot">
+      <button class="fixedsheet__go" id="fixedSheetGoCards" type="button">카드·고정비 탭에서 수정/추가 →</button>
+    </div>
+
+    <button class="sheet__close" data-fixed-close>닫기</button>
   </div>
 </div>
 
@@ -3197,7 +3268,8 @@
     } else {
       fixedNum.parentNode.classList.remove("is-empty");
       var ratio = c.income > 0 ? Math.round(c.fixed / c.income * 100) : 0;
-      fixedMeta.textContent = "고정비 " + state.fixed.length + "개 · 실수령의 " + ratio + "%";
+      fixedMeta.innerHTML = state.fixed.length + "건 · 실수령의 " + ratio +
+        "%<br><b class=\"kpi__tap\">탭해서 내역 보기</b>";
     }
 
     var varNum = $("#kpiVar"), varMeta = $("#kpiVarMeta");
@@ -4357,6 +4429,64 @@
     }
   }
 
+  /* ── 렌더: 월 고정비 빠른 확인 시트 ───── */
+  function fixedSheetMemoOf(f) {
+    if (f && f.rule && f.rule.type === "parity") {
+      return basisMonthOf(viewCycle) + "월분 적용 · 홀수달 " + won(f.rule.odd) +
+             "원 / 짝수달 " + won(f.rule.even) + "원";
+    }
+    var memo = f && f.memo ? String(f.memo) : "";
+    return memo || "매달 반복";
+  }
+
+  function fixedSheetRowsHTML(list) {
+    return list.map(function (f) {
+      var amt = fixedAmountOf(f, viewCycle);
+      var ic = fixedIcon(f.name);
+      return '<div class="rowx' + (amt > 0 ? "" : " is-zero") + '">' +
+        '<i class="rowx__icon" style="background:' + ic.t + '">' + ic.e + "</i>" +
+        '<div class="rowx__body">' +
+          '<p class="rowx__title">' + esc(f.name) + "</p>" +
+          '<p class="rowx__meta">' + esc(fixedSheetMemoOf(f)) + "</p>" +
+        "</div>" +
+        '<span class="rowx__amt">' + (amt > 0 ? won(amt) + "원" : "제외") + "</span>" +
+      "</div>";
+    }).join("");
+  }
+
+  function renderFixedSheet(c) {
+    var sheetEl = $("#fixedSheet");
+    if (!sheetEl) return;
+    var list = state.fixed || [];
+    var n = list.length;
+    var ratio = c.income > 0 ? Math.round(c.fixed / c.income * 100) : 0;
+    var paid = list.filter(function (f) { return fixedAmountOf(f, viewCycle) > 0; });
+    var zeros = list.filter(function (f) { return fixedAmountOf(f, viewCycle) <= 0; });
+    paid.sort(function (a, b) {
+      var d = fixedAmountOf(b, viewCycle) - fixedAmountOf(a, viewCycle);
+      return d !== 0 ? d : String(a.name).localeCompare(String(b.name), "ko");
+    });
+
+    $("#fixedSheetBadge").textContent = n + "건";
+    $("#fixedSheetBadge").classList.toggle("is-empty", n === 0);
+    $("#fixedSheetTotal").textContent = won(c.fixed);
+    $("#fixedSheetRatio").textContent = ratio + "%";
+    $("#fixedSheetSub").textContent = cycleShort(viewCycle) + " · 매달 자동으로 계산에 들어가요";
+    $("#fixedSheetListNote").textContent = n ? n + "건 · " + won(c.fixed) + "원" : "";
+
+    if (!n) {
+      $("#fixedSheetList").innerHTML = '<div class="coopsheet__empty">🏠 아직 넣은 고정비가 없어요<br>월세·관리비, 통신비, 보험, 구독처럼 매달 나가는 것부터 넣어 보세요</div>';
+      return;
+    }
+
+    var html = fixedSheetRowsHTML(paid);
+    if (zeros.length) {
+      html += '<div class="fixedsheet__zerohead">이번 주기 제외 · 0원</div>' + fixedSheetRowsHTML(zeros);
+    }
+    html += '<div class="total"><span>고정비 합계</span><b>' + won(c.fixed) + "원</b></div>";
+    $("#fixedSheetList").innerHTML = html;
+  }
+
   function coopCopyText() {
     var c = calc();
     var open = sortedExpenses(c.coop.pending.concat(c.coop.checkItems));
@@ -4460,6 +4590,7 @@
     renderVarList(c);
     renderSettle(c);
     renderFixed(c);
+    renderFixedSheet(c);
     renderTips(c);
     renderCardMini(c);
     renderCards(c);
@@ -4830,6 +4961,7 @@
 
   function openCoopSheet(fromHash) {
     if (!coopSheetEl) return;
+    if (fixedSheetEl && fixedSheetEl.classList.contains("is-open")) closeFixedSheet();
     coopReturnFocus = (document.activeElement && document.activeElement !== document.body) ? document.activeElement : null;
     renderCoopSheet(calc());
     coopSheetEl.classList.add("is-open");
@@ -4894,6 +5026,66 @@
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && coopSheetEl.classList.contains("is-open")) closeCoopSheet();
+    });
+  }
+
+  /* ── 월 고정비: KPI 카드 → 빠른 확인 시트 ── */
+  var fixedSheetEl = $("#fixedSheet");
+  var fixedReturnFocus = null;
+
+  function openFixedSheet(fromHash) {
+    if (!fixedSheetEl) return;
+    if (coopSheetEl && coopSheetEl.classList.contains("is-open")) closeCoopSheet();
+    fixedReturnFocus = (document.activeElement && document.activeElement !== document.body) ? document.activeElement : null;
+    renderFixedSheet(calc());
+    fixedSheetEl.classList.add("is-open");
+    fixedSheetEl.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    if (!fromHash && location.hash !== "#fixed") {
+      try { history.replaceState(null, "", location.pathname + location.search + "#fixed"); } catch (e) {}
+    }
+    var closeBtn = $(".sheet__close", fixedSheetEl);
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+
+  function closeFixedSheet() {
+    if (!fixedSheetEl || !fixedSheetEl.classList.contains("is-open")) return;
+    fixedSheetEl.classList.remove("is-open");
+    fixedSheetEl.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (location.hash === "#fixed") {
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    }
+    if (fixedReturnFocus && fixedReturnFocus.focus) {
+      fixedReturnFocus.focus({ preventScroll: true });
+    }
+    fixedReturnFocus = null;
+  }
+
+  function goFixedManage() {
+    closeFixedSheet();
+    setTab("cards");
+    setTimeout(function () {
+      var el = $("#p7");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 120);
+  }
+
+  if (fixedSheetEl) {
+    var kpiFixedCard = $("#kpiFixedCard");
+    if (kpiFixedCard) {
+      kpiFixedCard.addEventListener("click", function () {
+        /* 고정비가 하나도 없으면 바로 넣을 수 있게 고정비 추가 칸으로 보냅니다 */
+        if (!state.fixed.length) { goFixedManage(); return; }
+        openFixedSheet();
+      });
+    }
+    $$("[data-fixed-close]", fixedSheetEl).forEach(function (el) {
+      el.addEventListener("click", closeFixedSheet);
+    });
+    $("#fixedSheetGoCards").addEventListener("click", goFixedManage);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && fixedSheetEl.classList.contains("is-open")) closeFixedSheet();
     });
   }
 
@@ -5281,12 +5473,17 @@
   $("#incomeInput").placeholder = String(state.income);
   render();
 
-  /* budget.html#coop 로 들어오면 회사 선지출 시트를 바로 열어 둡니다 */
-  function openCoopFromHash() {
+  /* budget.html#coop → 회사 선지출 시트, budget.html#fixed → 월 고정비 시트로 바로 열기 */
+  function openSheetFromHash() {
     if (location.hash === "#coop") openCoopSheet(true);
+    else if (location.hash === "#fixed") openFixedSheet(true);
+    else {
+      if (typeof coopSheetEl !== "undefined" && coopSheetEl && coopSheetEl.classList.contains("is-open")) closeCoopSheet();
+      if (typeof fixedSheetEl !== "undefined" && fixedSheetEl && fixedSheetEl.classList.contains("is-open")) closeFixedSheet();
+    }
   }
-  openCoopFromHash();
-  window.addEventListener("hashchange", openCoopFromHash);
+  openSheetFromHash();
+  window.addEventListener("hashchange", openSheetFromHash);
 })();
 </script>
 </body>
