@@ -771,6 +771,7 @@
     transition:transform .16s var(--ease),background .18s,border-color .18s,color .18s;
   }
   .coopsheet__copy:active{transform:scale(.985)}
+  .coopsheet__copy:disabled{background:#f7f5fc;border-color:#eeebf7;color:#a9a3bd;box-shadow:none;transform:none}
   .coopsheet__copy.is-done{background:#eefaf3;border-color:#cdeedd;color:#0f8a63}
   .coopsheet__listhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:15px 2px 7px}
   .coopsheet__listhead span{font-size:11.3px;font-weight:800;color:#8a4b06;letter-spacing:-.02em}
@@ -4330,13 +4331,11 @@
       ? "내 돈이 먼저 나간 금액이에요 · 재정신청하고 체크하면 완료로 넘어가요"
       : (done.length ? "미청구 없음 · 지금까지 " + done.length + "건 " + won(c.coop.doneSum) + "원 청구했어요"
                      : "회사 선지출을 기록하면 여기에 바로 떠요");
-    $("#coopSheetListNote").textContent = open.length
-      ? open.length + "건 · " + won(openSum) + "원"
-      : (done.length ? "미청구 없음" : "");
+    $("#coopSheetListNote").textContent = open.length ? open.length + "건 · " + won(openSum) + "원" : "";
 
     $("#coopSheetList").innerHTML = open.length
       ? open.map(coopSheetRowHTML).join("")
-      : '<div class="coopsheet__empty">🏢 청구할 미청구 내역이 없어요<br>재정신청하실 것이 남아 있다면 지출을 회사 선지출로 기록해 주세요</div>';
+      : '<div class="coopsheet__empty">🏢 청구 대기 중인 회사 선지출이 없어요<br>새로 생긴 건은 지출을 회사 선지출로 기록하면 바로 올라와요</div>';
 
     var doneWrap = $("#coopSheetDoneWrap");
     if (done.length) {
@@ -4353,6 +4352,7 @@
     var copyBtn = $("#coopCopyBtn");
     if (copyBtn && !copyBusy) {
       copyBtn.classList.toggle("is-done", false);
+      copyBtn.disabled = !open.length;
       copyBtn.textContent = open.length ? COPY_LABEL : "📋 복사할 미청구 내역이 없어요";
     }
   }
