@@ -2278,6 +2278,17 @@
     { id: "s37-1214-daiso",     date: "2026-12-14", amount: 2000, memo: "다이소 (건전지·배수구커버)", cat: "life", card: "네이버 현대카드" }
   ];
 
+  /* 12/14 방배보건지소 보건증(건강진단결과서) 검사 3,000원 — 네이버 현대카드 (다은님 2026-12-14 전달).
+     · 카드 결제라 보유 현금(592,063원)에는 변동이 없습니다. 카테고리는 건강·의료(health).
+     · 이 배치로 새 주기(2026-12-12 ~ 2027-01-11) 변동 지출이 234,917원(11건) → 237,917원(12건),
+       남은 가용 예산이 1,313,018원 → 1,310,018원(하루 45,173원 · 29일)이 되고,
+       네이버 현대카드 실적은 220,917원 → 223,917원(22%)이 됩니다. */
+  var SEED_KEY_1214C   = "daeun-budget-seed-v38";
+  var SEED_ITEMS_1214C = [
+    /* ── 12/14 (월) ── */
+    { id: "s38-1214-healthcert", date: "2026-12-14", amount: 3000, memo: "방배보건지소 보건증 검사", cat: "health", card: "네이버 현대카드" }
+  ];
+
   /* 12/7 병원비 5,600원 — 금액은 그대로, 가맹점 이름만 '병원비'에서 보완합니다.
      이미 v18이 깔린 브라우저에는 '병원비'로 저장돼 있어 한 번만 바꿔 줍니다. */
   var HOSP_PATCH_KEY  = "daeun-budget-seed-v23";
@@ -2945,6 +2956,7 @@
       { key: SEED_KEY_1213C, items: SEED_ITEMS_1213C },
       { key: SEED_KEY_1214,  items: SEED_ITEMS_1214 },
       { key: SEED_KEY_1214B, items: SEED_ITEMS_1214B },
+      { key: SEED_KEY_1214C, items: SEED_ITEMS_1214C },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
