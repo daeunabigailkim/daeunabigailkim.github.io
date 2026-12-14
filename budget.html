@@ -2649,6 +2649,11 @@
   var CASH_PATCH5_AMOUNT = 85000;
   var CASH_PATCH5_NOTE_FROM = "12/6 00:23 기준 · 12/11까지 생활비 외 비상금 분리 권장";
   var CASH_PATCH5_NOTE_TO   = "12/6 00:23 기준 · 12/11 젤카야노 85,000원(택배 포함) 결제 반영 · 비상금 분리 권장";
+  /* v6 — 2026-12-11 신한카드 캐시백 22,000원을 한 번만 더합니다 */
+  var CASH_PATCH6_KEY = "daeun-budget-cash-patch-v6";
+  /* v7 — 2026-12-14 한화생명 사고보상 66,080원을 한 번만 더합니다
+     (v6·v7 반영 후 보유 현금 합계 592,063원 → 680,143원) */
+  var CASH_PATCH7_KEY = "daeun-budget-cash-patch-v7";
   var CASH_SEED = [
     { id: "cash-1", name: "현재 보유 현금 (카드 상환 후 잔액)", bank: "신한/생활비", amount: 443563,
       note: "12/6 00:23 기준 · 12/11 젤카야노 85,000원(택배 포함) 결제 반영 · 비상금 분리 권장" },
@@ -2657,7 +2662,11 @@
     { id: "cash-3", name: "12/6 초1 피아노 시범수업", bank: "부수입 입금", amount: 20000,
       note: "2026-12-06 수업비 입금" },
     { id: "cash-4", name: "12/11 엄마 핏펫 대납 정산", bank: "정산 입금", amount: 50000,
-      note: "2026-12-11 엄마 입금 · 핏펫 40,267원 상계 후 차액 9,733원 포함" }
+      note: "2026-12-11 엄마 입금 · 핏펫 40,267원 상계 후 차액 9,733원 포함" },
+    { id: "cash-5", name: "12/11 신한카드 캐시백", bank: "캐시백·환급", amount: 22000,
+      note: "2026-12-11 FB자금 입금 (신한카드 5천원 이상 사용 캐시백)" },
+    { id: "cash-6", name: "12/14 한화생명 사고보상", bank: "보험금 입금", amount: 66080,
+      note: "2026-12-14 펌뱅킹 이체 (한화생명 사고보상)" }
   ];
   var stateCash = [];
   function normCash(a) {
@@ -2744,6 +2753,38 @@
       if (String(target.note || "").trim() === CASH_PATCH5_NOTE_FROM) target.note = CASH_PATCH5_NOTE_TO;
       saveCash();
       done();
+    })();
+    /* 신한카드 캐시백(cash-5) 병합 — 한 번만 더하고, 기존 항목 금액은 그대로 둡니다. */
+    (function mergeCashPatch6() {
+      var already = false;
+      try { already = localStorage.getItem(CASH_PATCH6_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var target = null;
+      CASH_SEED.forEach(function (a) { if (a.id === "cash-5") target = a; });
+      if (!target) return;
+      var norm = function (s) { return String(s || "").replace(/\s+/g, ""); };
+      var has = stateCash.some(function (a) { return a.id === target.id || norm(a.name) === norm(target.name); });
+      if (!has) {
+        stateCash.push(normCash(target));
+        saveCash();
+      }
+      try { localStorage.setItem(CASH_PATCH6_KEY, "1"); } catch (e) {}
+    })();
+    /* 한화생명 사고보상(cash-6) 병합 — 한 번만 더하고, 기존 항목 금액은 그대로 둡니다. */
+    (function mergeCashPatch7() {
+      var already = false;
+      try { already = localStorage.getItem(CASH_PATCH7_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var target = null;
+      CASH_SEED.forEach(function (a) { if (a.id === "cash-6") target = a; });
+      if (!target) return;
+      var norm = function (s) { return String(s || "").replace(/\s+/g, ""); };
+      var has = stateCash.some(function (a) { return a.id === target.id || norm(a.name) === norm(target.name); });
+      if (!has) {
+        stateCash.push(normCash(target));
+        saveCash();
+      }
+      try { localStorage.setItem(CASH_PATCH7_KEY, "1"); } catch (e) {}
     })();
   })();
   function saveCash() {
