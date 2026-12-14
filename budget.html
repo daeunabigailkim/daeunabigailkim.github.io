@@ -2171,8 +2171,9 @@
     { id: "fx-db-2", name: "DB손해보험 (2)", amount: 159090, memo: "매달 카드 결제 · 보험료", rule: null },
     /* v6 — 다은님이 알려준 현대해상 펫보험 (11월 주기 고정비 13건 784,619원) */
     { id: "fx-hyundai-pet", name: "현대해상 (펫보험)", amount: 82170, memo: "매달 카드 결제 · 펫보험", rule: null },
-    /* v7 — 다은님이 12/9에 알려준 12월 도시가스 (2026-12-12 새 주기부터 적용) */
-    { id: "fx-city-gas", name: "도시가스 (12월분)", amount: 106510, memo: "납부 마감 12/21 · 겨울 난방비", rule: null },
+    /* v7 — 다은님이 12/9에 알려준 12월 도시가스 (2026-12-12 새 주기부터 적용)
+       2026-12-14 다은님 확인: 12/21 납부는 현대카드 자동이체 */
+    { id: "fx-city-gas", name: "도시가스 (12월분)", amount: 106510, memo: "현대카드 자동이체 (12/21 예정) · 겨울 난방비", rule: null },
     /* v8 — 다은님이 12/13에 확인해 준 엄마집 인터넷 (대한항공 030 · 12/12 00:46 승인) */
     { id: "fx-mom-kt-internet", name: "엄마집 KT인터넷", amount: 44000, memo: "매월 12일경 · 대한항공 030", rule: null }
   ];
@@ -2180,6 +2181,15 @@
   /* v6 — 이미 시딩된 브라우저의 메리츠화재 메모를 펫보험으로 한 번만 다듬습니다
      (메모를 직접 고친 경우에는 건드리지 않도록 예전 기본값일 때만 바꿉니다) */
   var FIXED_MEMO_PATCH_V6 = { "fx-meritz": { from: "매달 카드 결제 · 보험료", to: "매달 카드 결제 · 펫보험" } };
+
+  /* 12월 도시가스가 12/21 현대카드 자동이체임을 다은님이 2026-12-14 확인.
+     고정비 시드가 이미 깔린 브라우저도 메모만 예전 기본값일 때 한 번 바꿔 줍니다(직접 고친 메모는 유지). */
+  var GAS_AUTOPAY_PATCH_KEY = "daeun-budget-gas-autopay-v1";
+  var GAS_AUTOPAY_PATCH = {
+    id: "fx-city-gas",
+    from: "납부 마감 12/21 · 겨울 난방비",
+    to: "현대카드 자동이체 (12/21 예정) · 겨울 난방비"
+  };
 
   var CATS = [
     { id: "food",   name: "식비·배달",   emoji: "🍚", color: "#ee7fa4", tint: "#fdeef3" },
@@ -2897,6 +2907,20 @@
         });
       });
       try { localStorage.setItem(SEED_FIXED_KEY, "1"); } catch (e) {}
+    })();
+
+    /* 12월 도시가스 메모에 현대카드 자동이체(12/21 예정)를 한 번만 반영 */
+    (function gasAutopayPatch() {
+      var already = false;
+      try { already = localStorage.getItem(GAS_AUTOPAY_PATCH_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      state.fixed.forEach(function (f) {
+        if (f.id !== GAS_AUTOPAY_PATCH.id) return;
+        if (String(f.memo || "").trim() !== GAS_AUTOPAY_PATCH.from) return;
+        f.memo = GAS_AUTOPAY_PATCH.to;
+        changed = true;
+      });
+      try { localStorage.setItem(GAS_AUTOPAY_PATCH_KEY, "1"); } catch (e) {}
     })();
 
     /* 고정비로 옮긴 3건을 변동 지출에서 제거 — 기존 브라우저에 같은 id가 남아 있으면 지웁니다 */
