@@ -362,6 +362,31 @@
   .diet__alt{margin-top:3px;font-size:9.5px;font-weight:700;color:var(--muted-2);letter-spacing:-.01em;line-height:1.5;word-break:keep-all}
   .diet__foot{margin-top:7px;font-size:9px;font-weight:600;color:var(--muted-2);letter-spacing:-.01em;line-height:1.5;word-break:keep-all}
 
+  .meas{
+    margin-top:11px;
+    padding:12px 13px;
+    border-radius:16px;
+    background:linear-gradient(120deg,#f5fbf7,#fdfefd);
+    border:1px solid #d9eee2;
+  }
+  .meas__title{display:flex;align-items:baseline;gap:6px;font-size:10px;font-weight:800;letter-spacing:.04em;color:#2f8a63}
+  .meas__title span{margin-left:auto;font-size:9.5px;font-weight:700;letter-spacing:-.01em;color:var(--muted-2);font-variant-numeric:tabular-nums}
+  .meas__grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px}
+  .meas__cell{padding:7px 1px 6px;border-radius:11px;background:#fff;border:1px solid #e2f0e8;text-align:center}
+  .meas__cell span{display:block;font-size:9px;font-weight:700;color:var(--muted);letter-spacing:-.02em;white-space:nowrap}
+  .meas__cell b{display:block;margin-top:2px;font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15}
+  .meas__cell b small{font-size:8.5px;font-weight:700;color:var(--muted-2);margin-left:1px;letter-spacing:0}
+
+  .sizecmp{margin-top:2px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .sizecmp__row{display:grid;grid-template-columns:1.25fr 1fr 1fr;align-items:center;padding:8px 10px;font-size:11.5px;letter-spacing:-.015em}
+  .sizecmp__row + .sizecmp__row{border-top:1px dashed #f1e6d7}
+  .sizecmp__row.is-head{background:#f5fbf7;font-size:10px;padding:7px 10px}
+  .sizecmp__k{font-weight:700;color:var(--muted)}
+  .sizecmp__v{text-align:center;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+  .sizecmp__row.is-head .sizecmp__v{font-size:10.5px;font-weight:800;color:var(--ink-2)}
+  .sizecmp__row.is-head .sizecmp__k{font-weight:800;color:var(--muted-2)}
+  .sizecmp__v small{font-size:8.5px;font-weight:700;color:var(--muted-2);margin-left:1px;letter-spacing:0}
+
   .whist{margin-top:10px}
   .whist__row{
     display:flex;align-items:center;gap:8px;
@@ -934,6 +959,7 @@
       id:'aeong', name:'김애옹', emoji:'🐶',
       birth:'2021-03-27', breed:'믹스견', reg:'410097800312376',
       weight:6.8, neutered:true,
+      size:{date:'2026-11-08', neck:30, back:37, chest:50, legFront:12, legBack:22},
       badge:{t:'위장 약함', icon:'⚠️', cls:''},
       kcal:{target:330, food:290, formula:'점진 증량 중 · 표준 감량 목표 413 kcal',
             alt:'표준 목표까지는 저녁 75g · 사료 373 kcal'},
@@ -952,6 +978,7 @@
       id:'ongsim', name:'김옹심', emoji:'🐕',
       birth:'2025-03-27', breed:'믹스견', reg:'410100012918024',
       weight:14.2, neutered:true,
+      size:{date:'2026-11-08', neck:36, back:46, chest:58, legFront:30, legBack:36},
       badge:{t:'해산물 알러지', icon:'🦐', cls:'badge--rose'},
       kcal:{target:819, food:779, formula:'RER 512 × 1.6 · 중성화 완료 유지',
             alt:'성장기 상한(×2.0)으로 볼 때는 1,024 kcal · 하루 269g(아침·저녁 135g)'},
@@ -966,6 +993,15 @@
          s:'식스펫 순닭가슴살 1~2개'}
       ]
     }
+  ];
+
+  /* ── 신체 치수 항목 (cm) ─────────────────── */
+  var SIZE_DEFS = [
+    {k:'neck',     label:'목둘레'},
+    {k:'back',     label:'등길이'},
+    {k:'chest',    label:'가슴둘레'},
+    {k:'legFront', label:'앞다리'},
+    {k:'legBack',  label:'뒷다리'}
   ];
 
   var CHECK_DEFS = [
@@ -1265,6 +1301,21 @@
     $('#heroSub').innerHTML = sub;
   }
 
+  /* ── 신체 치수 블록 ─────────────────────── */
+  function sizeBlock(dog){
+    var s = dog.size;
+    if(!s) return '';
+    return '<div class="meas">' +
+      '<p class="meas__title">📏 신체 치수<span>' + fmtDateDot(s.date) + ' 측정 · cm</span></p>' +
+      '<div class="meas__grid">' +
+        SIZE_DEFS.map(function(d){
+          return '<div class="meas__cell"><span>' + d.label + '</span>' +
+            '<b>' + esc(s[d.k]) + '<small>cm</small></b></div>';
+        }).join('') +
+      '</div>' +
+    '</div>';
+  }
+
   /* ── 프로필 페이지 ─────────────────────── */
   function renderProfile(){
     var html = '<div class="note"><span>🐾</span><div>두 아이 기본 정보예요. 몸무게는 <b>＋ 기록</b>으로 날짜별로 남기고, 등록번호는 <b>복사</b> 버튼으로 바로 옮길 수 있어요.</div></div>';
@@ -1317,6 +1368,8 @@
               '<button class="mini" data-act="weight-add" data-dog="' + dog.id + '">＋ 기록</button>' +
             '</div>' +
           '</div>' +
+
+          sizeBlock(dog) +
 
           '<div class="diet">' +
             '<p class="diet__title">하루 식단 · ' + fmtKg(dog.weight) + 'kg 기준</p>' +
@@ -1549,7 +1602,32 @@
   }
 
   function renderSupply(){
-    var html = '<div class="card">' +
+    var html = '';
+    if(DOGS.length && DOGS[0].size){
+      html += '<div class="card">' +
+        '<div class="card__head"><p class="card__title">📏 신체 치수 비교</p>' +
+          '<p class="card__side">' + fmtDateDot(DOGS[0].size.date) + ' 측정 · cm</p></div>' +
+        '<div class="card__body">' +
+          '<div class="note"><span>📐</span><div>옷·하네스·가방을 고를 때 두 아이 치수를 한눈에 볼 수 있어요.</div></div>' +
+          '<div class="sizecmp">' +
+            '<div class="sizecmp__row is-head"><span class="sizecmp__k">항목</span>' +
+              DOGS.map(function(dog){
+                return '<span class="sizecmp__v">' + dog.emoji + ' ' + esc(dogShort(dog.id)) + '</span>';
+              }).join('') +
+            '</div>' +
+            SIZE_DEFS.map(function(d){
+              return '<div class="sizecmp__row"><span class="sizecmp__k">' + d.label + '</span>' +
+                DOGS.map(function(dog){
+                  var v = (dog.size && dog.size[d.k] != null) ? dog.size[d.k] : '–';
+                  return '<span class="sizecmp__v">' + esc(v) + (dog.size ? '<small>cm</small>' : '') + '</span>';
+                }).join('') +
+              '</div>';
+            }).join('') +
+          '</div>' +
+        '</div></div>';
+    }
+
+    html += '<div class="card">' +
       '<div class="card__head"><p class="card__title">📦 용품 재고</p>' +
         '<p class="card__side">' + S.items.length + '개</p></div>' +
       '<div class="card__body">' +
