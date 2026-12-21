@@ -2388,6 +2388,15 @@
     { id: "s43-1209-haidilao", date: "2026-12-09", amount: 34300, memo: "하이디라오 (친구 송금 · 카카오페이)", cat: "food", card: "계좌·현금" }
   ];
 
+  /* 12/21 김옹심용 글피(GLPEE) G-칼라 + G-리쉬 2.0 세트 71,000원 — NH올원 LGU+카드(5363) 일시불 (다은님 2026-12-21 20:15 결제).
+     · 이번 주기(12/12~1/11) 개인 변동 지출 489,220원(26건) → 560,220원(27건),
+       남은 가용 예산 1,058,715원 → 987,715원(하루 44,896원 · 22일).
+     · NH올원 LGU+카드 개인 사용액(실적) 100,464원(33%) → 171,464원(57% · 남은 실적 128,536원). */
+  var SEED_KEY_1221_3   = "daeun-budget-seed-v44";
+  var SEED_ITEMS_1221_3 = [
+    { id: "s44-1221-glpee", date: "2026-12-21", amount: 71000, memo: "글피 G-칼라·리쉬 세트 (옹심이)", cat: "dog", card: "NH올원 LGU+카드(5363)" }
+  ];
+
   /* 12/14 카카오 29,946원 = 아몬드브리즈 구매분, 회사 청구 대상(다은님 2026-12-21 확인).
      · v40 시드는 회사 선지출(company: true, memo "아몬드브리즈 (카카오)")로 고쳐 두고,
      · 이미 v40이 깔린 브라우저에는 아래 patch가 같은 id를 한 번만 회사 선지출로 전환합니다.
@@ -3178,6 +3187,7 @@
       { key: SEED_KEY_1220,  items: SEED_ITEMS_1220 },
       { key: SEED_KEY_1221,  items: SEED_ITEMS_1221 },
       { key: SEED_KEY_1221_2, items: SEED_ITEMS_1221_2 },
+      { key: SEED_KEY_1221_3, items: SEED_ITEMS_1221_3 },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
