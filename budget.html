@@ -2322,7 +2322,7 @@
   var SEED_KEY_1219   = "daeun-budget-seed-v40";
   var SEED_ITEMS_1219 = [
     /* ── 12/14 (월) ── */
-    { id: "s40-1214-kakao",          date: "2026-12-14", amount: 29946, memo: "카카오",                  cat: "shop", card: "네이버 현대카드" },
+    { id: "s40-1214-kakao",          date: "2026-12-14", amount: 29946, memo: "아몬드브리즈 (카카오)",     cat: "shop", card: "네이버 현대카드", company: true },
     /* ── 12/15 (화) ── */
     { id: "s40-1215-rowing",         date: "2026-12-15", amount: 6500,  memo: "로잉커피바",              cat: "cafe", card: "네이버 현대카드" },
     { id: "s40-1215-laopiyak",       date: "2026-12-15", amount: 13000, memo: "라오삐약 (회사 선지출)",   cat: "food", card: "네이버 현대카드", company: true },
@@ -2379,6 +2379,22 @@
   var SEED_ITEMS_1221 = [
     { id: "s42-1211-coop-microwave", date: "2026-12-11", amount: 80000, memo: "회사 전자레인지 (당근 구매 · 12/10 2만+12/11 6만)", cat: "shop", card: "계좌·현금", company: true }
   ];
+
+  /* 12/9 하이디라오 34,300원 — 다은님 2026-12-21 확인(친구 송금 · 카카오페이).
+     · 12/9는 지난 주기(11/12~12/11)라 이번 주기(12/12~1/11) 변동 지출·남은 가용 예산에는 영향이 없습니다.
+     · 지난 주기 변동 지출 합계에 34,300원이 더해집니다. */
+  var SEED_KEY_1221_2   = "daeun-budget-seed-v43";
+  var SEED_ITEMS_1221_2 = [
+    { id: "s43-1209-haidilao", date: "2026-12-09", amount: 34300, memo: "하이디라오 (친구 송금 · 카카오페이)", cat: "food", card: "계좌·현금" }
+  ];
+
+  /* 12/14 카카오 29,946원 = 아몬드브리즈 구매분, 회사 청구 대상(다은님 2026-12-21 확인).
+     · v40 시드는 회사 선지출(company: true, memo "아몬드브리즈 (카카오)")로 고쳐 두고,
+     · 이미 v40이 깔린 브라우저에는 아래 patch가 같은 id를 한 번만 회사 선지출로 전환합니다.
+     · 이번 주기 개인 변동 지출에서 빠지고, 회사 선지출 미청구에 합산됩니다. */
+  var ALMOND_COMPANY_PATCH_KEY  = "daeun-budget-company-patch-v1";
+  var ALMOND_COMPANY_PATCH_ID   = "s40-1214-kakao";
+  var ALMOND_COMPANY_PATCH_MEMO = { from: "카카오", to: "아몬드브리즈 (카카오)" };
 
   /* 12/7 병원비 5,600원 — 금액은 그대로, 가맹점 이름만 '병원비'에서 보완합니다.
      이미 v18이 깔린 브라우저에는 '병원비'로 저장돼 있어 한 번만 바꿔 줍니다. */
@@ -3129,6 +3145,7 @@
       { key: SEED_KEY_1219,  items: SEED_ITEMS_1219 },
       { key: SEED_KEY_1220,  items: SEED_ITEMS_1220 },
       { key: SEED_KEY_1221,  items: SEED_ITEMS_1221 },
+      { key: SEED_KEY_1221_2, items: SEED_ITEMS_1221_2 },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
@@ -3261,6 +3278,19 @@
         if (!e.card) { e.card = DOMAIN_CARD_PATCH_CARD; changed = true; }
       });
       try { localStorage.setItem(DOMAIN_CARD_PATCH_KEY, "1"); } catch (e) {}
+    })();
+
+    /* 이미 v40이 깔린 브라우저에서 12/14 카카오 29,946원을 아몬드브리즈 회사 선지출로 한 번만 전환 */
+    (function almondCompanyPatch() {
+      var already = false;
+      try { already = localStorage.getItem(ALMOND_COMPANY_PATCH_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      state.expenses.forEach(function (e) {
+        if (e.id !== ALMOND_COMPANY_PATCH_ID) return;
+        if (!e.company) { e.company = true; changed = true; }
+        if (String(e.memo || "").trim() === ALMOND_COMPANY_PATCH_MEMO.from) { e.memo = ALMOND_COMPANY_PATCH_MEMO.to; changed = true; }
+      });
+      try { localStorage.setItem(ALMOND_COMPANY_PATCH_KEY, "1"); } catch (e) {}
     })();
 
     /* 고정비 병합 — 같은 이름(또는 같은 id)의 고정비가 이미 있으면 건너뜁니다 */
