@@ -2371,6 +2371,15 @@
     { id: "s41-1218-philmedis",        date: "2026-12-18", amount: 88164,  memo: "필메디스의원 (운동부하검사·할부)", cat: "health", card: "NH올원 LGU+카드(5363)" }
   ];
 
+  /* 회사 전자레인지 80,000원 (당근 구매 · 12/10 예약금 20,000원 + 12/11 잔금 60,000원 완납) — 다은님 2026-12-21 확인.
+     · 카카오뱅크 마이너스통장 이체라 결제수단은 계좌·현금(card)으로 넣습니다.
+     · 날짜는 완납일 12/11(이전 주기 11/12~12/11)이지만, 회사 선지출(company: true) 합계는 전체 기간으로 집계됩니다.
+     · 이 배치로 회사 선지출 미청구가 19건 389,804원 → 20건 469,804원이 됩니다. */
+  var SEED_KEY_1221   = "daeun-budget-seed-v42";
+  var SEED_ITEMS_1221 = [
+    { id: "s42-1211-coop-microwave", date: "2026-12-11", amount: 80000, memo: "회사 전자레인지 (당근 구매 · 12/10 2만+12/11 6만)", cat: "shop", card: "계좌·현금", company: true }
+  ];
+
   /* 12/7 병원비 5,600원 — 금액은 그대로, 가맹점 이름만 '병원비'에서 보완합니다.
      이미 v18이 깔린 브라우저에는 '병원비'로 저장돼 있어 한 번만 바꿔 줍니다. */
   var HOSP_PATCH_KEY  = "daeun-budget-seed-v23";
@@ -2571,6 +2580,15 @@
   /* v4 — 2026-12-06 다은님이 알려준 실제 대출 5건의 금리·상환방식·상환 순위를 시드에 반영합니다.
      시드와 별개로, 이미 저장된 브라우저에도 아래 일회성 패치로 금리·순위·상환방식을 채웁니다. */
   var LOAN_RATE_PATCH_KEY = "daeun-budget-loans-rate-patch-v1";
+  /* v5 — 2026-12-21 케이뱅크·카카오뱅크 마이너스통장 12/12 기준 잔액 반영
+     · 케이뱅크: 2,737,911원 → 2,778,625원 (12/12 결산원가 이자 -17,845원 · 12/10 LG전자 구독료 -22,900원 · 리워드 +31원)
+     · 카카오뱅크: 2,872,566원 → 2,986,753원 (12/09 카카오페이 -34,300원 · 12/10 전자레인지-당근 -20,000원 · 12/11 신윤섭 -60,000원 · 매일 걷고 혜택 받기 리워드)
+     기존 브라우저에 예전 잔액이 저장되어 있으면 아래 일회성 패치로 한 번만 고칩니다. */
+  var LOAN_BALANCE_PATCH_KEY = "daeun-budget-loans-balance-patch-v2";
+  var LOAN_BALANCE_PATCH = {
+    "loan-kbank-minus":     { name: "케이뱅크 마이너스통장",   from: 2737911, to: 2778625 },
+    "loan-kakaobank-minus": { name: "카카오뱅크 마이너스통장", from: 2872566, to: 2986753 }
+  };
   var LOAN_RATE_PATCH = {
     "loan-kakaobank-minus":    { rate: 8.655, priority: 1, way: "마이너스통장" },
     "loan-kbank-minus":        { rate: 7.5,   priority: 2, way: "마이너스통장", balanceFrom: 2757925, balanceTo: 2737911 },
@@ -2579,9 +2597,9 @@
     "loan-nh":                 { rate: 4.72,  priority: 5, way: "기존 대출" }
   };
   var LOAN_SEED = [
-    { id: "loan-kakaobank-minus", name: "카카오뱅크 마이너스통장", principal: 2872566, rate: 8.655, priority: 1, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
+    { id: "loan-kakaobank-minus", name: "카카오뱅크 마이너스통장", principal: 2986753, rate: 8.655, priority: 1, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
       memo: "마이너스통장 · 1순위 상환" },
-    { id: "loan-kbank-minus", name: "케이뱅크 마이너스통장", principal: 2737911, rate: 7.5, priority: 2, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
+    { id: "loan-kbank-minus", name: "케이뱅크 마이너스통장", principal: 2778625, rate: 7.5, priority: 2, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
       memo: "마이너스통장 · 2순위 상환" },
     { id: "loan-shinhan-saehuimang", name: "신한 쏠편한 새희망홀씨", principal: 6000000, rate: 6.52, priority: 3, months: 60, monthly: 130000, paidCount: 0, extraPaid: 0, start: "2026-12-05",
       memo: "60개월 원금균등분할 · 3순위 상환 · 월 약 130,000원" },
@@ -2689,6 +2707,33 @@
       });
       if (changed) saveLoans();
       try { localStorage.setItem(LOAN_RATE_PATCH_KEY, "1"); } catch (e) {}
+    })();
+    /* 마이너스통장 잔액 정정 — 예전 시드 금액 그대로이고 상환 기록이 없을 때만 한 번 바꿉니다.
+       · 케이뱅크 2,737,911원 → 2,778,625원, 카카오뱅크 2,872,566원 → 2,986,753원 (2026-12-21 반영)
+       · 다은님이 직접 고친 금액·다른 대출은 건드리지 않습니다. */
+    (function patchLoanBalances() {
+      var already = false;
+      try { already = localStorage.getItem(LOAN_BALANCE_PATCH_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var norm = function (s) { return String(s || "").replace(/\s+/g, ""); };
+      var changed = false;
+      stateLoans.forEach(function (l) {
+        var key = LOAN_BALANCE_PATCH[l.id] ? l.id : null;
+        if (!key) {
+          Object.keys(LOAN_BALANCE_PATCH).some(function (k) {
+            if (norm(l.name) === norm(LOAN_BALANCE_PATCH[k].name)) { key = k; return true; }
+            return false;
+          });
+        }
+        var p = key ? LOAN_BALANCE_PATCH[key] : null;
+        if (!p) return;
+        if (l.principal === p.from && !(l.paidCount > 0) && !(l.extraPaid > 0)) {
+          l.principal = p.to;
+          changed = true;
+        }
+      });
+      if (changed) saveLoans();
+      try { localStorage.setItem(LOAN_BALANCE_PATCH_KEY, "1"); } catch (e) {}
     })();
   })();
   function saveLoans() {
@@ -3083,6 +3128,7 @@
       { key: SEED_KEY_1214D, items: SEED_ITEMS_1214D },
       { key: SEED_KEY_1219,  items: SEED_ITEMS_1219 },
       { key: SEED_KEY_1220,  items: SEED_ITEMS_1220 },
+      { key: SEED_KEY_1221,  items: SEED_ITEMS_1221 },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
