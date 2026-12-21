@@ -2596,14 +2596,15 @@
   /* v4 — 2026-12-06 다은님이 알려준 실제 대출 5건의 금리·상환방식·상환 순위를 시드에 반영합니다.
      시드와 별개로, 이미 저장된 브라우저에도 아래 일회성 패치로 금리·순위·상환방식을 채웁니다. */
   var LOAN_RATE_PATCH_KEY = "daeun-budget-loans-rate-patch-v1";
-  /* v5 — 2026-12-21 케이뱅크·카카오뱅크 마이너스통장 12/12 기준 잔액 반영
-     · 케이뱅크: 2,737,911원 → 2,778,625원 (12/12 결산원가 이자 -17,845원 · 12/10 LG전자 구독료 -22,900원 · 리워드 +31원)
-     · 카카오뱅크: 2,872,566원 → 2,986,753원 (12/09 카카오페이 -34,300원 · 12/10 전자레인지-당근 -20,000원 · 12/11 신윤섭 -60,000원 · 매일 걷고 혜택 받기 리워드)
+  /* v5 — 2026-12-21 케이뱅크·카카오뱅크 마이너스통장 잔액 반영
+     · 케이뱅크: 2,778,625원 → 2,713,114원 (12/21 당근 +65,500원 · 17:20 입금 리워드 +11원)
+     · 카카오뱅크: 2,986,753원 (12/12 기준 변동 없음)
+     · 아직 12/12 패치 전인 브라우저의 예전 값(케이뱅크 2,737,911원·카카오뱅크 2,872,566원)도 함께 최신값으로 맞춥니다.
      기존 브라우저에 예전 잔액이 저장되어 있으면 아래 일회성 패치로 한 번만 고칩니다. */
-  var LOAN_BALANCE_PATCH_KEY = "daeun-budget-loans-balance-patch-v2";
+  var LOAN_BALANCE_PATCH_KEY = "daeun-budget-loans-balance-patch-v3";
   var LOAN_BALANCE_PATCH = {
-    "loan-kbank-minus":     { name: "케이뱅크 마이너스통장",   from: 2737911, to: 2778625 },
-    "loan-kakaobank-minus": { name: "카카오뱅크 마이너스통장", from: 2872566, to: 2986753 }
+    "loan-kbank-minus":     { name: "케이뱅크 마이너스통장",   from: [2737911, 2778625], to: 2713114 },
+    "loan-kakaobank-minus": { name: "카카오뱅크 마이너스통장", from: [2872566], to: 2986753 }
   };
   var LOAN_RATE_PATCH = {
     "loan-kakaobank-minus":    { rate: 8.655, priority: 1, way: "마이너스통장" },
@@ -2615,7 +2616,7 @@
   var LOAN_SEED = [
     { id: "loan-kakaobank-minus", name: "카카오뱅크 마이너스통장", principal: 2986753, rate: 8.655, priority: 1, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
       memo: "마이너스통장 · 1순위 상환" },
-    { id: "loan-kbank-minus", name: "케이뱅크 마이너스통장", principal: 2778625, rate: 7.5, priority: 2, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
+    { id: "loan-kbank-minus", name: "케이뱅크 마이너스통장", principal: 2713114, rate: 7.5, priority: 2, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
       memo: "마이너스통장 · 2순위 상환" },
     { id: "loan-shinhan-saehuimang", name: "신한 쏠편한 새희망홀씨", principal: 6000000, rate: 6.52, priority: 3, months: 60, monthly: 130000, paidCount: 0, extraPaid: 0, start: "2026-12-05",
       memo: "60개월 원금균등분할 · 3순위 상환 · 월 약 130,000원" },
@@ -2725,7 +2726,8 @@
       try { localStorage.setItem(LOAN_RATE_PATCH_KEY, "1"); } catch (e) {}
     })();
     /* 마이너스통장 잔액 정정 — 예전 시드 금액 그대로이고 상환 기록이 없을 때만 한 번 바꿉니다.
-       · 케이뱅크 2,737,911원 → 2,778,625원, 카카오뱅크 2,872,566원 → 2,986,753원 (2026-12-21 반영)
+       · 케이뱅크 2,737,911원/2,778,625원 → 2,713,114원 (2026-12-21 당근 +65,500원 · 입금 리워드 +11원 반영)
+       · 카카오뱅크 2,872,566원 → 2,986,753원 (2026-12-21 반영)
        · 다은님이 직접 고친 금액·다른 대출은 건드리지 않습니다. */
     (function patchLoanBalances() {
       var already = false;
@@ -2743,7 +2745,8 @@
         }
         var p = key ? LOAN_BALANCE_PATCH[key] : null;
         if (!p) return;
-        if (l.principal === p.from && !(l.paidCount > 0) && !(l.extraPaid > 0)) {
+        var froms = Array.isArray(p.from) ? p.from : [p.from];
+        if (froms.indexOf(l.principal) !== -1 && !(l.paidCount > 0) && !(l.extraPaid > 0)) {
           l.principal = p.to;
           changed = true;
         }
