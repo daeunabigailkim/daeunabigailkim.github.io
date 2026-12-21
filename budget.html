@@ -2347,7 +2347,7 @@
      · 새로 넣는 이번 주기(12/12 ~ 1/11) 5건:
        12/17 메가엠지씨커피 서울만리점 3,300(카페·간식) · 12/18 서초 김씨떡방 9,000(식비·배달)
        12/18 우정사업본부(우체국) 55,460 — 다은님 요청으로 회사 선지출(company: true, 쇼핑·기타)
-       12/18 KCP_4_주식회사 온오프믹스 30,000(쇼핑·기타)
+       12/18 KCP_4_주식회사 온오프믹스 30,000 — 12/21 다은님 확인으로 회사 선지출(company: true, 쇼핑·기타) 전환
        12/18 한국결제_필메디스의원 88,164(건강·의료 · 할부 · 운동부하검사)
      · 이전 주기(11/12 ~ 12/11)에 빠져 있던 1건:
        12/8 LG U+ 통신요금 자동이체 104,500(교통·생활) — 고정비에 아직 없어 변동 지출로 넣습니다.
@@ -2356,7 +2356,7 @@
        이미 기록돼 있어 중복으로 넣지 않습니다(명세서 금액과 347원 차이는 보고만 합니다).
      · 이 배치로 새 주기 변동 지출이 418,702원(24건) → 549,166원(28건),
        남은 가용 예산이 1,129,233원 → 998,769원(2026-12-19 기준 하루 41,615원 · 24일)이 되고,
-       NH올원 LGU+카드 실적은 130,464원(43% · 남은 실적 169,536원)이 되며,
+       NH올원 LGU+카드 실적은 130,464원(43%)이었으나, 12/21 온오프믹스 회사 선지출 전환으로 100,464원(33% · 남은 실적 199,536원)이 되며,
        회사 선지출 미청구는 18건 334,344원 → 19건 389,804원이 됩니다. */
   var SEED_KEY_1220   = "daeun-budget-seed-v41";
   var SEED_ITEMS_1220 = [
@@ -2367,7 +2367,7 @@
     /* ── 12/18 (금) ── */
     { id: "s41-1218-kimssi-tteok",     date: "2026-12-18", amount: 9000,   memo: "서초 김씨떡방",                 cat: "food",   card: "NH올원 LGU+카드(5363)" },
     { id: "s41-1218-coop-postoffice",  date: "2026-12-18", amount: 55460,  memo: "우체국 (회사 선지출)",           cat: "shop",   card: "NH올원 LGU+카드(5363)", company: true },
-    { id: "s41-1218-onoffmix",         date: "2026-12-18", amount: 30000,  memo: "온오프믹스",                     cat: "shop",   card: "NH올원 LGU+카드(5363)" },
+    { id: "s41-1218-onoffmix",         date: "2026-12-18", amount: 30000,  memo: "온오프믹스 (회사 선지출)",        cat: "shop",   card: "NH올원 LGU+카드(5363)", company: true },
     { id: "s41-1218-philmedis",        date: "2026-12-18", amount: 88164,  memo: "필메디스의원 (운동부하검사·할부)", cat: "health", card: "NH올원 LGU+카드(5363)" }
   ];
 
@@ -2395,6 +2395,14 @@
   var ALMOND_COMPANY_PATCH_KEY  = "daeun-budget-company-patch-v1";
   var ALMOND_COMPANY_PATCH_ID   = "s40-1214-kakao";
   var ALMOND_COMPANY_PATCH_MEMO = { from: "카카오", to: "아몬드브리즈 (카카오)" };
+
+  /* 12/18 온오프믹스 30,000원 = 회사 청구 대상(다은님 2026-12-21 확인).
+     · v41 시드는 회사 선지출(company: true, memo "온오프믹스 (회사 선지출)")로 고쳐 두고,
+     · 이미 v41이 깔린 브라우저에는 아래 patch가 같은 id를 한 번만 회사 선지출로 전환합니다.
+     · 이번 주기 개인 변동 지출에서 빠지고, 회사 선지출 미청구에 합산됩니다. */
+  var ONOFFMIX_COMPANY_PATCH_KEY  = "daeun-budget-company-patch-v2";
+  var ONOFFMIX_COMPANY_PATCH_ID   = "s41-1218-onoffmix";
+  var ONOFFMIX_COMPANY_PATCH_MEMO = { from: "온오프믹스", to: "온오프믹스 (회사 선지출)" };
 
   /* 12/7 병원비 5,600원 — 금액은 그대로, 가맹점 이름만 '병원비'에서 보완합니다.
      이미 v18이 깔린 브라우저에는 '병원비'로 저장돼 있어 한 번만 바꿔 줍니다. */
@@ -3294,6 +3302,19 @@
         if (String(e.memo || "").trim() === ALMOND_COMPANY_PATCH_MEMO.from) { e.memo = ALMOND_COMPANY_PATCH_MEMO.to; changed = true; }
       });
       try { localStorage.setItem(ALMOND_COMPANY_PATCH_KEY, "1"); } catch (e) {}
+    })();
+
+    /* 이미 v41이 깔린 브라우저에서 12/18 온오프믹스 30,000원을 회사 선지출로 한 번만 전환 */
+    (function onoffmixCompanyPatch() {
+      var already = false;
+      try { already = localStorage.getItem(ONOFFMIX_COMPANY_PATCH_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      state.expenses.forEach(function (e) {
+        if (e.id !== ONOFFMIX_COMPANY_PATCH_ID) return;
+        if (!e.company) { e.company = true; changed = true; }
+        if (String(e.memo || "").trim() === ONOFFMIX_COMPANY_PATCH_MEMO.from) { e.memo = ONOFFMIX_COMPANY_PATCH_MEMO.to; changed = true; }
+      });
+      try { localStorage.setItem(ONOFFMIX_COMPANY_PATCH_KEY, "1"); } catch (e) {}
     })();
 
     /* 고정비 병합 — 같은 이름(또는 같은 id)의 고정비가 이미 있으면 건너뜁니다 */
