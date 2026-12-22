@@ -2414,6 +2414,32 @@
      이미 같은 날·금액·메모 항목이 있으면 중복으로 넣지 않고 id만 맞춥니다. */
   var PATCH_1222_KEY = "daeun-budget-1222-patch-v1";
 
+  /* 2026-12-22 신한카드(833*) 이용대금명세서 캡처에서 확인한 누락 지출 5건 — 다은님 2026-12-22 전달.
+     · 지난 주기(11/12~12/11) 1건: 12/4 모찌방앗간 숙명여대점 7,800원 (식비·배달)
+       → 지난 주기 변동 지출만 늘고 이번 주기 가용 예산에는 영향 없습니다.
+     · 이번 주기(12/12~1/11) 4건 47,980원:
+       12/15 11전기0105808760 20,430(교통·생활)
+       12/19 더 스팟 패뷸러스 7,650(카페·간식)
+       12/19 올리브영 명동대로점 (버섯칩) 6,900(식비·배달)
+       12/20 미락 13,000(식비·배달)
+     · 이 배치로 새 주기(2026-12-12 ~ 2027-01-11) 변동 지출이 578,120원(28건) → 626,100원(32건),
+       남은 가용 예산이 969,815원 → 921,835원(하루 43,896원 · 21일)이 됩니다.
+     · 모두 신한카드(833*) 결제라 NH올원 LGU+카드 실적은 189,364원(63%) 그대로이고,
+       신한카드(833*) 이번 주기 사용액은 47,980원이 됩니다. */
+  var SEED_KEY_1222B   = "daeun-budget-seed-v46";
+  var SEED_ITEMS_1222B = [
+    /* ── 지난 주기 12/4 (금) ── */
+    { id: "s46-1204-mozzi",            date: "2026-12-04", amount: 7800,  memo: "모찌방앗간 숙명여대점",            cat: "food", card: "신한카드(833*)" },
+    /* ── 이번 주기 ── */
+    { id: "s46-1215-11jeongi",         date: "2026-12-15", amount: 20430, memo: "11전기0105808760",                 cat: "life", card: "신한카드(833*)" },
+    { id: "s46-1219-spotfab",          date: "2026-12-19", amount: 7650,  memo: "더 스팟 패뷸러스",                 cat: "cafe", card: "신한카드(833*)" },
+    { id: "s46-1219-olive-myeongdong", date: "2026-12-19", amount: 6900,  memo: "올리브영 명동대로점 (버섯칩)",      cat: "food", card: "신한카드(833*)" },
+    { id: "s46-1220-mirak",            date: "2026-12-20", amount: 13000, memo: "미락",                             cat: "food", card: "신한카드(833*)" }
+  ];
+
+  /* 12/22 신한카드 누락 5건을 기존 브라우저 localStorage에 한 번만 보정 */
+  var PATCH_1222B_KEY = "daeun-budget-1222-patch-v2";
+
   /* 12/14 카카오 29,946원 = 아몬드브리즈 구매분, 회사 청구 대상(다은님 2026-12-21 확인).
      · v40 시드는 회사 선지출(company: true, memo "아몬드브리즈 (카카오)")로 고쳐 두고,
      · 이미 v40이 깔린 브라우저에는 아래 patch가 같은 id를 한 번만 회사 선지출로 전환합니다.
@@ -2520,8 +2546,8 @@
     /* v6 — 다은님이 알려준 현대해상 펫보험 (11월 주기 고정비 13건 784,619원) */
     { id: "fx-hyundai-pet", name: "현대해상 (펫보험)", amount: 82170, memo: "매달 카드 결제 · 펫보험", rule: null },
     /* v7 — 다은님이 12/9에 알려준 12월 도시가스 (2026-12-12 새 주기부터 적용)
-       2026-12-14 다은님 확인: 12/21 납부는 현대카드 자동이체 */
-    { id: "fx-city-gas", name: "도시가스 (12월분)", amount: 106510, memo: "현대카드 자동이체 (12/21 예정) · 겨울 난방비", rule: null },
+       2026-12-22 신한카드(833*) 이용대금명세서 캡처 확인: 12/11 승인 신한카드 자동이체 (12/14엔 현대카드로 잘못 확인) */
+    { id: "fx-city-gas", name: "도시가스 (12월분)", amount: 106510, memo: "신한카드(833*) 자동이체 (12/11 승인) · 겨울 난방비", rule: null },
     /* v8 — 다은님이 12/13에 확인해 준 엄마집 인터넷 (대한항공 030 · 12/12 00:46 승인) */
     { id: "fx-mom-kt-internet", name: "엄마집 KT인터넷", amount: 44000, memo: "매월 12일경 · 대한항공 030", rule: null }
   ];
@@ -2531,12 +2557,28 @@
   var FIXED_MEMO_PATCH_V6 = { "fx-meritz": { from: "매달 카드 결제 · 보험료", to: "매달 카드 결제 · 펫보험" } };
 
   /* 12월 도시가스가 12/21 현대카드 자동이체임을 다은님이 2026-12-14 확인.
-     고정비 시드가 이미 깔린 브라우저도 메모만 예전 기본값일 때 한 번 바꿔 줍니다(직접 고친 메모는 유지). */
+     고정비 시드가 이미 깔린 브라우저도 메모만 예전 기본값일 때 한 번 바꿔 줍니다(직접 고친 메모는 유지).
+     2026-12-22 신한카드 명세서 캡처로 자동이체 카드가 신한카드(833* · 12/11 승인)임이 확인돼
+     바꿔 쓰는 값도 신한카드 메모로 맞춥니다. */
   var GAS_AUTOPAY_PATCH_KEY = "daeun-budget-gas-autopay-v1";
   var GAS_AUTOPAY_PATCH = {
     id: "fx-city-gas",
     from: "납부 마감 12/21 · 겨울 난방비",
-    to: "현대카드 자동이체 (12/21 예정) · 겨울 난방비"
+    to: "신한카드(833*) 자동이체 (12/11 승인) · 겨울 난방비"
+  };
+
+  /* 12월 도시가스 자동이체 카드 정정(2026-12-22 신한카드(833*) 명세서 캡처).
+     이미 고정비 메모가 현대카드 자동이체로 저장된 브라우저도 한 번만 신한카드로 바꿉니다
+     (다른 메모로 직접 고친 경우는 유지). */
+  var GAS_SHINHAN_PATCH_KEY = "daeun-budget-gas-shinhan-patch-v1";
+  var GAS_SHINHAN_PATCH = {
+    id: "fx-city-gas",
+    froms: [
+      "현대카드 자동이체 (12/21 예정) · 겨울 난방비",
+      "현대카드 자동이체 (12/21 완료 확인) · 겨울 난방비",
+      "납부 마감 12/21 · 겨울 난방비"
+    ],
+    to: "신한카드(833*) 자동이체 (12/11 승인) · 겨울 난방비"
   };
 
   var CATS = [
@@ -3205,6 +3247,7 @@
       { key: SEED_KEY_1221,  items: SEED_ITEMS_1221 },
       { key: SEED_KEY_1221_2, items: SEED_ITEMS_1221_2 },
       { key: SEED_KEY_1222,  items: SEED_ITEMS_1222 },
+      { key: SEED_KEY_1222B, items: SEED_ITEMS_1222B },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
@@ -3387,6 +3430,31 @@
       try { localStorage.setItem(PATCH_1222_KEY, "1"); } catch (e) {}
     })();
 
+    /* 12/22 신한카드 누락 5건(모찌방앗간 7,800 · 11전기 20,430 · 더 스팟 패뷸러스 7,650 · 올리브영 버섯칩 6,900 · 미락 13,000)을
+       기존 브라우저에 한 번만 보정 */
+    (function budget1222BPatch() {
+      var already = false;
+      try { already = localStorage.getItem(PATCH_1222B_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      SEED_ITEMS_1222B.forEach(function (s) {
+        var exists = state.expenses.some(function (e) { return e.id === s.id; });
+        if (exists) return;
+        var dup = state.expenses.filter(function (e) { return sameItem(e, s); })[0];
+        if (dup) {
+          dup.id = s.id;
+          if (s.card && !dup.card) dup.card = s.card;
+          changed = true;
+          return;
+        }
+        state.expenses.push({
+          id: s.id, date: s.date, amount: s.amount, memo: s.memo, cat: CATMAP[s.cat] ? s.cat : "shop",
+          card: s.card || "", company: false, settled: false, owedTo: "", claimed: false, check: false, ts: 0
+        });
+        changed = true;
+      });
+      try { localStorage.setItem(PATCH_1222B_KEY, "1"); } catch (e) {}
+    })();
+
     /* 이미 v41이 깔린 브라우저에서 12/18 온오프믹스 30,000원을 회사 선지출로 한 번만 전환 */
     (function onoffmixCompanyPatch() {
       var already = false;
@@ -3440,6 +3508,19 @@
         changed = true;
       });
       try { localStorage.setItem(GAS_AUTOPAY_PATCH_KEY, "1"); } catch (e) {}
+    })();
+
+    /* 12월 도시가스 자동이체 메모를 현대카드 → 신한카드(833* · 12/11 승인)로 한 번만 정정 */
+    (function gasShinhanPatch() {
+      var already = false;
+      try { already = localStorage.getItem(GAS_SHINHAN_PATCH_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      state.fixed.forEach(function (f) {
+        if (f.id !== GAS_SHINHAN_PATCH.id) return;
+        var cur = String(f.memo || "").trim();
+        if (GAS_SHINHAN_PATCH.froms.indexOf(cur) !== -1) { f.memo = GAS_SHINHAN_PATCH.to; changed = true; }
+      });
+      try { localStorage.setItem(GAS_SHINHAN_PATCH_KEY, "1"); } catch (e) {}
     })();
 
     /* 고정비로 옮긴 3건을 변동 지출에서 제거 — 기존 브라우저에 같은 id가 남아 있으면 지웁니다 */
