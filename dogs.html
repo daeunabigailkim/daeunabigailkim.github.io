@@ -958,7 +958,7 @@
     {
       id:'aeong', name:'김애옹', emoji:'🐶',
       birth:'2021-03-27', breed:'믹스견', reg:'410097800312376',
-      weight:6.8, neutered:true,
+      weight:7.3, neutered:true,
       size:{date:'2026-11-08', neck:30, back:37, chest:50, legFront:12, legBack:22},
       badge:{t:'위장 약함', icon:'⚠️', cls:''},
       kcal:{target:330, food:290, formula:'점진 증량 중 · 표준 감량 목표 413 kcal',
@@ -1187,7 +1187,7 @@
   function seed(){
     var ver = '';
     try{ ver = localStorage.getItem(KEY_SEED) || ''; }catch(e){}
-    if(ver === 'v2') return;
+    if(ver === 'v3') return;
 
     if(!ver){
       /* 새 기기: 기본 기록을 처음부터 넣어요 */
@@ -1211,11 +1211,16 @@
       }
       saveAll();
     }else{
-      /* v1 → v2: 이미 쓰던 기기. 케어·용품·체크 기록은 건드리지 않고,
-         애옹의 몸무게 기록에 계산 기준 6.8kg 줄만 빠져 있으면 더해요. */
-      ensureBasisWeight('aeong', 6.8);
+      if(ver === 'v1'){
+        /* v1 → v2: 이미 쓰던 기기. 케어·용품·체크 기록은 건드리지 않고,
+           애옹의 옛 급여량 계산 기준 6.8kg 줄만 빠져 있으면 더해요. */
+        ensureBasisWeight('aeong', 6.8);
+      }
+      /* v2 → v3 (2026-12-22): 애옹 몸무게가 6.8kg → 7.3kg로 늘어 최근 기록을 더해요.
+         기존 기록은 그대로 두고, 7.3kg 줄이 아직 없을 때만 오늘 날짜로 맨 앞에 넣어요. */
+      ensureLatestWeight('aeong', 7.3, '최근 몸무게 · 0.5kg 증가');
     }
-    try{ localStorage.setItem(KEY_SEED, 'v2'); }catch(e){}
+    try{ localStorage.setItem(KEY_SEED, 'v3'); }catch(e){}
   }
 
   function ensureBasisWeight(dogId, kg){
@@ -1223,6 +1228,14 @@
     var has = arr.some(function(x){ return Math.abs((parseFloat(x.kg) || 0) - kg) < 0.05; });
     if(has) return;
     arr.push({id:uid(), date:todayStr(), kg:kg, memo:'급여량 계산 기준'});
+    save(KEY_W, W);
+  }
+
+  function ensureLatestWeight(dogId, kg, memo){
+    var arr = W[dogId] || (W[dogId] = []);
+    var has = arr.some(function(x){ return Math.abs((parseFloat(x.kg) || 0) - kg) < 0.05; });
+    if(has) return;
+    arr.unshift({id:uid(), date:todayStr(), kg:kg, memo:memo || ''});
     save(KEY_W, W);
   }
 
