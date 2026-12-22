@@ -2393,6 +2393,27 @@
   var GLPEE_ROLLBACK_KEY = "daeun-budget-glpee-rollback-v1";
   var GLPEE_ROLLBACK_IDS = ["s44-1221-glpee"];
 
+  /* 2026-12-22(화) 10:20 NH농협카드(NH올원 LGU+카드) 결제 2건 — 다은님 2026-12-22 전달.
+     · 들깨 생수제비 10인분 16,900원 (먹군 · 식비·배달 food)
+     · 글피(GLPEE) G-칼라+리쉬 2.0 세트 72,000원 (옹심이 · 반려견 dog) — 12/21 한도 초과로 미결제였다가 오늘 결제
+     · 둘 다 카드 결제라 보유 현금(722,095원)에는 변동이 없고, 개인 지출(company 없음)입니다.
+     · 이 배치로 새 주기(2026-12-12 ~ 2027-01-11) 변동 지출이 489,220원(26건) → 578,120원(28건),
+       남은 가용 예산이 1,058,715원 → 969,815원(하루 46,181원 · 21일)이 되고,
+       NH올원 LGU+카드 실적은 100,464원(33%) → 189,364원(63% · 남은 실적 110,636원)이 됩니다.
+     · v44는 롤백된 플래그라 쓰지 않고 v45로 새로 시딩합니다. 롤백 패치가 지우는 id(s44-1221-glpee)와
+       겹치지 않게 새 id(s45-1222-glpee)를 씁니다. */
+  var SEED_KEY_1222   = "daeun-budget-seed-v45";
+  var SEED_ITEMS_1222 = [
+    /* ── 12/22 (화) ── */
+    { id: "s45-1222-sujebi", date: "2026-12-22", amount: 16900, memo: "들깨 생수제비 10인분 (먹군)",        cat: "food", card: "NH올원 LGU+카드(5363)" },
+    { id: "s45-1222-glpee",  date: "2026-12-22", amount: 72000, memo: "글피(GLPEE) G-칼라+리쉬 2.0 세트 (옹심이)", cat: "dog",  card: "NH올원 LGU+카드(5363)" }
+  ];
+
+  /* 12/22 두 건을 기존 브라우저 localStorage에 한 번만 채워 넣는 보정 패치 —
+     v45 플래그가 이미 선 브라우저(중간 배포를 본 경우)에서도 두 항목이 빠짐없이 들어가도록 합니다.
+     이미 같은 날·금액·메모 항목이 있으면 중복으로 넣지 않고 id만 맞춥니다. */
+  var PATCH_1222_KEY = "daeun-budget-1222-patch-v1";
+
   /* 12/14 카카오 29,946원 = 아몬드브리즈 구매분, 회사 청구 대상(다은님 2026-12-21 확인).
      · v40 시드는 회사 선지출(company: true, memo "아몬드브리즈 (카카오)")로 고쳐 두고,
      · 이미 v40이 깔린 브라우저에는 아래 patch가 같은 id를 한 번만 회사 선지출로 전환합니다.
@@ -3183,6 +3204,7 @@
       { key: SEED_KEY_1220,  items: SEED_ITEMS_1220 },
       { key: SEED_KEY_1221,  items: SEED_ITEMS_1221 },
       { key: SEED_KEY_1221_2, items: SEED_ITEMS_1221_2 },
+      { key: SEED_KEY_1222,  items: SEED_ITEMS_1222 },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
@@ -3339,6 +3361,30 @@
         if (String(e.memo || "").trim() === ALMOND_COMPANY_PATCH_MEMO.from) { e.memo = ALMOND_COMPANY_PATCH_MEMO.to; changed = true; }
       });
       try { localStorage.setItem(ALMOND_COMPANY_PATCH_KEY, "1"); } catch (e) {}
+    })();
+
+    /* 12/22 결제 2건(들깨 생수제비 16,900원 · 글피 목줄 세트 72,000원)을 기존 브라우저에 한 번만 보정 */
+    (function budget1222Patch() {
+      var already = false;
+      try { already = localStorage.getItem(PATCH_1222_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      SEED_ITEMS_1222.forEach(function (s) {
+        var exists = state.expenses.some(function (e) { return e.id === s.id; });
+        if (exists) return;
+        var dup = state.expenses.filter(function (e) { return sameItem(e, s); })[0];
+        if (dup) {
+          dup.id = s.id;
+          if (s.card && !dup.card) dup.card = s.card;
+          changed = true;
+          return;
+        }
+        state.expenses.push({
+          id: s.id, date: s.date, amount: s.amount, memo: s.memo, cat: CATMAP[s.cat] ? s.cat : "shop",
+          card: s.card || "", company: false, settled: false, owedTo: "", claimed: false, check: false, ts: 0
+        });
+        changed = true;
+      });
+      try { localStorage.setItem(PATCH_1222_KEY, "1"); } catch (e) {}
     })();
 
     /* 이미 v41이 깔린 브라우저에서 12/18 온오프믹스 30,000원을 회사 선지출로 한 번만 전환 */
