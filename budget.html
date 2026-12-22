@@ -2440,6 +2440,23 @@
   /* 12/22 신한카드 누락 5건을 기존 브라우저 localStorage에 한 번만 보정 */
   var PATCH_1222B_KEY = "daeun-budget-1222-patch-v2";
 
+  /* 2026-12-22(화) 저녁 클래식햄버거 — 다은님 2026-12-22 전달.
+     · 치즈버거 9,500원 + 감자튀김 3,500원 = 총 13,000원, NH올원 LGU+카드(5363) 결제.
+     · 이 중 11,000원은 회사 식대 청구분(company: true), 2,000원은 본인 부담분으로 나눠 두 건으로 넣습니다.
+     · 이 배치로 새 주기(2026-12-12 ~ 2027-01-11) 변동 지출이 626,100원(32건) → 628,100원(33건),
+       남은 가용 예산이 921,835원 → 919,835원(하루 43,801원 · 21일)이 되고,
+       회사 선지출 미청구는 22건 529,750원 → 23건 540,750원,
+       NH올원 LGU+카드 개인 사용액은 189,364원(63%) → 191,364원(64% · 남은 실적 108,636원)이 됩니다.
+     · v44는 롤백된 플래그이고 v45·v46은 오늘 이미 배포된 배치라 새 플래그 v47로 시딩합니다. */
+  var SEED_KEY_1222_DINNER   = "daeun-budget-seed-v47";
+  var SEED_ITEMS_1222_DINNER = [
+    { id: "s45-1222-classicburger",      date: "2026-12-22", amount: 2000,  memo: "클래식햄버거 (본인 부담)",       cat: "food", card: "NH올원 LGU+카드(5363)" },
+    { id: "s45-1222-coop-classicburger", date: "2026-12-22", amount: 11000, memo: "클래식햄버거 (회사 식대 청구분)", cat: "food", card: "NH올원 LGU+카드(5363)", company: true }
+  ];
+
+  /* 12/22 저녁 클래식햄버거 2건을 기존 브라우저 localStorage에 한 번만 보정 */
+  var PATCH_1222_DINNER_KEY = "daeun-budget-1222-dinner-patch-v1";
+
   /* 12/14 카카오 29,946원 = 아몬드브리즈 구매분, 회사 청구 대상(다은님 2026-12-21 확인).
      · v40 시드는 회사 선지출(company: true, memo "아몬드브리즈 (카카오)")로 고쳐 두고,
      · 이미 v40이 깔린 브라우저에는 아래 patch가 같은 id를 한 번만 회사 선지출로 전환합니다.
@@ -3248,6 +3265,7 @@
       { key: SEED_KEY_1221_2, items: SEED_ITEMS_1221_2 },
       { key: SEED_KEY_1222,  items: SEED_ITEMS_1222 },
       { key: SEED_KEY_1222B, items: SEED_ITEMS_1222B },
+      { key: SEED_KEY_1222_DINNER, items: SEED_ITEMS_1222_DINNER },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
@@ -3453,6 +3471,31 @@
         changed = true;
       });
       try { localStorage.setItem(PATCH_1222B_KEY, "1"); } catch (e) {}
+    })();
+
+    /* 12/22 저녁 클래식햄버거 2건(본인 부담 2,000원 · 회사 식대 청구분 11,000원)을 기존 브라우저에 한 번만 보정 */
+    (function budget1222DinnerPatch() {
+      var already = false;
+      try { already = localStorage.getItem(PATCH_1222_DINNER_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      SEED_ITEMS_1222_DINNER.forEach(function (s) {
+        var exists = state.expenses.some(function (e) { return e.id === s.id; });
+        if (exists) return;
+        var dup = state.expenses.filter(function (e) { return sameItem(e, s); })[0];
+        if (dup) {
+          dup.id = s.id;
+          if (s.card && !dup.card) dup.card = s.card;
+          if (s.company) dup.company = true;
+          changed = true;
+          return;
+        }
+        state.expenses.push({
+          id: s.id, date: s.date, amount: s.amount, memo: s.memo, cat: CATMAP[s.cat] ? s.cat : "shop",
+          card: s.card || "", company: !!s.company, settled: false, owedTo: "", claimed: false, check: false, ts: 0
+        });
+        changed = true;
+      });
+      try { localStorage.setItem(PATCH_1222_DINNER_KEY, "1"); } catch (e) {}
     })();
 
     /* 이미 v41이 깔린 브라우저에서 12/18 온오프믹스 30,000원을 회사 선지출로 한 번만 전환 */
