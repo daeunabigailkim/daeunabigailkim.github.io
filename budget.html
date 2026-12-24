@@ -2457,6 +2457,33 @@
   /* 12/22 저녁 클래식햄버거 2건을 기존 브라우저 localStorage에 한 번만 보정 */
   var PATCH_1222_DINNER_KEY = "daeun-budget-1222-dinner-patch-v1";
 
+  /* 2026-12-24(목) 현대카드·신한카드(833*)·신한은행 계좌에서 새로 확인된 지출 8건 — 다은님 2026-12-24 전달.
+     · 카드 6건 31,300원 (모두 이번 주기 2026-12-12 ~ 2027-01-11 소속):
+       12/20 오티오커피 10,500(카페) · 12/20 카카오택시 서울32사7469 5,700(생활)
+       12/21 콩두 1,000(식비) · 12/21 태양커피 5,500(카페) · 12/21 주식회사 에이치피푸드 8,000(식비) — 신한카드(833*)
+       12/24 마이시큐리티 600(생활) — 네이버 현대카드
+     · 12/24 점심 쿠팡이츠 13,500원 — 신한은행 계좌: 본인 부담 2,500원(식비) + 회사 식대 청구분 11,000원(company: true)
+     · 신한카드·현대카드 대금 이체는 카드 내역과 중복이라 넣지 않았습니다.
+     · 이 배치로 이번 주기 변동 지출이 628,100원(33건) → 661,900원(40건),
+       남은 가용 예산이 919,835원 → 886,035원(하루 46,633원 · 19일)이 되고,
+       회사 선지출 미청구가 23건 540,750원 → 24건 551,750원,
+       네이버 현대카드 사용액은 347,956원(35%) → 348,556원(35%),
+       신한카드(833*) 이번 주기 사용액은 30,700원 늘어납니다. */
+  var SEED_KEY_1224   = "daeun-budget-seed-v48";
+  var SEED_ITEMS_1224 = [
+    { id: "s48-1220-otocoffee",          date: "2026-12-20", amount: 10500, memo: "오티오커피(OTO coffee)",              cat: "cafe", card: "신한카드(833*)" },
+    { id: "s48-1220-kakaotaxi",          date: "2026-12-20", amount: 5700,  memo: "카카오택시-서울32사7469",             cat: "life", card: "신한카드(833*)" },
+    { id: "s48-1221-kongdu",             date: "2026-12-21", amount: 1000,  memo: "콩두",                               cat: "food", card: "신한카드(833*)" },
+    { id: "s48-1221-taeyang",            date: "2026-12-21", amount: 5500,  memo: "태양커피",                           cat: "cafe", card: "신한카드(833*)" },
+    { id: "s48-1221-hpfood",             date: "2026-12-21", amount: 8000,  memo: "주식회사 에이치피푸드",               cat: "food", card: "신한카드(833*)" },
+    { id: "s48-1224-mysecurity",         date: "2026-12-24", amount: 600,   memo: "마이시큐리티",                       cat: "life", card: "네이버 현대카드" },
+    { id: "s48-1224-coupangeats",        date: "2026-12-24", amount: 2500,  memo: "쿠팡이츠 점심 (본인 부담)",           cat: "food", card: "계좌·현금" },
+    { id: "s48-1224-coop-coupangeats",   date: "2026-12-24", amount: 11000, memo: "쿠팡이츠 점심 (회사 식대 청구분)",     cat: "food", card: "계좌·현금", company: true }
+  ];
+
+  /* 12/24 새 지출 8건을 기존 브라우저 localStorage에 한 번만 보정 */
+  var PATCH_1224_KEY = "daeun-budget-1224-patch-v1";
+
   /* 12/14 카카오 29,946원 = 아몬드브리즈 구매분, 회사 청구 대상(다은님 2026-12-21 확인).
      · v40 시드는 회사 선지출(company: true, memo "아몬드브리즈 (카카오)")로 고쳐 두고,
      · 이미 v40이 깔린 브라우저에는 아래 patch가 같은 id를 한 번만 회사 선지출로 전환합니다.
@@ -3266,6 +3293,7 @@
       { key: SEED_KEY_1222,  items: SEED_ITEMS_1222 },
       { key: SEED_KEY_1222B, items: SEED_ITEMS_1222B },
       { key: SEED_KEY_1222_DINNER, items: SEED_ITEMS_1222_DINNER },
+      { key: SEED_KEY_1224, items: SEED_ITEMS_1224 },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
@@ -3496,6 +3524,34 @@
         changed = true;
       });
       try { localStorage.setItem(PATCH_1222_DINNER_KEY, "1"); } catch (e) {}
+    })();
+
+    /* 12/24 새 지출 8건(카드 6건 31,300원 · 쿠팡이츠 점심 본인 2,500원·회사 11,000원)을 기존 브라우저에 한 번만 보정 */
+    (function budget1224Patch() {
+      var already = false;
+      try { already = localStorage.getItem(PATCH_1224_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      SEED_ITEMS_1224.forEach(function (s) {
+        var existing = state.expenses.filter(function (e) { return e.id === s.id; })[0];
+        if (existing) {
+          if (s.company && !existing.company) { existing.company = true; changed = true; }
+          return;
+        }
+        var dup = state.expenses.filter(function (e) { return sameItem(e, s); })[0];
+        if (dup) {
+          dup.id = s.id;
+          if (s.card && !dup.card) dup.card = s.card;
+          if (s.company) dup.company = true;
+          changed = true;
+          return;
+        }
+        state.expenses.push({
+          id: s.id, date: s.date, amount: s.amount, memo: s.memo, cat: CATMAP[s.cat] ? s.cat : "shop",
+          card: s.card || "", company: !!s.company, settled: false, owedTo: "", claimed: false, check: false, ts: 0
+        });
+        changed = true;
+      });
+      try { localStorage.setItem(PATCH_1224_KEY, "1"); } catch (e) {}
     })();
 
     /* 이미 v41이 깔린 브라우저에서 12/18 온오프믹스 30,000원을 회사 선지출로 한 번만 전환 */
