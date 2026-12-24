@@ -952,6 +952,7 @@
   var KEY_C    = 'dogs-care-v1';
   var KEY_S    = 'dogs-supply-v1';
   var KEY_SEED = 'dogs-seed-v1';
+  var KEY_BATH = 'dogs-bath-split-v1';
 
   /* ── 강아지 기본 정보 ───────────────────── */
   var DOGS = [
@@ -1024,7 +1025,8 @@
     {dog:'all',    title:'광견병 접종',             every:{n:1,unit:'year'},  last:'', memo:''},
     {dog:'all',    title:'켄넬코프 접종',           every:{n:1,unit:'year'},  last:'', memo:''},
     {dog:'ongsim', title:'미용',                   every:{n:5,unit:'week'},  last:'2026-10-31', memo:'5주 주기로 보고 있어요'},
-    {dog:'all',    title:'목욕',                   every:{n:4,unit:'week'},  last:'', memo:''},
+    {dog:'ongsim', title:'목욕',                   every:{n:4,unit:'week'},  last:'2026-12-22', memo:''},
+    {dog:'aeong',  title:'목욕',                   every:{n:4,unit:'week'},  last:'2026-12-23', memo:''},
     {dog:'all',    title:'발톱 깎기',               every:{n:3,unit:'week'},  last:'', memo:''},
     {dog:'all',    title:'귀 청소',                 every:{n:2,unit:'week'},  last:'', memo:''}
   ];
@@ -1221,6 +1223,44 @@
       ensureLatestWeight('aeong', 7.3, '최근 몸무게 · 0.5kg 증가');
     }
     try{ localStorage.setItem(KEY_SEED, 'v3'); }catch(e){}
+  }
+
+  /* 2026-12-24: 공통 '목욕' 항목을 옹심(2026-12-22)·애옹(2026-12-23) 개별 항목으로 나눈 1회 패치.
+     이미 이 브라우저에 공통 '목욕'이 저장돼 있으면 두 아이 항목으로 바꿔요.
+     · 공통 항목의 last가 비어 있으면(기본값 그대로) 지우고 두 아이 항목을 넣어요.
+     · 다은님이 직접 날짜를 넣은 공통 항목은 지우지 않고 그 날짜를 두 아이 항목에 그대로 옮겨요.
+     · 옹심·애옹 '목욕' 항목이 이미 있으면 그 항목은 건드리지 않아요. */
+  function migrateBathSplit(){
+    var done = '';
+    try{ done = localStorage.getItem(KEY_BATH) || ''; }catch(e){}
+    if(done === 'v1') return;
+
+    var shared = null;
+    for(var i = 0; i < C.items.length; i++){
+      if(C.items[i].dog === 'all' && C.items[i].title === '목욕'){ shared = C.items[i]; break; }
+    }
+    if(shared){
+      var sharedLast = shared.last || '';
+      if(!sharedLast){
+        C.items = C.items.filter(function(x){ return x !== shared; });
+      }
+      var defaults = [
+        {dog:'ongsim', last:'2026-12-22'},
+        {dog:'aeong',  last:'2026-12-23'}
+      ];
+      defaults.forEach(function(d){
+        var exists = C.items.some(function(x){ return x.dog === d.dog && x.title === '목욕'; });
+        if(exists) return;
+        C.items.push({
+          id:uid(), dog:d.dog, title:'목욕',
+          every:{n:4, unit:'week'},
+          last: sharedLast || d.last,
+          memo:''
+        });
+      });
+      save(KEY_C, C);
+    }
+    try{ localStorage.setItem(KEY_BATH, 'v1'); }catch(e){}
   }
 
   function ensureBasisWeight(dogId, kg){
@@ -2136,6 +2176,10 @@
   /* ── 시작 ─────────────────────────────── */
   try{
     seed();
+  }catch(e){}
+
+  try{
+    migrateBathSplit();
   }catch(e){}
 
   try{
