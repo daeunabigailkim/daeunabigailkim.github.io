@@ -2484,6 +2484,20 @@
   /* 12/24 새 지출 8건을 기존 브라우저 localStorage에 한 번만 보정 */
   var PATCH_1224_KEY = "daeun-budget-1224-patch-v1";
 
+  /* 2026-12-24(목) 신한은행 주거래 우대통장에서 빠져나간 우리은행 이자 210,000원 · 한국장학재단 54,740원 — 다은님 2026-12-25 확인.
+     · 12/24 14:42:25 김다은 -210,000원(모바일) = 우리은행 이자, 12/24 18:25:44 한국장학재단 -54,740원(FB자동) = 등록금 상환 중인 학자금대출.
+     · 11/24 한국장학재단 54,740원(s13-1124-janghak)과 같은 학자금대출 상환·구독·정기(sub) 변동 지출이고,
+       우리은행 이자 210,000원도 대출이자(s10-1202-loan 등)처럼 구독·정기(sub) 변동 지출로 넣습니다(고정비에는 넣지 않음).
+       ※ 고정비 '전세이자'(12월분 210,630원)와 같은 돈이면 이중 차감이므로 다은님 확인이 필요합니다.
+     · 둘 다 신한은행 계좌 출금이라 결제수단은 '계좌·현금'.
+     · 이 배치로 이번 주기(2026-12-12 ~ 2027-01-11) 변동 지출이 661,900원(40건) → 926,640원(42건),
+       남은 가용 예산이 886,035원 → 621,295원(2026-12-25 기준 하루 34,516원 · 18일)이 됩니다. */
+  var SEED_KEY_1225   = "daeun-budget-seed-v49";
+  var SEED_ITEMS_1225 = [
+    { id: "s49-1224-woori-interest", date: "2026-12-24", amount: 210000, memo: "우리은행 이자",              cat: "sub", card: "계좌·현금" },
+    { id: "s49-1224-janghak",        date: "2026-12-24", amount: 54740,  memo: "한국장학재단 (학자금대출)", cat: "sub", card: "계좌·현금" }
+  ];
+
   /* 12/14 카카오 29,946원 = 아몬드브리즈 구매분, 회사 청구 대상(다은님 2026-12-21 확인).
      · v40 시드는 회사 선지출(company: true, memo "아몬드브리즈 (카카오)")로 고쳐 두고,
      · 이미 v40이 깔린 브라우저에는 아래 patch가 같은 id를 한 번만 회사 선지출로 전환합니다.
@@ -2726,6 +2740,15 @@
     "loan-kbank-minus":     { name: "케이뱅크 마이너스통장",   from: [2737911, 2778625], to: 2713114 },
     "loan-kakaobank-minus": { name: "카카오뱅크 마이너스통장", from: [2872566], to: 2986753 }
   };
+  /* v6 — 2026-12-24 14:48 카카오뱅크 마이너스통장 1,000,000원 상환 반영
+     · 2,986,753원(12/12 기준) → 1,986,753원 (이자 변동 전 원금 기준)
+     · 총 대출 잔액 18,699,867원 → 17,699,867원
+     · 저장된 값이 12/12 기준 2,986,753원 그대로이고 상환 기록이 없을 때만 한 번 바꿉니다. */
+  var LOAN_BALANCE_PATCH4_KEY = "daeun-budget-loans-balance-patch-v4";
+  var LOAN_BALANCE_PATCH4 = {
+    "loan-kakaobank-minus": { name: "카카오뱅크 마이너스통장", from: [2986753], to: 1986753,
+      memoFrom: "마이너스통장 · 1순위 상환", memoTo: "마이너스통장 · 1순위 상환 · 12/24 100만원 상환" }
+  };
   var LOAN_RATE_PATCH = {
     "loan-kakaobank-minus":    { rate: 8.655, priority: 1, way: "마이너스통장" },
     "loan-kbank-minus":        { rate: 7.5,   priority: 2, way: "마이너스통장", balanceFrom: 2757925, balanceTo: 2737911 },
@@ -2734,8 +2757,8 @@
     "loan-nh":                 { rate: 4.72,  priority: 5, way: "기존 대출" }
   };
   var LOAN_SEED = [
-    { id: "loan-kakaobank-minus", name: "카카오뱅크 마이너스통장", principal: 2986753, rate: 8.655, priority: 1, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
-      memo: "마이너스통장 · 1순위 상환" },
+    { id: "loan-kakaobank-minus", name: "카카오뱅크 마이너스통장", principal: 1986753, rate: 8.655, priority: 1, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
+      memo: "마이너스통장 · 1순위 상환 · 12/24 100만원 상환" },
     { id: "loan-kbank-minus", name: "케이뱅크 마이너스통장", principal: 2713114, rate: 7.5, priority: 2, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
       memo: "마이너스통장 · 2순위 상환" },
     { id: "loan-shinhan-saehuimang", name: "신한 쏠편한 새희망홀씨", principal: 6000000, rate: 6.52, priority: 3, months: 60, monthly: 130000, paidCount: 0, extraPaid: 0, start: "2026-12-05",
@@ -2874,6 +2897,35 @@
       if (changed) saveLoans();
       try { localStorage.setItem(LOAN_BALANCE_PATCH_KEY, "1"); } catch (e) {}
     })();
+    /* v6 — 카카오뱅크 마이너스통장 1,000,000원 상환(12/24 14:48) 반영.
+       저장된 금액이 12/12 기준 2,986,753원 그대로이고 상환 기록이 없을 때만 한 번 바꿉니다.
+       다은님이 직접 고친 금액·메모는 건드리지 않습니다. */
+    (function patchLoanBalance1224() {
+      var already = false;
+      try { already = localStorage.getItem(LOAN_BALANCE_PATCH4_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var norm = function (s) { return String(s || "").replace(/\s+/g, ""); };
+      var changed = false;
+      stateLoans.forEach(function (l) {
+        var key = LOAN_BALANCE_PATCH4[l.id] ? l.id : null;
+        if (!key) {
+          Object.keys(LOAN_BALANCE_PATCH4).some(function (k) {
+            if (norm(l.name) === norm(LOAN_BALANCE_PATCH4[k].name)) { key = k; return true; }
+            return false;
+          });
+        }
+        var p = key ? LOAN_BALANCE_PATCH4[key] : null;
+        if (!p) return;
+        var froms = Array.isArray(p.from) ? p.from : [p.from];
+        if (froms.indexOf(l.principal) !== -1 && !(l.paidCount > 0) && !(l.extraPaid > 0)) {
+          l.principal = p.to;
+          if (p.memoFrom && String(l.memo || "").trim() === p.memoFrom) l.memo = p.memoTo;
+          changed = true;
+        }
+      });
+      if (changed) saveLoans();
+      try { localStorage.setItem(LOAN_BALANCE_PATCH4_KEY, "1"); } catch (e) {}
+    })();
   })();
   function saveLoans() {
     try { localStorage.setItem(LOAN_STORE, JSON.stringify({ items: stateLoans })); } catch (e) {}
@@ -2923,21 +2975,20 @@
   /* v8 — 2026-12-21 사촌동생 정산 +500,000원과 NH농협카드 결제 458,048원 상계 순증 +41,952원을 한 번만 더합니다
      (v8 반영 후 보유 현금 합계 680,143원 → 722,095원) */
   var CASH_PATCH8_KEY = "daeun-budget-cash-patch-v8";
+  /* v9 — 2026-12-24 18:25 신한은행 주거래 우대통장 실제 잔액 627,326원으로 보유 현금을 맞춥니다.
+     · 12/24 내역: +2,589,879원 입금(13:16) · 신한카드 -114,310 · 현대카드 -678,126 · 우리은행 이자 -210,000(14:42)
+       · 카카오뱅크 마이너스통장 상환 -1,000,000(14:48) · 한국장학재단 -54,740(18:25) 반영 후 잔액 627,326원
+     · 기존 항목 cash-2~cash-7(합계 278,532원)은 12/6~12/21 입금 기록이라 이미 이 잔액에 들어 있어 합산에서 뺍니다.
+     · 이미 저장된 브라우저에서는 아래 1회 패치로 cash-1을 627,326원으로 맞추고 cash-2~cash-7을 제거합니다.
+     · 총 보유 현금 722,095원 → 627,326원 */
+  var CASH_PATCH9_KEY = "daeun-budget-cash-patch-v9";
+  var CASH_PATCH9_AMOUNT = 627326;
+  var CASH_PATCH9_NAME = "신한은행 주거래 우대통장";
+  var CASH_PATCH9_NOTE = "12/24 18:25 기준 · +2,589,879 입금 · 신한카드 114,310 · 현대카드 678,126 · 우리은행 이자 210,000 · 카뱅 마통 1,000,000 · 한국장학재단 54,740";
+  var CASH_PATCH9_OLD_IDS = ["cash-2", "cash-3", "cash-4", "cash-5", "cash-6", "cash-7"];
   var CASH_SEED = [
-    { id: "cash-1", name: "현재 보유 현금 (카드 상환 후 잔액)", bank: "신한/생활비", amount: 443563,
-      note: "12/6 00:23 기준 · 12/11 젤카야노 85,000원(택배 포함) 결제 반영 · 비상금 분리 권장" },
-    { id: "cash-2", name: "12/5 카페 알바비 (6시간)", bank: "부수입 입금", amount: 78500,
-      note: "2026-12-05 시급 13,500원 · 카페 알바 정산" },
-    { id: "cash-3", name: "12/6 초1 피아노 시범수업", bank: "부수입 입금", amount: 20000,
-      note: "2026-12-06 수업비 입금" },
-    { id: "cash-4", name: "12/11 엄마 핏펫 대납 정산", bank: "정산 입금", amount: 50000,
-      note: "2026-12-11 엄마 입금 · 핏펫 40,267원 상계 후 차액 9,733원 포함" },
-    { id: "cash-5", name: "12/11 신한카드 캐시백", bank: "캐시백·환급", amount: 22000,
-      note: "2026-12-11 FB자금 입금 (신한카드 5천원 이상 사용 캐시백)" },
-    { id: "cash-6", name: "12/14 한화생명 사고보상", bank: "보험금 입금", amount: 66080,
-      note: "2026-12-14 펌뱅킹 이체 (한화생명 사고보상)" },
-    { id: "cash-7", name: "12/21 사촌동생 정산 - 농협카드 결제", bank: "정산 입금", amount: 41952,
-      note: "2026-12-21 신한은행 +500,000원(사촌동생) 상계 - 458,048원(NH농협카드 결제) · 순증 +41,952원" }
+    { id: "cash-1", name: "신한은행 주거래 우대통장", bank: "신한/생활비", amount: 627326,
+      note: "12/24 18:25 기준 · +2,589,879 입금 · 신한카드 114,310 · 현대카드 678,126 · 우리은행 이자 210,000 · 카뱅 마통 1,000,000 · 한국장학재단 54,740" }
   ];
   var stateCash = [];
   function normCash(a) {
@@ -3072,6 +3123,29 @@
         saveCash();
       }
       try { localStorage.setItem(CASH_PATCH8_KEY, "1"); } catch (e) {}
+    })();
+    /* v9 — 2026-12-24 신한은행 주거래 우대통장 실제 잔액(627,326원) 반영.
+       이미 현금 항목이 저장된 브라우저에서만 실행하고(새 브라우저는 CASH_SEED가 이미 최신),
+       cash-1을 주거래 통장 잔액으로 맞추고 12/21까지의 입금 기록(cash-2~cash-7)은 합산에서 뺍니다.
+       다은님이 따로 추가한 다른 통장 항목은 그대로 둡니다. */
+    (function mergeCashPatch9() {
+      var already = false;
+      try { already = localStorage.getItem(CASH_PATCH9_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var done = function () { try { localStorage.setItem(CASH_PATCH9_KEY, "1"); } catch (e) {} };
+      if (!loadedFromStore) { done(); return; }
+      var target = null;
+      stateCash.forEach(function (a) { if (a.id === "cash-1") target = a; });
+      if (!target) {
+        stateCash.forEach(function (a) { if (!target && /현재 보유 현금|주거래 우대통장/.test(String(a.name || ""))) target = a; });
+      }
+      if (!target) { done(); return; }
+      target.name = CASH_PATCH9_NAME;
+      target.amount = CASH_PATCH9_AMOUNT;
+      target.note = CASH_PATCH9_NOTE;
+      stateCash = stateCash.filter(function (a) { return CASH_PATCH9_OLD_IDS.indexOf(a.id) === -1; });
+      saveCash();
+      done();
     })();
   })();
   function saveCash() {
@@ -3294,6 +3368,7 @@
       { key: SEED_KEY_1222B, items: SEED_ITEMS_1222B },
       { key: SEED_KEY_1222_DINNER, items: SEED_ITEMS_1222_DINNER },
       { key: SEED_KEY_1224, items: SEED_ITEMS_1224 },
+      { key: SEED_KEY_1225,  items: SEED_ITEMS_1225 },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
