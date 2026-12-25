@@ -1444,7 +1444,7 @@
 
   /* ── 저장 키 ───────────────────────────── */
   var LS_KEY   = 'daily-meal-log-v1';
-  var SEED_KEY = 'daily-meal-log-seed-v41';
+  var SEED_KEY = 'daily-meal-log-seed-v42';
 
   var MEALS = [
     {k:'breakfast', label:'아침', emoji:'🌅', sub:'첫 끼'},
@@ -1859,6 +1859,7 @@
 
   /* ── 날짜별 한줄 코멘트 ───────────────── */
   var SEED_COMMENTS = {
+    '2026-12-25': '아침 물 300ml를 기록했습니다. 하루 권장(1.5L)까지 1.2L, 물 500ml 루틴 달성까지 200ml 남았습니다. 끼니·추가 물·걸음 수는 아직 기록 전입니다.',
     '2026-12-24': '총 2,020 kcal에 14,340보(-502 kcal)를 걸어 순섭취는 1,518 kcal로 감량 목표(1,450~1,550 kcal) 안에 들어왔습니다. 단백질 약 69g(목표 75g의 92%)으로 잘 채웠고, 물은 640ml 드셨지만 나트륨(약 4,265mg · 2.1배)이 높아 아침 붓기 방지를 위해 오늘(12/25)은 물을 더 넉넉히 드세요.',
     '2026-12-23': '아침 방탄커피 1잔(230 kcal), 빵 3종 소량(뺑오쇼콜라 1/4·에그타르트 1·아몬드 크로와상 1/4, 390 kcal), 점심 온반 1/2·만두 1개(430 kcal), 썬칩 반봉지(205 kcal), 아메리카노(5 kcal)까지 총 1,260 kcal · 8개 기록입니다. 단백질 약 29.5g(목표 75g의 39%) · 당류 약 24.5g(권장 25g 턱밑) · 나트륨 약 1,600mg입니다. 감량 목표(1,450~1,550 kcal)까지 약 250 kcal 남았으니 저녁은 닭가슴살·계란·두부 등 순수 단백질 위주로 가볍게 채우고 물 1L 이상 보충하세요.',
     '2026-12-22': '아침 방탄커피 1잔(230 kcal), 점심 샤브샤브 1인분(약 550 kcal)과 콜라 1잔(110 kcal), 저녁 클래식햄버거 치즈버거(530 kcal)·감자튀김(350 kcal)·클룹 애사비소다 화이바 제로(25 kcal)까지 총 1,795 kcal · 6개 기록입니다. 단백질 약 57g(목표 75g의 76%) · 당류 약 39g(권장 25g의 1.6배) · 나트륨 약 2,630mg(하루 기준 2,000mg의 1.3배)으로, 감량 목표(1,450~1,550 kcal)를 245~345 kcal 넘었습니다. 애사비소다로 식이섬유 12.5g·당류 0g을 챙긴 건 좋았지만 저녁 버거+감자튀김만 880 kcal · 나트륨 1,200mg이니, 오늘은 평소보다 30분 더 걷고 자기 전 물 500ml를 꼭 보충하세요.',
@@ -2170,6 +2171,16 @@
     if(state.comments['2026-12-24'] === OLD_COMMENT_1224){
       state.comments['2026-12-24'] = SEED_COMMENTS['2026-12-24']; changed = true;
     }
+    /* v42: 2026-12-25 아침 물 300ml 초기 시드 — 이미 기록이 있으면 덮어쓰지 않는다.
+       300ml는 물 500ml 이상 목표 미만이므로 물 루틴 달성(water)은 켜지 않는다. */
+    var r1225 = routineOf('2026-12-25');
+    if(r1225.waterMl === 0){
+      r1225.waterMl = 300; changed = true;
+    }
+    /* v42: 저장된 12/25 코멘트가 비어 있으면 아침 물 300ml 기록 기준으로 채운다 */
+    if(!state.comments['2026-12-25']){
+      state.comments['2026-12-25'] = SEED_COMMENTS['2026-12-25']; changed = true;
+    }
     if(changed) save();
     try{ localStorage.setItem(SEED_KEY, 'done'); }catch(e){}
   }
@@ -2367,7 +2378,7 @@
       if(stp){ stepWeek += stp; stepDays++; }
       mealWeek += st.per.breakfast.n + st.per.lunch.n + st.per.dinner.n;
 
-      var hasState = st.count > 0 || stp > 0 || r.window || r.water || r.move;
+      var hasState = st.count > 0 || stp > 0 || r.window || r.water || r.move || (r.waterMl || 0) > 0;
       var tags = !hasState ? '' : '' +
         '<span class="tag'+(r.window?' tag--on':'')+'">🕐 식사 창</span>' +
         '<span class="tag'+(r.water?' tag--on':'')+'">💧 물</span>' +
