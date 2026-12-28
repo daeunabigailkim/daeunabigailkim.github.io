@@ -1444,7 +1444,7 @@
 
   /* ── 저장 키 ───────────────────────────── */
   var LS_KEY   = 'daily-meal-log-v1';
-  var SEED_KEY = 'daily-meal-log-seed-v43';
+  var SEED_KEY = 'daily-meal-log-seed-v44';
 
   var MEALS = [
     {k:'breakfast', label:'아침', emoji:'🌅', sub:'첫 끼'},
@@ -1871,10 +1871,18 @@
             ['닭한마리 육수·양념', 40, '국물 일부 · 단백질 2g · 당류 2g · 나트륨 1,100mg']
           ]
       } }
+    ,{ date:'2026-12-28', meals:{
+        breakfast:[
+            ['감동란 2개', 145, '2개 100g 기준 · 단백질 약 12g · 당류 0g · 나트륨 약 480mg 추정'],
+            ['바삭 날치알 참치마요 삼각김밥 1개', 210, 'GS25 102g · 식약처 DB 기준 · 탄수화물 25g · 단백질 5g · 당류 0.5g · 나트륨 968mg'],
+            ['방탄커피 1잔', 230, '단백질 0g · 당류 0g · 나트륨 5mg']
+          ]
+      } }
   ];
 
   /* ── 날짜별 한줄 코멘트 ───────────────── */
   var SEED_COMMENTS = {
+    '2026-12-28': '목감기약 복용을 위해 11시경 간단히 드신 아침입니다. 감동란 2개(145 kcal), 바삭 날치알 참치마요 삼각김밥 1개(210 kcal), 방탄커피 1잔(230 kcal)까지 총 585 kcal · 3개 기록입니다. 단백질 약 17g(목표 75g의 23%) · 당류 약 0.5g · 나트륨 약 1,453mg(하루 기준 2,000mg의 73%)입니다. 아침부터 나트륨이 하루 기준의 73%이니 저녁은 담백한 저염 단백질 위주로 드시고, 물 1.5L 이상 충분히 마시세요.',
     '2026-12-27': '점심 스콘·버터·감자튀김·호떡베이글(814 kcal), 메가커피 딸기라떼(315 kcal), 저녁 닭한마리 닭가슴살·수제비(470 kcal)까지 총 1,599 kcal · 8개 기록입니다. 저녁에 닭가슴살만 골라 드셔서 단백질(약 62.6g · 목표 75g의 83%)을 잘 살렸고, 나트륨(약 2,413mg)도 평소 4,000mg대보다 훨씬 양호합니다. 다만 메가커피 딸기라떼 1잔에만 당류 58g이 들어 총 당류가 약 91.1g(권장 25g의 3.6배)으로 높으니 자기 전 물 충분히 드시고 걸음 수를 알려주시면 순섭취까지 계산해 드릴게요.',
     '2026-12-25': '아침 물 300ml를 기록했습니다. 하루 권장(1.5L)까지 1.2L, 물 500ml 루틴 달성까지 200ml 남았습니다. 끼니·추가 물·걸음 수는 아직 기록 전입니다.',
     '2026-12-24': '총 2,020 kcal에 14,340보(-502 kcal)를 걸어 순섭취는 1,518 kcal로 감량 목표(1,450~1,550 kcal) 안에 들어왔습니다. 단백질 약 69g(목표 75g의 92%)으로 잘 채웠고, 물은 640ml 드셨지만 나트륨(약 4,265mg · 2.1배)이 높아 아침 붓기 방지를 위해 오늘(12/25)은 물을 더 넉넉히 드세요.',
@@ -2222,6 +2230,31 @@
     }
     if(!state.comments['2026-12-27']){
       state.comments['2026-12-27'] = SEED_COMMENTS['2026-12-27']; changed = true;
+    }
+    /* v44: 2026-12-28 아침 식단 — 12/28 기록이 아직 하나도 없을 때만 시드 항목과 코멘트를 추가한다.
+       이미 적은 12/28 기록이 있거나 다른 날짜 데이터는 건드리지 않는다. */
+    var raw1228 = state.entries['2026-12-28'];
+    var has1228 = !!(raw1228 && typeof raw1228 === 'object' && MEALS.some(function(m){
+      return Array.isArray(raw1228[m.k]) && raw1228[m.k].length;
+    }));
+    if(!has1228){
+      var day1228 = dayOf('2026-12-28');
+      SEED.forEach(function(seed){
+        if(seed.date !== '2026-12-28') return;
+        Object.keys(seed.meals).forEach(function(mk){
+          (seed.meals[mk] || []).forEach(function(row){
+            day1228[mk].push({
+              id:uid(), name:row[0],
+              kcal:(row[1] !== '' && row[1] !== null && row[1] !== undefined) ? String(row[1]) : '',
+              note:row[2] || ''
+            });
+            changed = true;
+          });
+        });
+      });
+    }
+    if(!state.comments['2026-12-28']){
+      state.comments['2026-12-28'] = SEED_COMMENTS['2026-12-28']; changed = true;
     }
     if(changed) save();
     try{ localStorage.setItem(SEED_KEY, 'done'); }catch(e){}
