@@ -621,6 +621,24 @@
   .care__ctrl .mini{margin-left:auto}
   .care__note{margin-top:8px;font-size:10px;font-weight:600;color:var(--muted-2);letter-spacing:-.015em;line-height:1.5;word-break:keep-all}
 
+  /* ── 유치원 회차권 ───────────────────────── */
+  .kcard .card__body{padding-top:2px}
+  .kcard__top{display:flex;align-items:flex-end;gap:12px;padding:4px 2px 0}
+  .kcard__num{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+  .kcard__num b{font-size:30px;font-weight:800;color:#1d6d4c}
+  .kcard__num small{margin-left:2px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:-.02em}
+  .kcard__side{margin-left:auto;text-align:right}
+  .kcard__remain{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.015em}
+  .kcard__remain b{font-weight:800;color:var(--ink)}
+  .kcard__start{margin-top:2px;font-size:10px;font-weight:600;color:var(--muted-2);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .kgdots{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:11px}
+  .kgdot{height:9px;border-radius:999px;background:#f5ecdf;border:1px solid #efe4d3}
+  .kgdot.is-on{background:var(--ok);border-color:var(--ok)}
+  .kcard__next{margin-top:10px;font-size:11.5px;font-weight:700;color:var(--amber-800);letter-spacing:-.015em;font-variant-numeric:tabular-nums;line-height:1.5}
+  .kcard__next b{font-weight:800}
+  .kcard__next.is-done{color:#1d6d4c}
+  .kcard__rule{margin:10px 0 0}
+
   .caregroup{margin-top:14px}
   .caregroup:first-child{margin-top:0}
   .caregroup__title{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:-.01em;padding:0 3px 7px}
@@ -1018,6 +1036,11 @@
   var UNIT_LABEL = {day:'일', week:'주', month:'개월', year:'년'};
 
   /* ── 기본 시드 ─────────────────────────── */
+  var KINDER_SEED = {
+    dog:'ongsim', title:'유치원', every:{n:1, unit:'week'}, last:'2026-12-29',
+    memo:'주 1회 무조건 등원 필수 (안 보내면 자동 차감)',
+    pass:{total:8, start:'2026-12-29'}
+  };
   var DEFAULT_CARE = [
     {dog:'all',    title:'심장사상충 예방',        every:{n:1,unit:'month'}, last:'', memo:'매월 같은 날에 챙겨요'},
     {dog:'all',    title:'외부기생충 (벼룩·진드기)', every:{n:1,unit:'month'}, last:'', memo:''},
@@ -1025,6 +1048,7 @@
     {dog:'all',    title:'광견병 접종',             every:{n:1,unit:'year'},  last:'', memo:''},
     {dog:'all',    title:'켄넬코프 접종',           every:{n:1,unit:'year'},  last:'', memo:''},
     {dog:'ongsim', title:'미용',                   every:{n:5,unit:'week'},  last:'2026-10-31', memo:'5주 주기로 보고 있어요'},
+    KINDER_SEED,
     {dog:'ongsim', title:'목욕',                   every:{n:4,unit:'week'},  last:'2026-12-22', memo:''},
     {dog:'aeong',  title:'목욕',                   every:{n:4,unit:'week'},  last:'2026-12-23', memo:''},
     {dog:'all',    title:'발톱 깎기',               every:{n:3,unit:'week'},  last:'', memo:''},
@@ -1189,7 +1213,7 @@
   function seed(){
     var ver = '';
     try{ ver = localStorage.getItem(KEY_SEED) || ''; }catch(e){}
-    if(ver === 'v3') return;
+    if(ver === 'v4') return;
 
     if(!ver){
       /* 새 기기: 기본 기록을 처음부터 넣어요 */
@@ -1201,9 +1225,11 @@
       });
       if(!C.items.length){
         C.items = DEFAULT_CARE.map(function(it){
-          return {id:uid(), dog:it.dog, title:it.title,
-                  every:{n:it.every.n, unit:it.every.unit},
-                  last:it.last || '', memo:it.memo || ''};
+          var o = {id:uid(), dog:it.dog, title:it.title,
+                   every:{n:it.every.n, unit:it.every.unit},
+                   last:it.last || '', memo:it.memo || ''};
+          if(it.pass) o.pass = {total:it.pass.total, start:it.pass.start};
+          return o;
         });
       }
       if(!S.items.length){
@@ -1218,11 +1244,46 @@
            애옹의 옛 급여량 계산 기준 6.8kg 줄만 빠져 있으면 더해요. */
         ensureBasisWeight('aeong', 6.8);
       }
-      /* v2 → v3 (2026-12-22): 애옹 몸무게가 6.8kg → 7.3kg로 늘어 최근 기록을 더해요.
-         기존 기록은 그대로 두고, 7.3kg 줄이 아직 없을 때만 오늘 날짜로 맨 앞에 넣어요. */
-      ensureLatestWeight('aeong', 7.3, '최근 몸무게 · 0.5kg 증가');
+      if(ver === 'v1' || ver === 'v2'){
+        /* v2 → v3 (2026-12-22): 애옹 몸무게가 6.8kg → 7.3kg로 늘어 최근 기록을 더해요.
+           기존 기록은 그대로 두고, 7.3kg 줄이 아직 없을 때만 오늘 날짜로 맨 앞에 넣어요. */
+        ensureLatestWeight('aeong', 7.3, '최근 몸무게 · 0.5kg 증가');
+      }
+      if(ver === 'v1' || ver === 'v2' || ver === 'v3'){
+        /* v3 → v4 (2026-12-29): 옹심이 유치원 8회권(2026-12-29 시작)을 케어 항목으로 더해요.
+           기존 케어·몸무게·용품·체크 기록은 그대로 두고, 유치원 항목이 없을 때만 넣어요. */
+        ensureKinderCare();
+      }
     }
-    try{ localStorage.setItem(KEY_SEED, 'v3'); }catch(e){}
+    try{ localStorage.setItem(KEY_SEED, 'v4'); }catch(e){}
+  }
+
+  /* 2026-12-29: 옹심이 유치원 8회권을 케어 항목으로 한 번 더해요.
+     · 유치원 항목이 이미 있으면 통째로 덮지 않고, 빠진 pass(회차권)·날짜·메모만 채워요.
+     · 다른 케어 기록과 다은님이 직접 고친 날짜·메모는 건드리지 않아요. */
+  function ensureKinderCare(){
+    var existing = null;
+    for(var i = 0; i < C.items.length; i++){
+      var x = C.items[i];
+      if(x.pass && x.pass.total){ existing = x; break; }
+      if(x.dog === 'ongsim' && x.title === KINDER_SEED.title){ existing = x; break; }
+    }
+    if(existing){
+      if(!existing.pass || !existing.pass.total){
+        existing.pass = {total:KINDER_SEED.pass.total, start:KINDER_SEED.pass.start};
+      }
+      if(!existing.last) existing.last = KINDER_SEED.last;
+      if(!existing.memo) existing.memo = KINDER_SEED.memo;
+      save(KEY_C, C);
+      return;
+    }
+    C.items.push({
+      id:uid(), dog:KINDER_SEED.dog, title:KINDER_SEED.title,
+      every:{n:KINDER_SEED.every.n, unit:KINDER_SEED.every.unit},
+      last:KINDER_SEED.last, memo:KINDER_SEED.memo,
+      pass:{total:KINDER_SEED.pass.total, start:KINDER_SEED.pass.start}
+    });
+    save(KEY_C, C);
   }
 
   /* 2026-12-24: 공통 '목욕' 항목을 옹심(2026-12-22)·애옹(2026-12-23) 개별 항목으로 나눈 1회 패치.
@@ -1544,13 +1605,71 @@
     $('#page-daily').innerHTML = html;
   }
 
+  /* ── 유치원 회차권 ─────────────────────── */
+  function kinderItem(){
+    for(var i = 0; i < C.items.length; i++){
+      if(C.items[i].pass && C.items[i].pass.total) return C.items[i];
+    }
+    return null;
+  }
+  function kinderStatus(it){
+    var p = it.pass || {};
+    var total = Math.max(1, parseInt(p.total, 10) || 8);
+    var start = p.start || it.last || KINDER_SEED.last;
+    var t = todayStr();
+    /* 주 1회 무조건 등원 · 안 보내면 자동 차감이라 시작일부터 지난 주 수만큼 회차가 올라가요. */
+    var elapsed = Math.floor(daysBetween(start, t) / 7);
+    if(elapsed < 0) elapsed = 0;
+    var used = Math.min(total, elapsed + 1);
+    var remain = total - used;
+    var next = used >= total ? '' : shiftDate(start, 7 * used);
+    return {total:total, start:start, used:used, remain:remain, next:next,
+            dday: next ? daysBetween(t, next) : null, done: used >= total};
+  }
+  function weekdayOf(s){ return WEEK[parseYmd(s).getDay()]; }
+  function kinderPassText(it){
+    var k = kinderStatus(it);
+    return k.total + '회권 ' + k.used + '/' + k.total + '회 사용' + (k.done ? '' : ' · 잔여 ' + k.remain + '회');
+  }
+  function kinderCardHtml(){
+    var it = kinderItem();
+    if(!it) return '';
+    var k = kinderStatus(it);
+    var dots = '';
+    for(var i = 0; i < k.total; i++){
+      dots += '<i class="kgdot' + (i < k.used ? ' is-on' : '') + '" aria-hidden="true"></i>';
+    }
+    var rule = it.memo || KINDER_SEED.memo;
+    var nextHtml = k.next
+      ? '다음 회차 <b>' + fmtDateDot(k.next) + ' (' + weekdayOf(k.next) + ')</b> · ' + ddayText(k.dday)
+      : k.total + '회를 다 썼어요 · 새 회차권을 시작하면 알려 주세요';
+    return '<div class="card kcard">' +
+      '<div class="card__head"><p class="card__title">🎒 옹심이 유치원</p>' +
+        '<p class="card__side">' + k.total + '회권 · 주 1회</p></div>' +
+      '<div class="card__body">' +
+        '<div class="kcard__top">' +
+          '<p class="kcard__num"><b>' + k.used + '</b><small>/ ' + k.total + '회 사용</small></p>' +
+          '<div class="kcard__side">' +
+            '<p class="kcard__remain">' + (k.done ? '회차권 모두 사용' : '잔여 <b>' + k.remain + '회</b>') + '</p>' +
+            '<p class="kcard__start">시작 ' + fmtDateDot(k.start) + ' (' + weekdayOf(k.start) + ')</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="kgdots" aria-label="' + k.total + '회 중 ' + k.used + '회 사용">' + dots + '</div>' +
+        '<p class="kcard__next' + (k.done ? ' is-done' : '') + '">' + nextHtml + '</p>' +
+        '<div class="note kcard__rule"><span>📌</span><div>' + esc(rule) + '</div></div>' +
+      '</div>' +
+    '</div>';
+  }
+
   /* ── 케어 페이지 ───────────────────────── */
   function renderCare(){
     var rows = careRows();
     var dated = rows.filter(function(r){ return r.dday !== null; });
     var undated = rows.filter(function(r){ return r.dday === null; });
 
-    var html = '<div class="card">' +
+    var html = kinderCardHtml();
+
+    html += '<div class="card">' +
       '<div class="card__head"><p class="card__title">💉 주기 케어 D-day</p>' +
         '<p class="card__side">' + (dated.length ? '가까운 순' : '기록 없음') + '</p></div>' +
       '<div class="card__body">' +
@@ -1617,6 +1736,7 @@
         '<span class="' + pillCls(r.dday) + '">' + ddayText(r.dday) + '</span>' +
       '</div>' +
       '<p class="care__meta">' + esc(meta) + '</p>' +
+      (it.pass ? '<p class="care__next">🎒 ' + esc(kinderPassText(it)) + '</p>' : '') +
       (r.next ? '<p class="care__next' + (isOver(r.dday) ? ' is-over' : '') + '">다음 ' + fmtDateDot(r.next) + '</p>' : '') +
       '<div class="care__ctrl">' +
         '<label class="care__date">마지막 <input type="date" data-act="care-last" data-id="' + it.id + '" value="' + (it.last || '') + '"></label>' +
