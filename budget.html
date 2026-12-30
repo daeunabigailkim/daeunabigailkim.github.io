@@ -2553,6 +2553,18 @@
     { id: "s53-1228-omf", date: "2026-12-28", amount: 5000, memo: "한국오엠에프 (신한은행 CMS지급)", cat: "donate", card: "계좌·현금" }
   ];
 
+  /* 2026-12-30 20:41 케이뱅크 생활통장(마이너스통장) 카카오 결제 −30,000원 — 친구 생일선물 (다은님 2026-12-30 캡처 확인).
+     · 잔액 흐름: 12/27 15:39 입금 리워드 +8원 → 잔액 −2,612,506원, 12/30 20:41 카카오 −30,000원 → 잔액 −2,642,506원.
+     · 개인 지출(company 없음), 카테고리 쇼핑·기타(shop), 마통 출금이라 결제수단은 '계좌·현금'(12/14 코니 아기 선물과 같은 분류).
+     · 이번 주기(2026-12-12 ~ 2027-01-11) 소속.
+     · 이 배치로 변동 지출이 1,123,766원(50건) → 1,153,766원(51건),
+       남은 가용 예산이 424,169원 → 394,169원(2026-12-30 기준 하루 평균 60,725원 · 19일 · 남은 13일 하루 30,320원)이 됩니다.
+     · 케이뱅크 마이너스통장 잔액은 2,612,506원 → 2,642,506원(아래 loan-patch-v8), 총 대출 17,620,222원 → 17,650,222원. */
+  var SEED_KEY_1230_KBANK = "daeun-budget-seed-v54";
+  var SEED_ITEMS_1230_KBANK = [
+    { id: "s54-1230-friend-bday", date: "2026-12-30", amount: 30000, memo: "친구 생일선물 (케이뱅크 카카오)", cat: "shop", card: "계좌·현금" }
+  ];
+
   /* 12/14 카카오 29,946원 = 아몬드브리즈 구매분, 회사 청구 대상(다은님 2026-12-21 확인).
      · v40 시드는 회사 선지출(company: true, memo "아몬드브리즈 (카카오)")로 고쳐 두고,
      · 이미 v40이 깔린 브라우저에는 아래 patch가 같은 id를 한 번만 회사 선지출로 전환합니다.
@@ -2816,6 +2828,15 @@
     "loan-kakaobank-minus": { name: "카카오뱅크 마이너스통장", from: [1986753, 2986753, 2872566], to: 2007716,
       memoFrom: ["마이너스통장 · 1순위 상환", "마이너스통장 · 1순위 상환 · 12/24 100만원 상환"], memoTo: "마이너스통장 · 1순위 상환 · 12/26 잔액 기준" }
   };
+  /* v8 — 2026-12-30 20:41 케이뱅크 마이너스통장 카카오 −30,000원(친구 생일선물) 반영
+     · 케이뱅크: 2,612,506원(12/27 기준) → 2,642,506원
+     · 총 대출 잔액 17,620,222원 → 17,650,222원
+     · 저장된 값이 예전 금액(2,612,506·2,713,114·2,737,911·2,778,625원) 그대로이고 상환 기록이 없을 때만 한 번 바꿉니다. */
+  var LOAN_PATCH_V8_KEY = "daeun-budget-loan-patch-v8";
+  var LOAN_PATCH_V8 = {
+    "loan-kbank-minus": { name: "케이뱅크 마이너스통장", from: [2612506, 2713114, 2737911, 2778625], to: 2642506,
+      memoFrom: ["마이너스통장 · 2순위 상환", "마이너스통장 · 2순위 상환 · 12/27 당근 +13.1만"], memoTo: "마이너스통장 · 2순위 상환 · 12/30 잔액 기준" }
+  };
   var LOAN_RATE_PATCH = {
     "loan-kakaobank-minus":    { rate: 8.655, priority: 1, way: "마이너스통장" },
     "loan-kbank-minus":        { rate: 7.5,   priority: 2, way: "마이너스통장", balanceFrom: 2757925, balanceTo: 2737911 },
@@ -2826,8 +2847,8 @@
   var LOAN_SEED = [
     { id: "loan-kakaobank-minus", name: "카카오뱅크 마이너스통장", principal: 2007716, rate: 8.655, priority: 1, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
       memo: "마이너스통장 · 1순위 상환 · 12/26 잔액 기준" },
-    { id: "loan-kbank-minus", name: "케이뱅크 마이너스통장", principal: 2612506, rate: 7.5, priority: 2, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
-      memo: "마이너스통장 · 2순위 상환 · 12/27 당근 +13.1만" },
+    { id: "loan-kbank-minus", name: "케이뱅크 마이너스통장", principal: 2642506, rate: 7.5, priority: 2, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
+      memo: "마이너스통장 · 2순위 상환 · 12/30 잔액 기준" },
     { id: "loan-shinhan-saehuimang", name: "신한 쏠편한 새희망홀씨", principal: 6000000, rate: 6.52, priority: 3, months: 60, monthly: 130000, paidCount: 0, extraPaid: 0, start: "2026-12-05",
       memo: "60개월 원금균등분할 · 3순위 상환 · 월 약 130,000원" },
     { id: "loan-shinhan-existing", name: "신한은행 기존 대출", principal: 4000000, rate: 5.21, priority: 4, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
@@ -3022,6 +3043,36 @@
       });
       if (changed) saveLoans();
       try { localStorage.setItem(LOAN_BALANCE_PATCH5_KEY, "1"); } catch (e) {}
+    })();
+    /* v8 — 2026-12-30 20:41 케이뱅크 마이너스통장 카카오 −30,000원(친구 생일선물) 반영.
+       저장된 금액이 예전 값 그대로이고 상환 기록이 없을 때만 한 번 바꿉니다.
+       다은님이 직접 고친 금액·메모는 건드리지 않습니다. */
+    (function patchLoanBalance1230() {
+      var already = false;
+      try { already = localStorage.getItem(LOAN_PATCH_V8_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var norm = function (s) { return String(s || "").replace(/\s+/g, ""); };
+      var changed = false;
+      stateLoans.forEach(function (l) {
+        var key = LOAN_PATCH_V8[l.id] ? l.id : null;
+        if (!key) {
+          Object.keys(LOAN_PATCH_V8).some(function (k) {
+            if (norm(l.name) === norm(LOAN_PATCH_V8[k].name)) { key = k; return true; }
+            return false;
+          });
+        }
+        var p = key ? LOAN_PATCH_V8[key] : null;
+        if (!p) return;
+        var froms = Array.isArray(p.from) ? p.from : [p.from];
+        if (froms.indexOf(l.principal) !== -1 && !(l.paidCount > 0) && !(l.extraPaid > 0)) {
+          l.principal = p.to;
+          var fromMemos = Array.isArray(p.memoFrom) ? p.memoFrom : (p.memoFrom ? [p.memoFrom] : []);
+          if (fromMemos.indexOf(String(l.memo || "").trim()) !== -1) l.memo = p.memoTo;
+          changed = true;
+        }
+      });
+      if (changed) saveLoans();
+      try { localStorage.setItem(LOAN_PATCH_V8_KEY, "1"); } catch (e) {}
     })();
   })();
   function saveLoans() {
@@ -3526,6 +3577,7 @@
       { key: SEED_KEY_1227,  items: SEED_ITEMS_1227 },
       { key: SEED_KEY_1229,  items: SEED_ITEMS_1229 },
       { key: SEED_KEY_1228_SHINHAN, items: SEED_ITEMS_1228_SHINHAN },
+      { key: SEED_KEY_1230_KBANK, items: SEED_ITEMS_1230_KBANK },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
