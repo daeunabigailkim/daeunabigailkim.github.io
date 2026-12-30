@@ -2535,6 +2535,24 @@
     { id: "s52-1229-hoodie", date: "2026-12-29", amount: 59000, memo: "유나이티드애슬 5618-01 10oz 기모 후드티 2벌 (헤더그레이 XL·네이비 L)", cat: "shop", card: "네이버 현대카드" }
   ];
 
+  /* 2026-12-28(월) 신한은행 주거래 우대통장 출금 6건(총 220,585원) 중 변동 지출 3건(합계 73,626원) — 다은님 2026-12-30 캡처 확인.
+     · 잔액 흐름: 12/25 615,226원 → 한화손002건 -74,289 → 한국장학재단 -48,626 → 한화생명12010 -17,122
+       → 미래12-010 -55,548 → 동방사회복지회 -20,000 → 한국오엠에프 -5,000 = 394,641원.
+     · 고정비로 이미 잡혀 있어 변동 지출에 넣지 않는 3건(합계 146,959원, 모두 신한은행 자동이체/FB보험 출금 확인):
+       한화손002건 74,289원(fx-hanwha 한화손해보험) · 한화생명12010 17,122원(fx-silbi 실비보험) · 미래12-010 55,548원(fx-miraeasset 미래에셋).
+     · 한국장학재단 48,626원 = 학자금대출 상환(sub, 11/25 48,902원과 같은 항목 · 신한은행 FB자동).
+     · 동방사회복지회 20,000원 · 한국오엠에프 5,000원 = 신한은행 CMS지급 후원(donate), 고정비 목록에 없어 변동 지출로.
+     · 세 건 모두 신한은행 주거래 우대통장 출금이라 결제수단은 '계좌·현금'.
+     · 이 배치로 이번 주기(2026-12-12 ~ 2027-01-11) 변동 지출이 1,050,140원(47건) → 1,123,766원(50건),
+       남은 가용 예산이 497,795원 → 424,169원(2026-12-30 기준 하루 평균 59,146원 · 19일 · 남은 13일 하루 32,628원)이 됩니다.
+     · 보유 현금(신한은행 주거래 우대통장)도 615,226원 → 394,641원(-220,585원)으로 맞춥니다(아래 cash-patch-1228-v1). */
+  var SEED_KEY_1228_SHINHAN = "daeun-budget-seed-v53";
+  var SEED_ITEMS_1228_SHINHAN = [
+    { id: "s53-1228-janghak", date: "2026-12-28", amount: 48626, memo: "한국장학재단 (학자금대출 · 신한은행 FB자동)", cat: "sub", card: "계좌·현금" },
+    { id: "s53-1228-dongbang", date: "2026-12-28", amount: 20000, memo: "동방사회복지회 (신한은행 CMS지급)", cat: "donate", card: "계좌·현금" },
+    { id: "s53-1228-omf", date: "2026-12-28", amount: 5000, memo: "한국오엠에프 (신한은행 CMS지급)", cat: "donate", card: "계좌·현금" }
+  ];
+
   /* 12/14 카카오 29,946원 = 아몬드브리즈 구매분, 회사 청구 대상(다은님 2026-12-21 확인).
      · v40 시드는 회사 선지출(company: true, memo "아몬드브리즈 (카카오)")로 고쳐 두고,
      · 이미 v40이 깔린 브라우저에는 아래 patch가 같은 id를 한 번만 회사 선지출로 전환합니다.
@@ -3074,9 +3092,20 @@
   var CASH_PATCH10_FROM = 627326;
   var CASH_PATCH10_AMOUNT = 12100;
   var CASH_PATCH10_NOTE_ADD = " · 12/25 파파이스 -12,100";
+  /* v11 — 2026-12-28(월) 신한은행 주거래 우대통장 출금 6건(총 220,585원) 반영.
+     · 고정비 3건(한화손002건 74,289 · 한화생명12010 17,122 · 미래12-010 55,548 = 146,959원)은 이미 고정비에 들어 있고,
+       나머지 3건(한국장학재단 48,626 · 동방사회복지회 20,000 · 한국오엠에프 5,000 = 73,626원)은 v53 배치 변동 지출입니다.
+     · 신한은행 주거래 우대통장 잔액 615,226원 → 394,641원, 메모에 "12/28 신한은행 6건 -220,585" 추가.
+     · 새 브라우저는 CASH_SEED가 이미 394,641원이고, 이미 저장된 브라우저에서는 아래 1회 패치로
+       cash-1이 12/25 기준 잔액(615,226원)일 때만 394,641원으로 맞춥니다(직접 고친 금액은 건드리지 않음).
+     · 총 보유 현금 615,226원 → 394,641원 */
+  var CASH_PATCH11_KEY = "daeun-budget-cash-patch-1228-v1";
+  var CASH_PATCH11_FROM = 615226;
+  var CASH_PATCH11_AMOUNT = 394641;
+  var CASH_PATCH11_NOTE_ADD = " · 12/28 신한은행 6건 -220,585";
   var CASH_SEED = [
-    { id: "cash-1", name: "신한은행 주거래 우대통장", bank: "신한/생활비", amount: 615226,
-      note: "12/24 18:25 기준 · +2,589,879 입금 · 신한카드 114,310 · 현대카드 678,126 · 우리은행 이자 210,000 · 카뱅 마통 1,000,000 · 한국장학재단 54,740 · 12/25 파파이스 -12,100" }
+    { id: "cash-1", name: "신한은행 주거래 우대통장", bank: "신한/생활비", amount: 394641,
+      note: "12/24 18:25 기준 · +2,589,879 입금 · 신한카드 114,310 · 현대카드 678,126 · 우리은행 이자 210,000 · 카뱅 마통 1,000,000 · 한국장학재단 54,740 · 12/25 파파이스 -12,100 · 12/28 신한은행 6건 -220,585" }
   ];
   var stateCash = [];
   function normCash(a) {
@@ -3250,6 +3279,24 @@
       if (!target || target.amount !== CASH_PATCH10_FROM) { done(); return; }
       target.amount = target.amount - CASH_PATCH10_AMOUNT;
       if (String(target.note || "").indexOf("12/25 파파이스") === -1) target.note = String(target.note || "") + CASH_PATCH10_NOTE_ADD;
+      saveCash();
+      done();
+    })();
+    /* v11 — 2026-12-28 신한은행 주거래 우대통장 출금 6건(220,585원) 반영.
+       이미 현금 항목이 저장된 브라우저에서만 실행하고(새 브라우저는 CASH_SEED가 이미 최신),
+       cash-1이 12/25 기준 잔액(615,226원)일 때만 394,641원으로 맞춥니다.
+       다은님이 직접 다른 금액으로 고쳐 둔 경우에는 건드리지 않습니다. */
+    (function mergeCashPatch11() {
+      var already = false;
+      try { already = localStorage.getItem(CASH_PATCH11_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var done = function () { try { localStorage.setItem(CASH_PATCH11_KEY, "1"); } catch (e) {} };
+      if (!loadedFromStore) { done(); return; }
+      var target = null;
+      stateCash.forEach(function (a) { if (a.id === "cash-1") target = a; });
+      if (!target || target.amount !== CASH_PATCH11_FROM) { done(); return; }
+      target.amount = CASH_PATCH11_AMOUNT;
+      if (String(target.note || "").indexOf("12/28 신한은행") === -1) target.note = String(target.note || "") + CASH_PATCH11_NOTE_ADD;
       saveCash();
       done();
     })();
@@ -3478,6 +3525,7 @@
       { key: SEED_KEY_1225B, items: SEED_ITEMS_1225B },
       { key: SEED_KEY_1227,  items: SEED_ITEMS_1227 },
       { key: SEED_KEY_1229,  items: SEED_ITEMS_1229 },
+      { key: SEED_KEY_1228_SHINHAN, items: SEED_ITEMS_1228_SHINHAN },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
