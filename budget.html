@@ -2565,6 +2565,23 @@
     { id: "s54-1230-friend-bday", date: "2026-12-30", amount: 30000, memo: "친구 생일선물 (케이뱅크 카카오)", cat: "shop", card: "계좌·현금" }
   ];
 
+  /* 2026-12-31(목) 고향사랑기부 100,000원 (전남광주 동구 · 피스멍멍) — 다은님 2026-12-31 확인.
+     · 유기동물 구조·보호 지원사업 기부 · 답례품: 마한지 수제양념 돼지갈비. 개인 지출(company 없음), 카테고리 기부·나눔(donate).
+     · 결제수단은 네이버 현대카드. 다만 카드 한도가 차 있어 신한은행 주거래 우대통장에서 네이버 현대카드로
+       100,000원을 먼저 선결제(갚음)한 뒤 그 한도로 결제함.
+     · 그래서 네이버 현대카드 사용액은 선결제 −100,000원 + 결제 +100,000원 = 변동 없음(407,556원 · 41% 유지).
+       → 같은 배치의 s55-1231-hyundai-prepay(cardCredit: true)가 카드 사용액에서 100,000원을 빼 줍니다.
+       (변동 지출 합계·카테고리·달력에는 넣지 않음)
+     · 이 배치로 이번 주기(2026-12-12 ~ 2027-01-11) 변동 지출이 1,153,766원(51건) → 1,253,766원(52건),
+       남은 가용 예산이 394,169원 → 294,169원(2026-12-31 기준 남은 12일 · 하루 24,514원 · 하루 평균 사용 62,688원)이 되고,
+       기부·나눔은 25,000원 → 125,000원이 됩니다.
+     · 보유 현금(신한은행 주거래 우대통장)도 394,641원 → 294,641원(-100,000원)으로 맞춥니다(위 cash-patch-1231-v1). */
+  var SEED_KEY_1231 = "daeun-budget-seed-v55";
+  var SEED_ITEMS_1231 = [
+    { id: "s55-1231-hometown-donate", date: "2026-12-31", amount: 100000, memo: "고향사랑기부 (전남광주 동구 · 피스멍멍) · 유기동물 구조·보호 지원사업 · 답례품: 마한지 수제양념 돼지갈비 · 신한 10만 원 선결제 후 결제", cat: "donate", card: "네이버 현대카드" },
+    { id: "s55-1231-hyundai-prepay",  date: "2026-12-31", amount: 100000, memo: "네이버 현대카드 선결제 (신한은행 100,000원)", cat: "life", card: "네이버 현대카드", cardCredit: true }
+  ];
+
   /* 12/14 카카오 29,946원 = 아몬드브리즈 구매분, 회사 청구 대상(다은님 2026-12-21 확인).
      · v40 시드는 회사 선지출(company: true, memo "아몬드브리즈 (카카오)")로 고쳐 두고,
      · 이미 v40이 깔린 브라우저에는 아래 patch가 같은 id를 한 번만 회사 선지출로 전환합니다.
@@ -3154,9 +3171,19 @@
   var CASH_PATCH11_FROM = 615226;
   var CASH_PATCH11_AMOUNT = 394641;
   var CASH_PATCH11_NOTE_ADD = " · 12/28 신한은행 6건 -220,585";
+  /* v12 — 2026-12-31(목) 네이버 현대카드 100,000원 선결제(카드 한도 확보)를 신한은행 주거래 우대통장에서 냄.
+     · 다은님 2026-12-31 확인: 카드 한도가 차서 일단 신한은행에서 10만 원을 카드로 선결제(갚음)한 뒤 그 한도로 고향사랑기부 100,000원을 결제.
+     · 신한은행 주거래 우대통장 잔액 394,641원 → 294,641원, 메모에 "12/31 카드 선결제 -100,000" 추가.
+     · 새 브라우저는 CASH_SEED가 이미 294,641원이고, 이미 저장된 브라우저에서는 아래 1회 패치로
+       cash-1이 12/28 기준 잔액(394,641원)일 때만 294,641원으로 맞춥니다(직접 고친 금액은 건드리지 않음).
+     · 총 보유 현금 394,641원 → 294,641원 */
+  var CASH_PATCH12_KEY = "daeun-budget-cash-patch-1231-v1";
+  var CASH_PATCH12_FROM = 394641;
+  var CASH_PATCH12_AMOUNT = 294641;
+  var CASH_PATCH12_NOTE_ADD = " · 12/31 카드 선결제 -100,000";
   var CASH_SEED = [
-    { id: "cash-1", name: "신한은행 주거래 우대통장", bank: "신한/생활비", amount: 394641,
-      note: "12/24 18:25 기준 · +2,589,879 입금 · 신한카드 114,310 · 현대카드 678,126 · 우리은행 이자 210,000 · 카뱅 마통 1,000,000 · 한국장학재단 54,740 · 12/25 파파이스 -12,100 · 12/28 신한은행 6건 -220,585" }
+    { id: "cash-1", name: "신한은행 주거래 우대통장", bank: "신한/생활비", amount: 294641,
+      note: "12/24 18:25 기준 · +2,589,879 입금 · 신한카드 114,310 · 현대카드 678,126 · 우리은행 이자 210,000 · 카뱅 마통 1,000,000 · 한국장학재단 54,740 · 12/25 파파이스 -12,100 · 12/28 신한은행 6건 -220,585 · 12/31 카드 선결제 -100,000" }
   ];
   var stateCash = [];
   function normCash(a) {
@@ -3165,7 +3192,7 @@
       name: String(a.name || "").slice(0, 40),
       bank: String(a.bank || "").slice(0, 30),
       amount: Math.max(0, Math.round(Number(a.amount) || 0)),
-      note: String(a.note || "").slice(0, 160)
+      note: String(a.note || "").slice(0, 240)
     };
   }
   (function loadCash() {
@@ -3351,6 +3378,24 @@
       saveCash();
       done();
     })();
+    /* v12 — 2026-12-31 신한은행에서 낸 네이버 현대카드 선결제 100,000원 차감.
+       이미 현금 항목이 저장된 브라우저에서만 실행하고(새 브라우저는 CASH_SEED가 이미 최신),
+       cash-1이 12/28 기준 잔액(394,641원)일 때만 294,641원으로 맞춥니다.
+       다은님이 직접 다른 금액으로 고쳐 둔 경우에는 건드리지 않습니다. */
+    (function mergeCashPatch12() {
+      var already = false;
+      try { already = localStorage.getItem(CASH_PATCH12_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var done = function () { try { localStorage.setItem(CASH_PATCH12_KEY, "1"); } catch (e) {} };
+      if (!loadedFromStore) { done(); return; }
+      var target = null;
+      stateCash.forEach(function (a) { if (a.id === "cash-1") target = a; });
+      if (!target || target.amount !== CASH_PATCH12_FROM) { done(); return; }
+      target.amount = CASH_PATCH12_AMOUNT;
+      if (String(target.note || "").indexOf("12/31 카드 선결제") === -1) target.note = String(target.note || "") + CASH_PATCH12_NOTE_ADD;
+      saveCash();
+      done();
+    })();
   })();
   function saveCash() {
     try { localStorage.setItem(CASH_STORE, JSON.stringify({ items: stateCash })); } catch (e) {}
@@ -3504,7 +3549,7 @@
           id: String(e.id || uid()),
           date: e.date,
           amount: Math.round(e.amount),
-          memo: String(e.memo || "").slice(0, 60),
+          memo: String(e.memo || "").slice(0, 120),
           cat: CATMAP[e.cat] ? e.cat : "shop",
           card: String(e.card || "").slice(0, 24),
           company: !!e.company,
@@ -3512,6 +3557,7 @@
           owedTo: typeof e.owedTo === "string" ? e.owedTo.slice(0, 20) : "",
           claimed: !!e.claimed,
           check: !!e.check,
+          cardCredit: !!e.cardCredit,
           ts: Number(e.ts) || 0
         };
       });
@@ -3578,6 +3624,7 @@
       { key: SEED_KEY_1229,  items: SEED_ITEMS_1229 },
       { key: SEED_KEY_1228_SHINHAN, items: SEED_ITEMS_1228_SHINHAN },
       { key: SEED_KEY_1230_KBANK, items: SEED_ITEMS_1230_KBANK },
+      { key: SEED_KEY_1231, items: SEED_ITEMS_1231 },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
@@ -3601,7 +3648,7 @@
           id: s.id, date: s.date, amount: s.amount, memo: s.memo, cat: CATMAP[s.cat] ? s.cat : "shop",
           card: s.card || b.card || "",
           company: !!s.company, settled: !!s.settled, owedTo: s.owedTo || "",
-          claimed: !!s.claimed, check: false, ts: 0
+          claimed: !!s.claimed, check: false, cardCredit: !!s.cardCredit, ts: 0
         });
         changed = true;
       });
@@ -3942,8 +3989,9 @@
     var fixed = state.fixed.reduce(function (s, f) { return s + fixedAmountOf(f, viewCycle); }, 0);
     var cStart = cycleStartDate(viewCycle);
     var cEnd = cycleEndDate(viewCycle);
+    /* 카드 선결제 상계(cardCredit) 항목은 지출이 아니라 카드 사용액에서 빼는 항목이라 합계·카테고리에서 제외 */
     var listAll = state.expenses.filter(function (e) {
-      return !e.company && !e.owedTo && e.date >= cStart && e.date <= cEnd;
+      return !e.company && !e.owedTo && !e.cardCredit && e.date >= cStart && e.date <= cEnd;
     });
     /* 결제하고 돈을 돌려받은(정산) 건은 합계·카테고리에서 빼고 따로 알립니다 */
     var settled = listAll.filter(function (e) { return e.settled; });
@@ -4446,13 +4494,15 @@
   function cardTotals() {
     var cStart = cycleStartDate(viewCycle), cEnd = cycleEndDate(viewCycle);
     var out = {};
-    CARD_GROUPS.forEach(function (g) { out[g.id] = { group: g, sum: 0, n: 0, settled: 0, owed: 0, items: [] }; });
-    out.none = { group: null, sum: 0, n: 0, settled: 0, owed: 0, items: [] };
+    CARD_GROUPS.forEach(function (g) { out[g.id] = { group: g, sum: 0, n: 0, settled: 0, owed: 0, credit: 0, items: [] }; });
+    out.none = { group: null, sum: 0, n: 0, settled: 0, owed: 0, credit: 0, items: [] };
     state.expenses.forEach(function (e) {
       if (e.company) return;
       if (e.date < cStart || e.date > cEnd) return;
       var gid = cardIdOf(e);
       if (!out[gid]) gid = "none";
+      /* 카드 선결제(상계)는 사용액에서 빼고 credit에 기록 (건수·내역에는 넣지 않음) */
+      if (e.cardCredit) { out[gid].sum -= e.amount; out[gid].credit += e.amount; return; }
       out[gid].sum += e.amount;
       out[gid].n += 1;
       if (e.settled) out[gid].settled += e.amount;
@@ -4481,7 +4531,7 @@
       '<span class="cbar__badge' + cls + '">' + badge + "</span></div>" +
       (id === "nh"
         ? '<div class="cbar__tags"><span class="cbar__tag">LG U+ 통신요금은 실적 제외</span><span class="cbar__tag">30만 원 → 12,000원 할인</span></div>'
-        : '<div class="cbar__tags"><span class="cbar__tag">12/12부터 한도 1,000,000원</span><span class="cbar__tag">할부 잔액은 한도에서 먼저 차감</span></div>');
+        : '<div class="cbar__tags"><span class="cbar__tag">12/12부터 한도 1,000,000원</span><span class="cbar__tag">할부 잔액은 한도에서 먼저 차감</span>' + (t.credit ? '<span class="cbar__tag">선결제 ' + won(t.credit) + '원 차감</span>' : '') + '</div>');
   }
 
   function cbarHTML(id, t) {
@@ -4493,7 +4543,7 @@
         '<i class="cbar__icon" style="background:' + g.tint + ";color:" + g.color + '">' + g.emoji + "</i>" +
         '<div class="cbar__body">' +
           '<span class="cbar__name">' + g.name + "</span>" +
-          '<span class="cbar__meta">이번 주기 ' + t.n + "건" + (t.settled ? " · 정산 " + won(t.settled) + "원 포함" : "") +
+          '<span class="cbar__meta">이번 주기 ' + t.n + "건" + (t.credit ? " · 선결제 " + won(t.credit) + "원 차감" : "") + (t.settled ? " · 정산 " + won(t.settled) + "원 포함" : "") +
             (t.owed ? " · 받을 돈 " + won(t.owed) + "원 포함" : "") + "</span>" +
         "</div>" +
         '<div class="cbar__amt"><b>' + won(t.sum) + "원</b><small>" +
@@ -4504,8 +4554,8 @@
 
   function renderCards(c) {
     var t = cardTotals();
-    var totalN = 0, totalSum = 0;
-    ["hyundai", "nh", "shinhan", "account", "koreanair", "etc", "none"].forEach(function (id) { totalN += t[id].n; totalSum += t[id].sum; });
+    var totalN = 0, totalSum = 0, totalCredit = 0;
+    ["hyundai", "nh", "shinhan", "account", "koreanair", "etc", "none"].forEach(function (id) { totalN += t[id].n; totalSum += t[id].sum; totalCredit += t[id].credit || 0; });
     $("#cardsCount").textContent = totalN + "건";
     $("#cardsSub").textContent = cycleShort(viewCycle) + " · 정산 받은 결제도 카드 사용액에는 포함";
 
@@ -4539,7 +4589,7 @@
         '<span class="unassign__meta">새 지출을 넣을 때 결제수단을 고르면 여기에 쌓여요</span></div><span class="unassign__amt">✨</span></div>';
     }
 
-    html += '<div class="total"><span>이번 주기 카드·계좌 합계</span><b>' + won(totalSum) + "원</b></div>";
+    html += '<div class="total"><span>이번 주기 카드·계좌 합계' + (totalCredit ? " (선결제 " + won(totalCredit) + "원 차감)" : "") + '</span><b>' + won(totalSum) + "원</b></div>";
     $("#cardList").innerHTML = html;
   }
 
@@ -4567,7 +4617,7 @@
         '<div class="cbar__top">' +
           '<i class="cbar__icon" style="background:' + g.tint + ";color:" + g.color + '">' + g.emoji + "</i>" +
           '<div class="cbar__body"><span class="cbar__name">' + g.short + "</span>" +
-            '<span class="cbar__meta">' + rule.label + " " + won(rule.amount) + "원</span></div>" +
+            '<span class="cbar__meta">' + rule.label + " " + won(rule.amount) + "원" + (tt.credit ? " · 선결제 " + won(tt.credit) + "원 차감" : "") + "</span></div>" +
           '<div class="cbar__amt"><b>' + won(tt.sum) + "원</b><small>" + pct + "%</small></div>" +
         "</div>" +
         '<div class="cbar__bar"><i style="width:' + Math.min(100, pct).toFixed(1) + "%;background:" + color + '"></i></div>' +
@@ -4694,7 +4744,7 @@
 
   function renderDay(c) {
     var ds = calSelected || calDefaultDate();
-    var items = sortedExpenses(state.expenses.filter(function (e) { return !e.company && e.date === ds; }));
+    var items = sortedExpenses(state.expenses.filter(function (e) { return !e.company && !e.cardCredit && e.date === ds; }));
     var sum = items.reduce(function (s, e) { return s + (e.settled || e.owedTo ? 0 : e.amount); }, 0);
     var settledSum = items.reduce(function (s, e) { return s + (e.settled ? e.amount : 0); }, 0);
     var owedSum = items.reduce(function (s, e) { return s + (e.owedTo && !e.settled ? e.amount : 0); }, 0);
@@ -4932,7 +4982,7 @@
           "<span>원</span></div></div>" +
       "</div>" +
       '<div class="field"><label>메모</label>' +
-        '<input class="input" data-cash-field="note" type="text" maxlength="160" value="' + esc(a.note || "") + '" placeholder="예) 12/6 기준 · 비상금 분리 전"></div>' +
+        '<input class="input" data-cash-field="note" type="text" maxlength="240" value="' + esc(a.note || "") + '" placeholder="예) 12/6 기준 · 비상금 분리 전"></div>' +
       '<div class="loan__acts">' +
         '<button class="loan__btn" type="button" data-cash-save="' + (isNew ? "new" : a.id) + '">' + (isNew ? "추가하기" : "저장") + "</button>" +
         '<button class="loan__btn loan__btn--ghost" type="button" data-cash-cancel="1">취소</button>' +
