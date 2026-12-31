@@ -1039,6 +1039,7 @@
   var KINDER_SEED = {
     dog:'ongsim', title:'유치원', every:{n:1, unit:'week'}, last:'2026-12-29',
     memo:'주 1회 무조건 등원 필수 (안 보내면 자동 차감)',
+    pay:'결제 완료 400,000원 (2026-12-29(화) 17:25 · 네이버 현대카드 유이자 3개월 할부 · 1회차 예상 136,000~141,000원)',
     pass:{total:8, start:'2026-12-29'}
   };
   var DEFAULT_CARE = [
@@ -1657,6 +1658,7 @@
         '<div class="kgdots" aria-label="' + k.total + '회 중 ' + k.used + '회 사용">' + dots + '</div>' +
         '<p class="kcard__next' + (k.done ? ' is-done' : '') + '">' + nextHtml + '</p>' +
         '<div class="note kcard__rule"><span>📌</span><div>' + esc(rule) + '</div></div>' +
+        '<div class="note kcard__rule" style="margin-top:6px"><span>💳</span><div>' + esc(KINDER_SEED.pay) + '</div></div>' +
       '</div>' +
     '</div>';
   }

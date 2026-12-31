@@ -2586,7 +2586,8 @@
   /* 2026-12-31(목) 신한은행 주거래 우대통장 실제 출금 2건 — 다은님 2026-12-31 저녁 신한은행 거래내역 캡처 확인.
      · 06:06:47 대출이자 (311170041220) −17,698원 → 잔액 376,943원.
        고정비 목록에 없는 대출이자라 12/2 대출이자(12,809원)·11/30 대출이자와 같은 구독·정기(sub) 변동 지출로 넣습니다.
-       (311170041220이 새희망홀씨인지 여부는 아직 확인 전 · 신한은행 자동출금이라 결제수단은 '계좌·현금')
+       (신한은행 자동출금이라 결제수단은 '계좌·현금'. 2026-12-31 다은님 확인 "400만원 이자맞아 그건 매달말일에나가" →
+        신한은행 기존 대출 400만 원(5.21%) 이자, 매달 말일 출금 · 아래 대출이자 메모 패치로 기존 브라우저 메모도 맞춤)
      · 20:20:01 현대카드 오픈뱅킹 이체(선결제) −103,900원 → 잔액 273,043원.
        → 낮에 반영한 v55의 선결제 100,000원을 실제 출금액 103,900원으로 정정합니다.
          (s55-1231-hyundai-prepay 금액 100,000 → 103,900, 이미 v55가 깔린 브라우저에는 아래 prepay patch로 한 번만 고침)
@@ -2597,7 +2598,54 @@
      · 보유 현금(신한은행 주거래 우대통장)은 394,641원 → 376,943원 → 273,043원(−121,598원), 아래 cash-patch-1231-v2로 맞춥니다. */
   var SEED_KEY_1231B = "daeun-budget-seed-v56";
   var SEED_ITEMS_1231B = [
-    { id: "s56-1231-loan-interest", date: "2026-12-31", amount: 17698, memo: "신한은행 대출이자 (311170041220) · 자동출금 06:06 · 새희망홀씨 여부 확인 필요", cat: "sub", card: "계좌·현금" }
+    { id: "s56-1231-loan-interest", date: "2026-12-31", amount: 17698, memo: "신한은행 기존 대출 400만 원 이자 (311170041220 · 5.21% · 매달 말일 자동출금 06:06)", cat: "sub", card: "계좌·현금" }
+  ];
+
+  /* 2026-12-29(화) 17:25 개소리애견유치원 400,000원 = 옹심이 유치원 8회권 — 다은님 2026-12-31 확인 + 12/26~12/31 카드 내역 캡처.
+     ("글고현카 무이자없이 3개월 40만원으로긁었어 담달에 얼마 빠져나가는지 알려주라 돈 신한은행으로 옮겨놓게" → "옹심이 유치원비")
+     · 캡처상 결제일은 2026-12-29(화) 17:25 · 네이버 현대카드 할부(3개월 · 유이자, 무이자 아님) · 개인 지출 · 반려견(dog).
+     · 1회차(원금 133,333원 + 3개월 할부 이자)는 2027-01 말 결제일에 신한은행에서 빠져나갈 예정 — 예상 136,000~141,000원.
+       (정확한 금액은 다음 달 카드 결제 예정 금액이 나오면 확인. 신한은행 주거래 우대통장 잔액 273,043원은 오늘은 그대로)
+     · 이 배치로 이번 주기(2026-12-12 ~ 2027-01-11) 변동 지출 1,271,464원(53건) → 1,671,464원(54건),
+       남은 가용 예산 276,471원 → -123,529원, 반려견(dog) 223,400원 → 623,400원,
+       네이버 현대카드 403,656원(40%) → 803,656원(80% · 남은 한도 196,344원)이 되고,
+       아래 v58 배치(12/26~12/31 빠진 21건 169,365원)까지 합치면 최종 숫자는 변동 1,840,829원(75건) · 남은 -292,894원 · 현대카드 900,001원(90%)입니다. */
+  var SEED_KEY_1231C = "daeun-budget-seed-v57";
+  var SEED_ITEMS_1231C = [
+    { id: "s57-1229-ongsim-kindergarten", date: "2026-12-29", amount: 400000, memo: "개소리애견유치원 (옹심이 유치원 8회권 · 유이자 3개월 할부 · 1회차 예상 136,000~141,000원)", cat: "dog", card: "네이버 현대카드" }
+  ];
+
+  /* 2026-12-26 ~ 12-31 카드 내역 캡처에서 빠져 있던 21건 169,365원 — 다은님 2026-12-31 전달 캡처(대한항공카드 030 · 네이버 현대카드).
+     · 이미 반영된 12/29 유나이티드애슬 후드티 59,000(s52-1229-hoodie)와 12/29 옹심이 유치원 400,000(v57), 12/31 고향사랑기부 100,000(v55)은 넣지 않음.
+     · 12/26 40,500 · 12/27 2,200 · 12/28 48,020 · 12/29 41,400 · 12/30 25,245 · 12/31 12,000 = 169,365원.
+       (화면 달력 머리숫자 12/27 2,200 · 12/28 48,020 · 12/29 500,400(5.9만+40만 포함) · 12/30 25,245 · 12/31 112,000(10만 포함)과 일치)
+     · 이 배치로 이번 주기(2026-12-12 ~ 2027-01-11) 변동 지출 1,671,464원(54건) → 1,840,829원(75건),
+       남은 가용 예산 -123,529원 → -292,894원(예산 초과 · 2026-12-31 기준 남은 12일 동안 하루 24,408원씩 덜 쓰면 0원 · 하루 평균 사용 92,041원),
+       네이버 현대카드 803,656원(80%) → 900,001원(90% · 남은 한도 99,999원), 대한항공 030 카드 73,020원(4건) 늘어납니다.
+     · 신한은행 주거래 우대통장 잔액 273,043원과 고정비 941,929원은 그대로입니다. */
+  var SEED_KEY_1231D = "daeun-budget-seed-v58";
+  var SEED_ITEMS_1231D = [
+    { id: "s58-1226-coupangeats", date: "2026-12-26", amount: 31000, memo: "쿠팡이츠 - 쿠팡", cat: "food", card: "대한항공카드 030" },
+    { id: "s58-1226-wooyuro",      date: "2026-12-26", amount: 3500,  memo: "우유로만 (삼성페이)", cat: "cafe", card: "네이버 현대카드" },
+    { id: "s58-1226-opton",        date: "2026-12-26", amount: 6000,  memo: "옵튼", cat: "cafe", card: "네이버 현대카드" },
+    { id: "s58-1227-mgc-coffee",   date: "2026-12-27", amount: 2200,  memo: "메가엠지씨커피 서울만리점 (삼성페이)", cat: "cafe", card: "네이버 현대카드" },
+    { id: "s58-1228-pharmacy1",   date: "2026-12-28", amount: 3000,  memo: "아름다운약국", cat: "health", card: "네이버 현대카드" },
+    { id: "s58-1228-pharmacy2",   date: "2026-12-28", amount: 9000,  memo: "아름다운약국", cat: "health", card: "네이버 현대카드" },
+    { id: "s58-1228-gs25-mallijae", date: "2026-12-28", amount: 2900, memo: "GS25 용산만리재점 (삼성페이)", cat: "life", card: "네이버 현대카드" },
+    { id: "s58-1228-gs25-naebang",  date: "2026-12-28", amount: 4500, memo: "GS25 S내방역점 (삼성페이)", cat: "life", card: "네이버 현대카드" },
+    { id: "s58-1228-relief",       date: "2026-12-28", amount: 10000, memo: "전국재해구호협회 (후원금)", cat: "donate", card: "대한항공카드 030" },
+    { id: "s58-1228-pilmedis",     date: "2026-12-28", amount: 3000,  memo: "필메디스의원 (삼성페이)", cat: "health", card: "네이버 현대카드" },
+    { id: "s58-1228-tteokbang",    date: "2026-12-28", amount: 5000,  memo: "서초김씨떡방", cat: "food", card: "네이버 현대카드" },
+    { id: "s58-1228-coupangeats",  date: "2026-12-28", amount: 10620, memo: "쿠팡이츠 - 쿠팡페이", cat: "food", card: "대한항공카드 030" },
+    { id: "s58-1229-ichizen",      date: "2026-12-29", amount: 20000, memo: "이치젠", cat: "food", card: "네이버 현대카드" },
+    { id: "s58-1229-coupangeats",  date: "2026-12-29", amount: 21400, memo: "쿠팡이츠 - 쿠팡페이", cat: "food", card: "대한항공카드 030" },
+    { id: "s58-1230-oliveyoung",   date: "2026-12-30", amount: 4900,  memo: "올리브영 내방역점 (삼성페이)", cat: "shop", card: "네이버 현대카드" },
+    { id: "s58-1230-lattette",     date: "2026-12-30", amount: 2345,  memo: "라떼또뜨 (삼성페이)", cat: "cafe", card: "네이버 현대카드" },
+    { id: "s58-1230-kongdu",       date: "2026-12-30", amount: 2000,  memo: "콩두 (삼성페이)", cat: "food", card: "네이버 현대카드" },
+    { id: "s58-1230-opton1",       date: "2026-12-30", amount: 12000, memo: "옵튼", cat: "cafe", card: "네이버 현대카드" },
+    { id: "s58-1230-opton2",       date: "2026-12-30", amount: 4000,  memo: "옵튼 (삼성페이)", cat: "cafe", card: "네이버 현대카드" },
+    { id: "s58-1231-lottemart",    date: "2026-12-31", amount: 10000, memo: "롯데마트 서울역점", cat: "food", card: "네이버 현대카드" },
+    { id: "s58-1231-gs25",         date: "2026-12-31", amount: 2000,  memo: "GS25 용산만리재점 (삼성페이)", cat: "life", card: "네이버 현대카드" }
   ];
 
   /* v56 — 이미 v55 배치가 깔린 브라우저의 네이버 현대카드 선결제 금액을 실제 출금액으로 한 번만 고칩니다.
@@ -2608,6 +2656,16 @@
   var PREPAY_PATCH_TO        = 103900;
   var PREPAY_PATCH_MEMO_FROM = "네이버 현대카드 선결제 (신한은행 100,000원)";
   var PREPAY_PATCH_MEMO_TO   = "네이버 현대카드 선결제 (신한은행 103,900원)";
+
+  /* 대출이자 메모 패치(1회성) — 2026-12-31 다은님 확인: 12/31 17,698원 대출이자(311170041220)는 신한은행 기존 대출 400만 원(5.21%) 이자, 매달 말일 출금.
+     · 이미 v56 배치가 깔린 브라우저에서 s56-1231-loan-interest의 메모만 한 번 바꿉니다.
+       금액·카테고리·건수·합계는 그대로라 이 배치 기준 숫자(변동 1,271,464원 · 남은 276,471원 · 고정비 941,929원)는 변하지 않습니다.
+     · 신한은행 기존 대출(loan-shinhan-existing) 메모에도 매달 말일 이자 출금 안내를 한 번만 덧붙입니다. */
+  var LOAN_MEMO_PATCH_KEY       = "daeun-budget-loan-memo-patch-1231";
+  var LOAN_LIST_MEMO_PATCH_KEY  = "daeun-budget-loan-memo-patch-1231-loan";
+  var LOAN_MEMO_PATCH_ID        = "s56-1231-loan-interest";
+  var LOAN_MEMO_PATCH_TO        = "신한은행 기존 대출 400만 원 이자 (311170041220 · 5.21% · 매달 말일 자동출금 06:06)";
+  var LOAN_MEMO_PATCH_LOAN_ADD  = " · 매달 말일 이자 출금 (12/31 17,698원)";
 
   /* 12/14 카카오 29,946원 = 아몬드브리즈 구매분, 회사 청구 대상(다은님 2026-12-21 확인).
      · v40 시드는 회사 선지출(company: true, memo "아몬드브리즈 (카카오)")로 고쳐 두고,
@@ -2896,7 +2954,7 @@
     { id: "loan-shinhan-saehuimang", name: "신한 쏠편한 새희망홀씨", principal: 6000000, rate: 6.52, priority: 3, months: 60, monthly: 130000, paidCount: 0, extraPaid: 0, start: "2026-12-05",
       memo: "60개월 원금균등분할 · 3순위 상환 · 월 약 130,000원" },
     { id: "loan-shinhan-existing", name: "신한은행 기존 대출", principal: 4000000, rate: 5.21, priority: 4, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
-      memo: "기존 신용대출 · 4순위 상환" },
+      memo: "기존 신용대출 · 4순위 상환 · 매달 말일 이자 출금 (12/31 17,698원)" },
     { id: "loan-nh", name: "농협 대출", principal: 3000000, rate: 4.72, priority: 5, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
       memo: "기존 대출 · 5순위 상환" }
   ];
@@ -3117,6 +3175,26 @@
       });
       if (changed) saveLoans();
       try { localStorage.setItem(LOAN_PATCH_V8_KEY, "1"); } catch (e) {}
+    })();
+    /* 대출이자 메모 패치 — 2026-12-31 다은님 확인: 신한은행 기존 대출(400만 원 · 5.21%)의 17,698원 이자는 매달 말일 출금.
+       기본 메모 그대로인 항목에만 한 번 덧붙이고, 다은님이 직접 고친 메모는 건드리지 않습니다. */
+    (function patchShinhanLoanMemo() {
+      var already = false;
+      try { already = localStorage.getItem(LOAN_LIST_MEMO_PATCH_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var norm = function (s) { return String(s || "").replace(/\s+/g, ""); };
+      var changed = false;
+      stateLoans.forEach(function (l) {
+        if (l.id !== "loan-shinhan-existing" && norm(l.name) !== norm("신한은행 기존 대출")) return;
+        var memo = String(l.memo || "").trim();
+        if (memo.indexOf("말일") !== -1) return;
+        if (memo === "기존 신용대출 · 4순위 상환") {
+          l.memo = (memo + LOAN_MEMO_PATCH_LOAN_ADD).slice(0, 120);
+          changed = true;
+        }
+      });
+      if (changed) saveLoans();
+      try { localStorage.setItem(LOAN_LIST_MEMO_PATCH_KEY, "1"); } catch (e) {}
     })();
   })();
   function saveLoans() {
@@ -3686,6 +3764,8 @@
       { key: SEED_KEY_1230_KBANK, items: SEED_ITEMS_1230_KBANK },
       { key: SEED_KEY_1231, items: SEED_ITEMS_1231 },
       { key: SEED_KEY_1231B, items: SEED_ITEMS_1231B },
+      { key: SEED_KEY_1231C, items: SEED_ITEMS_1231C },
+      { key: SEED_KEY_1231D, items: SEED_ITEMS_1231D },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
@@ -3778,6 +3858,24 @@
         }
       });
       try { localStorage.setItem(PREPAY_PATCH_KEY, "1"); } catch (e) {}
+    })();
+
+    /* 대출이자 메모 패치 — 12/31 신한은행 대출이자 17,698원 메모만 한 번 정정 (금액·카테고리·건수는 그대로).
+       다은님 확인: "400만원 이자맞아 그건 매달말일에나가" → 신한은행 기존 대출 400만 원(5.21%) 이자, 매달 말일 출금. */
+    (function shinhanLoanMemoPatch() {
+      var already = false;
+      try { already = localStorage.getItem(LOAN_MEMO_PATCH_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      state.expenses.forEach(function (e) {
+        if (e.id !== LOAN_MEMO_PATCH_ID) return;
+        var memo = String(e.memo || "").trim();
+        if (memo === LOAN_MEMO_PATCH_TO) return;
+        if (/새희망홀씨 여부 확인 필요/.test(memo) || memo === "신한은행 대출이자 (311170041220) · 자동출금 06:06 · 새희망홀씨 여부 확인 필요") {
+          e.memo = LOAN_MEMO_PATCH_TO;
+          changed = true;
+        }
+      });
+      try { localStorage.setItem(LOAN_MEMO_PATCH_KEY, "1"); } catch (e) {}
     })();
 
     /* 12/7 병원비 메모만 한 번 보완 (금액 5,600원은 그대로) */
