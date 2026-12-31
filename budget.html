@@ -2571,6 +2571,7 @@
        100,000원을 먼저 선결제(갚음)한 뒤 그 한도로 결제함.
      · 그래서 네이버 현대카드 사용액은 선결제 −100,000원 + 결제 +100,000원 = 변동 없음(407,556원 · 41% 유지).
        → 같은 배치의 s55-1231-hyundai-prepay(cardCredit: true)가 카드 사용액에서 100,000원을 빼 줍니다.
+       (저녁 신한은행 캡처에서 선결제가 103,900원으로 확인돼, 아래 v56에서 403,656원 · 40%로 정정)
        (변동 지출 합계·카테고리·달력에는 넣지 않음)
      · 이 배치로 이번 주기(2026-12-12 ~ 2027-01-11) 변동 지출이 1,153,766원(51건) → 1,253,766원(52건),
        남은 가용 예산이 394,169원 → 294,169원(2026-12-31 기준 남은 12일 · 하루 24,514원 · 하루 평균 사용 62,688원)이 되고,
@@ -2579,8 +2580,34 @@
   var SEED_KEY_1231 = "daeun-budget-seed-v55";
   var SEED_ITEMS_1231 = [
     { id: "s55-1231-hometown-donate", date: "2026-12-31", amount: 100000, memo: "고향사랑기부 (전남광주 동구 · 피스멍멍) · 유기동물 구조·보호 지원사업 · 답례품: 마한지 수제양념 돼지갈비 · 신한 10만 원 선결제 후 결제", cat: "donate", card: "네이버 현대카드" },
-    { id: "s55-1231-hyundai-prepay",  date: "2026-12-31", amount: 100000, memo: "네이버 현대카드 선결제 (신한은행 100,000원)", cat: "life", card: "네이버 현대카드", cardCredit: true }
+    { id: "s55-1231-hyundai-prepay",  date: "2026-12-31", amount: 103900, memo: "네이버 현대카드 선결제 (신한은행 103,900원)", cat: "life", card: "네이버 현대카드", cardCredit: true }
   ];
+
+  /* 2026-12-31(목) 신한은행 주거래 우대통장 실제 출금 2건 — 다은님 2026-12-31 저녁 신한은행 거래내역 캡처 확인.
+     · 06:06:47 대출이자 (311170041220) −17,698원 → 잔액 376,943원.
+       고정비 목록에 없는 대출이자라 12/2 대출이자(12,809원)·11/30 대출이자와 같은 구독·정기(sub) 변동 지출로 넣습니다.
+       (311170041220이 새희망홀씨인지 여부는 아직 확인 전 · 신한은행 자동출금이라 결제수단은 '계좌·현금')
+     · 20:20:01 현대카드 오픈뱅킹 이체(선결제) −103,900원 → 잔액 273,043원.
+       → 낮에 반영한 v55의 선결제 100,000원을 실제 출금액 103,900원으로 정정합니다.
+         (s55-1231-hyundai-prepay 금액 100,000 → 103,900, 이미 v55가 깔린 브라우저에는 아래 prepay patch로 한 번만 고침)
+         그래서 네이버 현대카드 사용액 407,556원(41%) → 403,656원(40%, 남은 한도 596,344원)으로 −3,900원 내려갑니다.
+     · 이 배치로 이번 주기(2026-12-12 ~ 2027-01-11) 변동 지출이 1,253,766원(52건) → 1,271,464원(53건),
+       남은 가용 예산이 294,169원 → 276,471원(2026-12-31 기준 남은 12일 · 하루 23,039원 · 하루 평균 사용 63,573원)이 됩니다.
+       기부·나눔 125,000원은 그대로(대출이자는 구독·정기).
+     · 보유 현금(신한은행 주거래 우대통장)은 394,641원 → 376,943원 → 273,043원(−121,598원), 아래 cash-patch-1231-v2로 맞춥니다. */
+  var SEED_KEY_1231B = "daeun-budget-seed-v56";
+  var SEED_ITEMS_1231B = [
+    { id: "s56-1231-loan-interest", date: "2026-12-31", amount: 17698, memo: "신한은행 대출이자 (311170041220) · 자동출금 06:06 · 새희망홀씨 여부 확인 필요", cat: "sub", card: "계좌·현금" }
+  ];
+
+  /* v56 — 이미 v55 배치가 깔린 브라우저의 네이버 현대카드 선결제 금액을 실제 출금액으로 한 번만 고칩니다.
+     (다은님이 직접 다른 금액으로 고쳐 둔 경우에는 건드리지 않도록 100,000원일 때만 바꿉니다.) */
+  var PREPAY_PATCH_KEY       = "daeun-budget-prepay-patch-v56";
+  var PREPAY_PATCH_ID        = "s55-1231-hyundai-prepay";
+  var PREPAY_PATCH_FROM      = 100000;
+  var PREPAY_PATCH_TO        = 103900;
+  var PREPAY_PATCH_MEMO_FROM = "네이버 현대카드 선결제 (신한은행 100,000원)";
+  var PREPAY_PATCH_MEMO_TO   = "네이버 현대카드 선결제 (신한은행 103,900원)";
 
   /* 12/14 카카오 29,946원 = 아몬드브리즈 구매분, 회사 청구 대상(다은님 2026-12-21 확인).
      · v40 시드는 회사 선지출(company: true, memo "아몬드브리즈 (카카오)")로 고쳐 두고,
@@ -3181,9 +3208,21 @@
   var CASH_PATCH12_FROM = 394641;
   var CASH_PATCH12_AMOUNT = 294641;
   var CASH_PATCH12_NOTE_ADD = " · 12/31 카드 선결제 -100,000";
+  /* v13 — 2026-12-31(목) 신한은행 실제 출금 2건(대출이자 17,698 · 현대카드 선결제 103,900) 반영.
+     · 06:06:47 대출이자 (311170041220) −17,698원 → 376,943원, 20:20:01 현대카드 선결제 −103,900원 → 273,043원.
+     · 신한은행 주거래 우대통장 잔액 294,641원(v12 반영 직후 값) → 273,043원.
+       메모의 "12/31 카드 선결제 -100,000"은 실제 출금액이 아니어서 지우고 "12/31 대출이자 -17,698 · 현대카드 선결제 -103,900"으로 다시 적습니다.
+     · 새 브라우저는 CASH_SEED가 이미 273,043원이고, 이미 저장된 브라우저에서는 아래 1회 패치로
+       cash-1이 294,641원일 때만 273,043원으로 맞춥니다(직접 고친 금액은 건드리지 않음).
+     · 총 보유 현금 294,641원 → 273,043원 */
+  var CASH_PATCH13_KEY = "daeun-budget-cash-patch-1231-v2";
+  var CASH_PATCH13_FROM = 294641;
+  var CASH_PATCH13_AMOUNT = 273043;
+  var CASH_PATCH13_NOTE_OLD = " · 12/31 카드 선결제 -100,000";
+  var CASH_PATCH13_NOTE_ADD = " · 12/31 대출이자 -17,698 · 현대카드 선결제 -103,900";
   var CASH_SEED = [
-    { id: "cash-1", name: "신한은행 주거래 우대통장", bank: "신한/생활비", amount: 294641,
-      note: "12/24 18:25 기준 · +2,589,879 입금 · 신한카드 114,310 · 현대카드 678,126 · 우리은행 이자 210,000 · 카뱅 마통 1,000,000 · 한국장학재단 54,740 · 12/25 파파이스 -12,100 · 12/28 신한은행 6건 -220,585 · 12/31 카드 선결제 -100,000" }
+    { id: "cash-1", name: "신한은행 주거래 우대통장", bank: "신한/생활비", amount: 273043,
+      note: "12/24 18:25 기준 · +2,589,879 입금 · 신한카드 114,310 · 현대카드 678,126 · 우리은행 이자 210,000 · 카뱅 마통 1,000,000 · 한국장학재단 54,740 · 12/25 파파이스 -12,100 · 12/28 신한은행 6건 -220,585 · 12/31 대출이자 -17,698 · 현대카드 선결제 -103,900" }
   ];
   var stateCash = [];
   function normCash(a) {
@@ -3393,6 +3432,27 @@
       if (!target || target.amount !== CASH_PATCH12_FROM) { done(); return; }
       target.amount = CASH_PATCH12_AMOUNT;
       if (String(target.note || "").indexOf("12/31 카드 선결제") === -1) target.note = String(target.note || "") + CASH_PATCH12_NOTE_ADD;
+      saveCash();
+      done();
+    })();
+    /* v13 — 2026-12-31 신한은행 실제 출금(대출이자 17,698 · 현대카드 선결제 103,900) 반영.
+       이미 현금 항목이 저장된 브라우저에서만 실행하고(새 브라우저는 CASH_SEED가 이미 최신),
+       cash-1이 12/31 낮 기준 잔액(294,641원)일 때만 273,043원으로 맞춥니다.
+       다은님이 직접 다른 금액으로 고쳐 둔 경우에는 건드리지 않습니다. */
+    (function mergeCashPatch13() {
+      var already = false;
+      try { already = localStorage.getItem(CASH_PATCH13_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var done = function () { try { localStorage.setItem(CASH_PATCH13_KEY, "1"); } catch (e) {} };
+      if (!loadedFromStore) { done(); return; }
+      var target = null;
+      stateCash.forEach(function (a) { if (a.id === "cash-1") target = a; });
+      if (!target || target.amount !== CASH_PATCH13_FROM) { done(); return; }
+      target.amount = CASH_PATCH13_AMOUNT;
+      var note = String(target.note || "");
+      if (note.indexOf(CASH_PATCH13_NOTE_OLD) !== -1) note = note.replace(CASH_PATCH13_NOTE_OLD, "");
+      if (note.indexOf("12/31 대출이자") === -1) note = note + CASH_PATCH13_NOTE_ADD;
+      target.note = note.slice(0, 240);
       saveCash();
       done();
     })();
@@ -3625,6 +3685,7 @@
       { key: SEED_KEY_1228_SHINHAN, items: SEED_ITEMS_1228_SHINHAN },
       { key: SEED_KEY_1230_KBANK, items: SEED_ITEMS_1230_KBANK },
       { key: SEED_KEY_1231, items: SEED_ITEMS_1231 },
+      { key: SEED_KEY_1231B, items: SEED_ITEMS_1231B },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
@@ -3701,6 +3762,22 @@
         if (e.amount === BRA_PATCH_FROM) { e.amount = BRA_PATCH_TO; changed = true; }
       });
       try { localStorage.setItem(BRA_PATCH_KEY, "1"); } catch (e) {}
+    })();
+
+    /* 이미 v55 배치(선결제 100,000원)가 깔린 브라우저에서 실제 출금액 103,900원으로 한 번만 고칩니다 */
+    (function hyundaiPrepayPatch() {
+      var already = false;
+      try { already = localStorage.getItem(PREPAY_PATCH_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      state.expenses.forEach(function (e) {
+        if (e.id !== PREPAY_PATCH_ID) return;
+        if (e.amount === PREPAY_PATCH_FROM) {
+          e.amount = PREPAY_PATCH_TO;
+          if (String(e.memo || "").trim() === PREPAY_PATCH_MEMO_FROM) e.memo = PREPAY_PATCH_MEMO_TO;
+          changed = true;
+        }
+      });
+      try { localStorage.setItem(PREPAY_PATCH_KEY, "1"); } catch (e) {}
     })();
 
     /* 12/7 병원비 메모만 한 번 보완 (금액 5,600원은 그대로) */
