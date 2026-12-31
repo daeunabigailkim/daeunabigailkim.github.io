@@ -2670,6 +2670,24 @@
     { id: "s59-1231-meal-club",      date: "2026-12-31", amount: 20000,  cat: "food", card: "계좌·현금", memo: "김선영 (친구 식사 모임 계 회비 · 매달 자동이체)" }
   ];
 
+  /* 2026-12-31(목) 20:58 옹심이 유치원비 400,000원 즉시결제 + 23:04 카카오페이 친구 선물 10,000원 — 다은님 2027-01-01 새벽 카카오뱅크 통장 캡처 확인.
+     · 12/31 20:58 김다은 −400,000원 → 옹심이 유치원 8회권(v57 s57-1229-ongsim-kindergarten 400,000원)을
+       카카오뱅크 마이너스통장에서 바로 갚은 즉시결제. 카드 사용액에서 400,000원을 빼는 선결제(cardCredit: true)라
+       변동 지출 합계·카테고리·달력에는 넣지 않습니다(유치원 400,000원 중복 계산 방지).
+     · 그래서 네이버 현대카드 사용액 900,001원(90%) → 500,001원(50% · 남은 한도 499,999원)으로 내려갑니다.
+     · 12/31 23:04 카카오페이 −10,000원(#자동이체)은 친구 선물하기 충전 10,000원(나머지는 카카오페이 잔액) — 다은님 확인.
+       쇼핑·기타(shop) 변동 지출로 넣습니다.
+     · 카뱅 마통 잔액 2,179,868원(12/31 18:00) → 2,589,853원(12/31 23:04 화면 · +409,985원 = 유치원비 400,000 + 카카오페이 10,000 − 걷고·퀴즈 리워드 15) — 아래 loan-patch-v10.
+       총 대출 17,822,374원 → 18,232,359원.
+     · 이 배치로 이번 주기(2026-12-12 ~ 2027-01-11) 변동 지출이 2,013,322원(79건) → 2,023,322원(80건),
+       남은 가용 예산 -465,387원 → -475,387원(예산 초과 · 2026-12-31 기준 남은 12일 동안 하루 39,616원씩 덜 쓰면 0원 · 하루 평균 사용 101,166원),
+       쇼핑·기타 298,289원 → 308,289원이 됩니다. */
+  var SEED_KEY_0101A = "daeun-budget-seed-v60";
+  var SEED_ITEMS_0101A = [
+    { id: "s60-1231-hyundai-prepay-400k", date: "2026-12-31", amount: 400000, memo: "옹심이 유치원비 즉시결제 (카뱅 마통 20:58 → 네이버 현대카드 · 400,000원)", cat: "life", card: "네이버 현대카드", cardCredit: true },
+    { id: "s60-1231-friends-gift-2",     date: "2026-12-31", amount: 10000,  memo: "친구 선물하기 (카카오페이 충전 10,000원 · 카뱅 23:04)", cat: "shop", card: "계좌·현금" }
+  ];
+
   /* v56 — 이미 v55 배치가 깔린 브라우저의 네이버 현대카드 선결제 금액을 실제 출금액으로 한 번만 고칩니다.
      (다은님이 직접 다른 금액으로 고쳐 둔 경우에는 건드리지 않도록 100,000원일 때만 바꿉니다.) */
   var PREPAY_PATCH_KEY       = "daeun-budget-prepay-patch-v56";
@@ -2970,6 +2988,15 @@
     "loan-kakaobank-minus": { name: "카카오뱅크 마이너스통장", from: [2007716], to: 2179868,
       memoFrom: ["마이너스통장 · 1순위 상환 · 12/26 잔액 기준"], memoTo: "마이너스통장 · 1순위 상환 · 12/31 잔액 기준" }
   };
+  /* v10 — 2026-12-31 20:58 옹심이 유치원비 400,000원 즉시결제(카뱅 마통 → 네이버 현대카드) + 23:04 카카오페이 친구 선물 10,000원 반영
+     · 카카오뱅크: 2,179,868원(12/31 18:00 기준) → 2,589,853원 (12/31 23:04 화면 · +409,985원 = 유치원비 400,000 + 카카오페이 10,000 − 리워드 15)
+     · 총 대출 잔액 17,822,374원 → 18,232,359원
+     · 저장된 값이 예전 금액 2,179,868원 그대로이고 상환 기록이 없을 때만 한 번 바꿉니다. */
+  var LOAN_PATCH_V10_KEY = "daeun-budget-loan-patch-v10";
+  var LOAN_PATCH_V10 = {
+    "loan-kakaobank-minus": { name: "카카오뱅크 마이너스통장", from: [2179868], to: 2589853,
+      memoFrom: ["마이너스통장 · 1순위 상환 · 12/31 잔액 기준"], memoTo: "마이너스통장 · 1순위 상환 · 12/31 23:04 잔액 기준 (유치원비 40만 원 즉시결제 반영)" }
+  };
   var LOAN_RATE_PATCH = {
     "loan-kakaobank-minus":    { rate: 8.655, priority: 1, way: "마이너스통장" },
     "loan-kbank-minus":        { rate: 7.5,   priority: 2, way: "마이너스통장", balanceFrom: 2757925, balanceTo: 2737911 },
@@ -2978,8 +3005,8 @@
     "loan-nh":                 { rate: 4.72,  priority: 5, way: "기존 대출" }
   };
   var LOAN_SEED = [
-    { id: "loan-kakaobank-minus", name: "카카오뱅크 마이너스통장", principal: 2179868, rate: 8.655, priority: 1, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
-      memo: "마이너스통장 · 1순위 상환 · 12/31 잔액 기준" },
+    { id: "loan-kakaobank-minus", name: "카카오뱅크 마이너스통장", principal: 2589853, rate: 8.655, priority: 1, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
+      memo: "마이너스통장 · 1순위 상환 · 12/31 23:04 잔액 기준 (유치원비 40만 원 즉시결제 반영)" },
     { id: "loan-kbank-minus", name: "케이뱅크 마이너스통장", principal: 2642506, rate: 7.5, priority: 2, months: 0, monthly: 0, paidCount: 0, extraPaid: 0, start: "",
       memo: "마이너스통장 · 2순위 상환 · 12/30 잔액 기준" },
     { id: "loan-shinhan-saehuimang", name: "신한 쏠편한 새희망홀씨", principal: 6000000, rate: 6.52, priority: 3, months: 60, monthly: 130000, paidCount: 0, extraPaid: 0, start: "2026-12-05",
@@ -3236,6 +3263,36 @@
       });
       if (changed) saveLoans();
       try { localStorage.setItem(LOAN_PATCH_V9_KEY, "1"); } catch (e) {}
+    })();
+    /* v10 — 2026-12-31 20:58 옹심이 유치원비 400,000원 즉시결제 + 23:04 카카오페이 10,000원 반영.
+       저장된 금액이 예전 값(2,179,868원) 그대로이고 상환 기록이 없을 때만 한 번 바꿉니다.
+       다은님이 직접 고친 금액·메모는 건드리지 않습니다. */
+    (function patchLoanBalance0101() {
+      var already = false;
+      try { already = localStorage.getItem(LOAN_PATCH_V10_KEY) === "1"; } catch (e) { already = false; }
+      if (already) return;
+      var norm = function (s) { return String(s || "").replace(/\s+/g, ""); };
+      var changed = false;
+      stateLoans.forEach(function (l) {
+        var key = LOAN_PATCH_V10[l.id] ? l.id : null;
+        if (!key) {
+          Object.keys(LOAN_PATCH_V10).some(function (k) {
+            if (norm(l.name) === norm(LOAN_PATCH_V10[k].name)) { key = k; return true; }
+            return false;
+          });
+        }
+        var p = key ? LOAN_PATCH_V10[key] : null;
+        if (!p) return;
+        var froms = Array.isArray(p.from) ? p.from : [p.from];
+        if (froms.indexOf(l.principal) !== -1 && !(l.paidCount > 0) && !(l.extraPaid > 0)) {
+          l.principal = p.to;
+          var fromMemos = Array.isArray(p.memoFrom) ? p.memoFrom : (p.memoFrom ? [p.memoFrom] : []);
+          if (fromMemos.indexOf(String(l.memo || "").trim()) !== -1) l.memo = p.memoTo;
+          changed = true;
+        }
+      });
+      if (changed) saveLoans();
+      try { localStorage.setItem(LOAN_PATCH_V10_KEY, "1"); } catch (e) {}
     })();
     /* 대출이자 메모 패치 — 2026-12-31 다은님 확인: 신한은행 기존 대출(400만 원 · 5.21%)의 17,698원 이자는 매달 말일 출금.
        기본 메모 그대로인 항목에만 한 번 덧붙이고, 다은님이 직접 고친 메모는 건드리지 않습니다. */
@@ -3828,6 +3885,7 @@
       { key: SEED_KEY_1231C, items: SEED_ITEMS_1231C },
       { key: SEED_KEY_1231D, items: SEED_ITEMS_1231D },
       { key: SEED_KEY_1231E, items: SEED_ITEMS_1231E },
+      { key: SEED_KEY_0101A, items: SEED_ITEMS_0101A },
       { key: SEED_KEY_COOP2, items: SEED_ITEMS_COOP2 }
     ];
 
